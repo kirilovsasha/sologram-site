@@ -31,7 +31,8 @@ HEAD = """<title>Руководство пользователя SoloGram — CR
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">"""
 
-STYLE = """  .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+STYLE = """  @media screen { html { scroll-padding-block-start: 5rem; } }
+  .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
   .site-bar a.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13pt; }
   .site-bar img { width: 32px; height: 32px; border-radius: 9px; }
