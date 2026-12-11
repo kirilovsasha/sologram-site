@@ -72,7 +72,7 @@ def main() -> None:
     out = replace_once(out, "</style>", STYLE)
     out = replace_once(out, "<body>", BAR)
     out = replace_once(out, "</body>", END)
-    out = replace_once(out, "<h1>Telegram CRM</h1>", "<h1>SoloGram — руководство пользователя</h1>")
+    out = replace_once(out, "<h1>Telegram CRM</h1>", "<h1>Руководство SoloGram</h1>")
     Path(__file__).resolve().parent.parent.joinpath("guide.html").write_text(out, encoding="utf-8")
 
 
