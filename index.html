@@ -220,10 +220,13 @@
   nav.links { display: none; gap: 28px; font-size: 15px; }
   nav.links a { color: var(--mist); text-decoration: none; }
   nav.links a:hover { color: var(--sky); }
-  @media (min-width: 900px) { nav.links { display: flex; } }
+  .mobile-links { display: flex; justify-content: center; gap: 20px; padding-inline: 16px; }
+  .mobile-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mist); font-size: 15px; }
+  @media (min-width: 900px) { nav.links { display: flex; } .mobile-links { display: none; } }
 
   /* Hero */
   .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 56px 72px; }
+  @media (max-width: 899px) { html { scroll-padding-top: calc(122px + env(safe-area-inset-top, 0px)); } .hero { padding-block-start: 24px; } }
   .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
     background: radial-gradient(60% 50% at 78% 30%, rgba(47, 123, 255, .35), transparent 70%), radial-gradient(40% 40% at 10% 0%, rgba(57, 215, 255, .14), transparent 70%); }
   .flight { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
@@ -232,6 +235,7 @@
   .hero .wrap { display: grid; gap: 48px; align-items: center; }
   @media (min-width: 960px) { .hero { padding-block: 88px 104px; } .hero .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
   .hero-copy { display: grid; gap: 22px; min-width: 0; }
+  @media (max-width: 520px) { .hero .hero-copy { gap: 16px; } .hero h1 .kicker { margin-bottom: 12px; } }
   h1 .kicker { display: block; margin-bottom: 22px; font-family: var(--body); line-height: 1.4; }
   h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.06; letter-spacing: -.02em; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -386,6 +390,11 @@
     </nav>
     <a class="btn sm" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть бота</a>
   </div>
+  <nav class="mobile-links" aria-label="Разделы">
+    <a href="#price">Цена</a>
+    <a href="#faq">Вопросы</a>
+    <a href="/guide.html">Руководство</a>
+  </nav>
 </header>
 
 <main>
