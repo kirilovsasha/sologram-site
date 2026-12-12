@@ -35,6 +35,7 @@
     ".sg-cookie .y{background:linear-gradient(100deg,#46e3ff,#5aa8ff);color:#02123d}" +
     ".sg-cookie .n{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(140,200,255,.35)}" +
     ".sg-cookie button:focus-visible{outline:2px solid #39d7ff;outline-offset:2px}" +
+    "html{scroll-padding-bottom:var(--cookie-space,0px)}body.sg-cookie-open:after{content:'';display:block;height:var(--cookie-space,0px)}" +
     "body.sg-cookie-open .sticky-cta{display:none!important}" +
     "@media(max-width:520px){.sg-cookie .b{flex-basis:100%}.sg-cookie button{padding-inline:8px}}";
 
@@ -51,11 +52,15 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Согласие на cookies");
     box.innerHTML =
-      '<div><p>Разрешить cookies Яндекс Метрики для статистики сайта? ' +
+      '<div><p>Разрешить cookies Яндекс Метрики? ' +
       '<a href="/privacy.html">Политика конфиденциальности</a></p>' +
       '<div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div></div>';
     function close(value) {
       write(value);
+      if (observer) observer.disconnect();
+      window.removeEventListener("resize", measure);
+      document.removeEventListener("focusin", reveal);
+      document.documentElement.style.removeProperty("--cookie-space");
       box.remove();
       document.body.classList.remove("sg-cookie-open");
       if (value === "yes") loadMetrica();
@@ -64,6 +69,21 @@
     box.querySelector(".n").addEventListener("click", function () { close("no"); });
     document.body.appendChild(box);
     document.body.classList.add("sg-cookie-open");
+    function measure() {
+      document.documentElement.style.setProperty("--cookie-space", box.offsetHeight + "px");
+    }
+    function reveal(event) {
+      var target = event.target;
+      if (!box.contains(target) && target.getBoundingClientRect &&
+          target.getBoundingClientRect().bottom > box.getBoundingClientRect().top) {
+        target.scrollIntoView({block:"center"});
+      }
+    }
+    document.addEventListener("focusin", reveal);
+    var observer = window.ResizeObserver && new ResizeObserver(measure);
+    if (observer) observer.observe(box);
+    window.addEventListener("resize", measure);
+    measure();
   }
 
   window.sgCookieSettings = function () { showBanner(); return false; };
