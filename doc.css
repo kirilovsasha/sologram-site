@@ -31,3 +31,11 @@ header.top .wrap { max-width: 1140px; display: flex; align-items: center; justif
 footer { border-top: 1px solid var(--line); padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--mist); }
 footer .wrap { max-width: 1140px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 footer a { color: var(--mist); display: inline-block; padding-block: 10px; }
+@media(max-width:420px) {
+  header .brand {font-size:14px;gap:5px}
+  header .brand img {width:28px;height:28px}
+  header .btn.sm {white-space:nowrap;font-size:13px;padding:0 10px}
+}
+@media(max-width:350px) {
+  header .brand {font-size:0;gap:0}
+}

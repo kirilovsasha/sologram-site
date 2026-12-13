@@ -31,7 +31,7 @@ HEAD = """<title>Руководство пользователя SoloGram — CR
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">"""
 
-STYLE = """  @media screen { html { scroll-padding-block-start: 5rem; } }
+STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
   .site-bar a.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13pt; }
@@ -43,7 +43,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 5rem; } }
   }
   .site-bar img { width: 32px; height: 32px; border-radius: 9px; }
   .site-btn { display: inline-block; color: #02123d; text-decoration: none; font-weight: 600; border-radius: 10px;
-    padding: 9px 14px; font-size: 11pt; background: linear-gradient(100deg, #46e3ff, #2f9bff 45%, #2a5bff); }
+    padding: 9px 14px; font-size: 11pt; background: linear-gradient(100deg, #46e3ff, #6bb4ff); }
   .site-end { text-align: center; margin: 28pt 0 36pt; }
   .site-links { text-align: center; font-size: 10pt; color: var(--muted); margin: 0 0 24pt; }
   .site-links a { color: inherit; display: inline-block; padding: 8px 0; }
@@ -51,7 +51,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 5rem; } }
 </style>"""
 
 BAR = f"""<body>
-<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><img src="/img/logo-128.webp" width="32" height="32" alt="">SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть бота</a></div>"""
+<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><img src="/img/logo-128.webp" width="32" height="32" alt="">SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
 
 END = f"""<script>
   document.addEventListener("click", function (e) {{
@@ -59,7 +59,7 @@ END = f"""<script>
     if (a && typeof window.ym === "function") window.ym(113790224, "reachGoal", a.getAttribute("data-goal"));
   }});
 </script>
-<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть бота — 7 дней бесплатно</a></div>
+<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
 <p class="site-links"><a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></p>
 <script src="/consent.js"></script>
 </body>"""
