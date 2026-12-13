@@ -35,658 +35,306 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Organization",
-   "@id": "https://sologram.pro/#org",
-   "name": "SoloGram",
-   "url": "https://sologram.pro/",
-   "logo": "https://sologram.pro/img/logo-512.png",
-   "sameAs": [
-    "https://t.me/sologram_crm_bot"
-   ]
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://sologram.pro/#site",
-   "url": "https://sologram.pro/",
-   "name": "SoloGram",
-   "inLanguage": "ru",
-   "publisher": {
-    "@id": "https://sologram.pro/#org"
-   }
-  },
-  {
-   "@type": "SoftwareApplication",
-   "name": "SoloGram",
-   "applicationCategory": "BusinessApplication",
-   "operatingSystem": "Telegram, iOS, Android, Windows, macOS, Web",
-   "url": "https://sologram.pro/",
-   "image": "https://sologram.pro/img/logo-512.png",
-   "inLanguage": "ru",
-   "publisher": {
-    "@id": "https://sologram.pro/#org"
-   },
-   "description": "CRM для самозанятых и малого бизнеса в Telegram: клиенты, переписка, записи, заказы, оплаты и напоминания о чеках и налогах. Беларусь, Россия и другие страны СНГ.",
-   "offers": [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@type": "Offer",
-     "name": "Пробный период 7 дней",
-     "price": "0",
-     "priceCurrency": "XTR"
+      "@type": "Organization",
+      "@id": "https://sologram.pro/#org",
+      "name": "SoloGram",
+      "url": "https://sologram.pro/",
+      "logo": "https://sologram.pro/img/logo-512.png",
+      "sameAs": [
+        "https://t.me/sologram_crm_bot"
+      ]
     },
     {
-     "@type": "Offer",
-     "name": "Подписка на 30 дней",
-     "price": "400",
-     "priceCurrency": "XTR"
+      "@type": "WebSite",
+      "@id": "https://sologram.pro/#site",
+      "url": "https://sologram.pro/",
+      "name": "SoloGram",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://sologram.pro/#org"
+      }
     },
     {
-     "@type": "Offer",
-     "name": "Подписка на год",
-     "price": "4000",
-     "priceCurrency": "XTR"
+      "@type": "SoftwareApplication",
+      "name": "SoloGram",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Telegram, iOS, Android, Windows, macOS, Web",
+      "url": "https://sologram.pro/",
+      "image": "https://sologram.pro/img/logo-512.png",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://sologram.pro/#org"
+      },
+      "description": "CRM для самозанятых и малого бизнеса в Telegram: клиенты, переписка, записи, заказы, оплаты и напоминания о чеках и налогах. Беларусь, Россия и другие страны СНГ.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Пробный период 7 дней",
+          "price": "0",
+          "priceCurrency": "XTR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Подписка на 30 дней",
+          "price": "400",
+          "priceCurrency": "XTR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Подписка на год",
+          "price": "4000",
+          "priceCurrency": "XTR"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для работы через бота достаточно обычного аккаунта Telegram. Premium нужен для подключения Telegram Business, если вы хотите отвечать из CRM в личных чатах."
+          },
+          "name": "Нужен ли Telegram Premium?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Достаточно Telegram на телефоне или компьютере. Откройте бота и нажмите «Открыть CRM». Клиент пишет по вашей ссылке. Ему не нужна учётная запись в SoloGram."
+          },
+          "name": "Что нужно установить мне и клиенту?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Вносите визиты вручную, принимайте заказы или ведите аренду. Самостоятельную запись клиентов можно включить позже."
+          },
+          "name": "Можно работать без онлайн-записи?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В ремонте можно принять вещь до согласования цены и найти заказ по модели или серийному номеру. В прокате есть календарь объектов, залоги и частичный возврат комплектов."
+          },
+          "name": "Подойдёт ли SoloGram для ремонта и проката?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сохраните таблицу в CSV. В настройках откройте «Импорт и выгрузка» и сверьтесь с образцом. Клиентов, оплаты и расходы можно выгрузить в CSV."
+          },
+          "name": "Как перенести клиентов из Excel и забрать данные?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В справочнике есть Беларусь, Россия, Казахстан, Узбекистан, Кыргызстан, Таджикистан, Армения, Азербайджан, Молдова и Грузия. Актуальный список доступных стран виден при настройке. При переезде можно изменить страну и часовой пояс."
+          },
+          "name": "Какие страны поддерживаются?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сейчас с базой работает один владелец через свой аккаунт Telegram. Общего доступа для команды нет."
+          },
+          "name": "Можно дать доступ сотруднику?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Принимайте оплату привычным способом, например наличными, картой или переводом. Вносите полученные суммы вручную. SoloGram рассчитает остаток. Звёзды нужны только для подписки на CRM."
+          },
+          "name": "Как принимать деньги от клиентов?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вы сами выставляете чек в налоговом сервисе. SoloGram напоминает о нём и сохраняет отметку. Есть шаблоны НПД для Беларуси и России, а также настройки своего режима."
+          },
+          "name": "Кто выставляет чеки?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Автоматического списания нет. Ещё два дня все функции доступны. Затем без подписки останется просмотр. Сообщения клиентов продолжат приходить, но отвечать из CRM, менять данные и принимать онлайн-записи можно будет после оплаты."
+          },
+          "name": "Что будет после 7 бесплатных дней?",
+          "@type": "Question"
+        },
+        {
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Рекламных рассылок нет. Клиенту приходят ваши ответы и включённые сообщения, например напоминания. Название SoloGram есть в описании и справке бота."
+          },
+          "name": "Увидят ли клиенты рекламу?",
+          "@type": "Question"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Клиенту нужно что-то устанавливать?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Нет. Клиент пишет в Telegram: боту по вашей ссылке или вам в личку, если подключён Telegram Business."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Можно работать с компьютера?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Да, в Telegram Desktop или веб-версии Telegram: откройте бота и нажмите «Открыть CRM»."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Подойдёт ли для моей деятельности?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "При настройке вы выбираете вид деятельности, и CRM включает нужные разделы. Например: • Мастера (маникюр, парикмахер, массаж, косметолог): календарь, онлайн-запись в боте, напоминания клиентам о визите, абонементы. • Консультанты, репетиторы, психологи, тренеры : серии занятий раз в неделю, групповые занятия, предоплата, переписка с клиентами в одном месте. • ИП и небольшие компании (ремонт, IT, проекты): заявки, сделки по этапам, заказы со сроками, счёт и акт в PDF для организаций. • Торговля на заказ (изделия, выпечка, одежда): заказы с позициями, предоплата и остаток, доставка и трек-номер, долги. • Аренда (квартиры, техника, вещи): календарь каждого объекта, цена за сутки, неделю или месяц, залог. Если ничего не подошло, выберите «Другое» и включите нужные разделы сами."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Что будет после 7 бесплатных дней?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Ничего не спишется: подписки нет, пока вы сами её не оформите. После пробного периода есть ещё 2 дня, когда всё работает как прежде. Если подписку не оформить, CRM переходит в режим просмотра. Сохраняется и работает: все данные (клиенты, история, записи, заказы, оплаты), чтение чатов, «Сводка», отметка чеков, счета и акты PDF, поддержка. Новые сообщения клиентов продолжают приходить в CRM, ни одно не потеряется. Становится недоступно: ответы клиентам, новые записи, заказы и заявки, отметка оплат, изменение данных и настроек. Онлайн-запись в боте закрывается, напоминания клиентам и автоответ не отправляются. Оформили подписку — всё снова работает сразу, с теми же данными."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Нужна касса или эквайринг?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Нет. Деньги вы принимаете как обычно и отмечаете оплату в CRM."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "CRM выставляет чеки в налоговую?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Нет. Она напоминает выставить чек и хранит отметки. Сам чек вы выставляете в «Мой налог» (Россия), в сервисе МНС (Беларусь) или в налоговом сервисе своей страны."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Кто видит мои данные?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Только вы. Вход через ваш аккаунт Telegram, общего доступа нет. Данные банковских карт и пароли от государственных сервисов не хранятся."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Клиенты увидят рекламу?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Нет. Бот не делает рассылок и не пишет клиентам от себя: только ваши ответы и сообщения, которые вы включили, например напоминания о записи. Клиент видит чат с вами, свои записи и заказы. О SoloGram ему говорит только описание бота и справка /help, которую он открывает сам: там одна строка для тех, кто захочет такую же CRM."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }
 </script>
-<style>
-  /* Layout: a night-sky page lit by the logo's cyan-to-blue flight path; the hero pairs the
-     offer with a live-looking phone, then the day of a self-employed person, a bento of features,
-     steps, prices and questions. One theme on purpose: the brand lives on deep navy. */
-  :root {
-    color-scheme: dark;
-    --ink: #030d33;        /* page ground, the logo's navy */
-    --ink-2: #071a4f;      /* raised bands */
-    --panel: #0b2263;      /* cards */
-    --panel-line: rgba(140, 200, 255, .16);
-    --sky: #e9f4ff;        /* headings and main text */
-    --mist: #a9bfe3;       /* secondary text */
-    --cyan: #39d7ff;       /* the plane's bright edge */
-    --blue: #2f7bff;       /* the ribbon's deep end */
-    --glow: linear-gradient(100deg, #46e3ff 0%, #2f9bff 45%, #2a5bff 100%);
-    --glow-btn: linear-gradient(100deg, #46e3ff 0%, #5aa8ff 100%);  /* light enough for dark text everywhere */
-    --ok: #4fe0a4;
-    --warn: #ffc066;
-    --display: "Unbounded", "Segoe UI", system-ui, sans-serif;
-    --body: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    --r: 22px;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--ink); }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-  body { margin: 0; font-family: var(--body); color: var(--sky); background: var(--ink); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
-  img { max-width: 100%; display: block; }
-  a { color: var(--cyan); }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
-  h2 { font-size: clamp(28px, 4.4vw, 44px); }
-  h3 { font-size: 19px; line-height: 1.3; }
-  .grad { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
-  .lead { color: var(--mist); font-size: clamp(17px, 2vw, 20px); max-width: 36em; margin: 0; }
-  .head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 760px; }
-
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
-    border-radius: 16px; font: 600 17px/1 var(--body); text-decoration: none; color: #02123d; background: var(--glow-btn);
-    box-shadow: 0 10px 30px -10px rgba(57, 160, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .15s, box-shadow .15s; }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 16px 36px -10px rgba(57, 190, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .5); }
-  .btn svg { width: 22px; height: 22px; flex: none; }
-  .btn.line { background: transparent; color: var(--sky); box-shadow: inset 0 0 0 1.5px var(--panel-line); }
-  .btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--cyan); }
-  .btn.sm { min-height: 42px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
-
-  /* Header */
-  header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(3, 13, 51, .78);
-    backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--panel-line); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 11px; color: var(--sky); text-decoration: none; font: 600 19px/1 var(--display); }
-  .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 0 0 1px var(--panel-line); }
-  nav.links { display: none; gap: 28px; font-size: 15px; }
-  nav.links a { color: var(--mist); text-decoration: none; }
-  nav.links a:hover { color: var(--sky); }
-  .mobile-links { display: flex; justify-content: center; gap: 20px; padding-inline: 16px; }
-  .mobile-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mist); font-size: 15px; }
-  @media (min-width: 900px) { nav.links { display: flex; } .mobile-links { display: none; } }
-
-  /* Hero */
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 56px 72px; }
-  @media (max-width: 899px) { html { scroll-padding-top: calc(122px + env(safe-area-inset-top, 0px)); } .hero { padding-block-start: 24px; } }
-  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
-    background: radial-gradient(60% 50% at 78% 30%, rgba(47, 123, 255, .35), transparent 70%), radial-gradient(40% 40% at 10% 0%, rgba(57, 215, 255, .14), transparent 70%); }
-  .flight { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-  .flight path { fill: none; stroke: url(#ribbon); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2600; stroke-dashoffset: 0; animation: fly 2.4s ease-out both; opacity: .55; }
-  @keyframes fly { from { stroke-dashoffset: 2600; } to { stroke-dashoffset: 0; } }
-  .hero .wrap { display: grid; gap: 48px; align-items: center; }
-  @media (min-width: 960px) { .hero { padding-block: 88px 104px; } .hero .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
-  .hero-copy { display: grid; gap: 22px; min-width: 0; }
-  @media (max-width: 520px) { .hero .hero-copy { gap: 16px; } .hero h1 .kicker { margin-bottom: 12px; } }
-  h1 .kicker { display: block; margin-bottom: 22px; font-family: var(--body); line-height: 1.4; }
-  h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.06; letter-spacing: -.02em; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .facts li { font-size: 14px; color: var(--mist); padding: 7px 13px; border-radius: 999px; background: rgba(140, 200, 255, .07); box-shadow: inset 0 0 0 1px var(--panel-line); }
-  .facts b { color: var(--sky); font-weight: 600; }
-
-  /* Phone: a client writes, the CRM answers and plans the visit. */
-  .stage { position: relative; justify-self: center; width: min(340px, 100%); }
-  .phone { position: relative; border-radius: 42px; padding: 11px; background: linear-gradient(160deg, #1c3a8a, #0a1847);
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(140, 200, 255, .25), 0 0 90px -20px rgba(57, 160, 255, .55); }
-  .screen { border-radius: 32px; overflow: hidden; background: #0e1c3d; color: #e9f4ff; font-size: 14px; line-height: 1.4; }
-  .chat-head { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; background: #13254f; }
-  .chat-head img { width: 34px; height: 34px; border-radius: 50%; }
-  .chat-head b { display: block; font-size: 14px; }
-  .chat-head small { color: #8fa6cf; font-size: 12px; }
-  .msgs { display: grid; gap: 8px; padding: 14px 12px 16px; background: radial-gradient(120% 80% at 50% 0%, #142a5c, #0b1733); }
-  .msg { max-width: 84%; padding: 9px 12px; border-radius: 16px; font-size: 13.5px; }
-  .msg.in { justify-self: start; background: #1d3266; border-bottom-left-radius: 5px; }
-  .msg.out { justify-self: end; background: #2b6fe6; border-bottom-right-radius: 5px; }
-  .msg time { display: block; text-align: right; font-size: 11px; color: rgba(233, 244, 255, .55); margin-top: 2px; }
-  .card-msg { justify-self: start; width: 88%; background: #1d3266; border-radius: 16px; border-bottom-left-radius: 5px; overflow: hidden; font-size: 13px; }
-  .card-msg p { margin: 0; padding: 10px 12px 8px; }
-  .card-msg .kb { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(140, 200, 255, .15); }
-  .card-msg .kb span { background: #213a74; text-align: center; padding: 8px; color: #7fd8ff; font-weight: 600; font-size: 12.5px; }
-  .compose { display: flex; align-items: center; gap: 8px; padding: 10px 12px 14px; background: #13254f; color: #6f86b3; font-size: 13px; }
-  .compose span { flex: 1; padding: 8px 12px; border-radius: 18px; background: #0b1733; }
-  .float { position: absolute; right: -18px; bottom: -22px; width: 210px; padding: 14px 15px; border-radius: 18px;
-    background: rgba(11, 34, 99, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(140, 200, 255, .25); font-size: 13px; animation: bob 6s ease-in-out infinite; }
-  .float .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
-  .float .v { font: 600 22px/1.2 var(--display); margin: 4px 0 8px; font-variant-numeric: tabular-nums; color: var(--ok); transition: opacity .3s; }
-  .float .row { display: flex; justify-content: space-between; gap: 8px; color: var(--mist); padding-top: 6px; border-top: 1px solid var(--panel-line); }
-  .float .row + .row { margin-top: 6px; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
-  .dot.w { background: var(--warn); }
-  @keyframes bob { 50% { transform: translateY(-8px); } }
-  @media (max-width: 520px) { .float { right: -4px; bottom: -40px; width: 190px; } .stage { margin-bottom: 36px; } .flight { display: none; } }
-
-  section { padding-block: 80px; }
-  .band { background: linear-gradient(180deg, var(--ink-2), var(--ink)); border-top: 1px solid var(--panel-line); }
-
-  /* Who it is for */
-  .who { display: grid; gap: 16px; }
-  @media (min-width: 820px) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .who article { display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--panel-line); }
-  .who .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .who .tags span { font-size: 13px; color: var(--mist); padding: 3px 10px; border-radius: 999px; background: rgba(140, 200, 255, .08); }
-  .who p { margin: 0; color: var(--mist); }
-  .glyph { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #02123d; background: var(--glow); }
-  .glyph svg { width: 24px; height: 24px; }
-
-  /* A day: real times the bot acts at. */
-  .day { position: relative; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-  .day::before { content: ""; position: absolute; left: 74px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(180deg, var(--cyan), var(--blue) 70%, transparent); opacity: .6; }
-  .day li { display: grid; grid-template-columns: 60px 30px minmax(0, 1fr); align-items: start; gap: 0; padding-block: 14px; }
-  .day time { font: 600 17px/1.5 var(--display); color: var(--sky); font-variant-numeric: tabular-nums; }
-  .day .pin { width: 14px; height: 14px; margin: 6px 0 0 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--cyan), 0 0 14px var(--cyan); }
-  .day b { display: block; font-weight: 600; }
-  .day span { color: var(--mist); }
-  .day-grid { display: grid; gap: 40px; align-items: start; }
-  @media (min-width: 960px) { .day-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } .day-grid .head { position: sticky; top: 110px; } }
-
-  /* Features bento */
-  .bento { display: grid; gap: 16px; }
-  @media (min-width: 720px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1040px) { .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bento .wide { grid-column: span 2; } }
-  .bento article { display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--panel-line); min-width: 0; }
-  .bento article p { margin: 0; color: var(--mist); }
-  .bento .wide { background: radial-gradient(90% 120% at 100% 0%, rgba(47, 123, 255, .35), transparent 60%), var(--panel); }
-  .mini { display: grid; gap: 8px; margin-top: 10px; }
-  .mini div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(3, 13, 51, .55); font-size: 15px; }
-  .mini em { font-style: normal; color: var(--mist); font-size: 14px; white-space: nowrap; }
-  .chk { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chk span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(57, 215, 255, .1); color: #9fe9ff; }
-
-  /* Steps */
-  .steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
-  @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .steps li { counter-increment: s; display: grid; gap: 8px; align-content: start; padding: 26px; border-radius: var(--r); background: rgba(140, 200, 255, .05); box-shadow: inset 0 0 0 1px var(--panel-line); }
-  .steps li::before { content: counter(s); font: 600 40px/1 var(--display); background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .steps span { color: var(--mist); }
-  .after-steps { margin-top: 32px; }
-
-  /* Prices */
-  .prices { display: grid; gap: 16px; align-items: stretch; }
-  @media (min-width: 860px) { .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .price { display: grid; gap: 10px; align-content: start; padding: 28px 26px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--panel-line); }
-  .price.main { background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--glow) border-box; border: 2px solid transparent; box-shadow: 0 30px 60px -30px rgba(47, 123, 255, .7); }
-  .price .t { color: var(--mist); font-weight: 600; }
-  .price .v { font: 600 40px/1.1 var(--display); font-variant-numeric: tabular-nums; }
-  .price .v small { font: 500 16px/1 var(--body); color: var(--mist); }
-  .price p { margin: 0; color: var(--mist); font-size: 15px; }
-  .star { display: inline-block; width: .72em; height: .72em; margin-left: .12em; vertical-align: .02em; }
-  .note { margin-top: 22px; color: var(--mist); font-size: 15px; max-width: 46em; }
-
-  /* FAQ */
-  .faq { display: grid; gap: 10px; max-width: 820px; }
-  details { border-radius: 16px; background: rgba(140, 200, 255, .05); box-shadow: inset 0 0 0 1px var(--panel-line); padding: 0 22px; }
-  details[open] { background: var(--panel); }
-  summary { cursor: pointer; list-style: none; position: relative; padding: 18px 34px 18px 0; font-weight: 600; font-size: 17px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; position: absolute; right: 2px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
-  details p { margin: 0 0 18px; color: var(--mist); }
-  .faq-more { margin-top: 22px; color: var(--mist); }
-
-  /* Final call */
-  /* Real app screens: a row of phones, swiped on narrow screens. */
-  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 20px; overflow-x: auto;
-    scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0; }
-  .shots figure { margin: 0; scroll-snap-align: start; display: grid; gap: 14px; align-content: start; }
-  .shot { border-radius: 30px; padding: 8px; background: linear-gradient(160deg, #1c3a8a, #0a1847);
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(140, 200, 255, .25); }
-  .shot img { width: 100%; height: auto; border-radius: 23px; }
-  .shots figcaption { color: var(--mist); font-size: 15px; }
-  .shots figcaption b { display: block; color: var(--sky); font-weight: 600; }
-  @media (max-width: 700px) { .shots { grid-auto-columns: 72%; } }
-  .ans { padding-bottom: 6px; }
-  .ans p, .ans ul { margin: 0 0 12px; color: var(--mist); }
-  .ans ul { padding-left: 20px; display: grid; gap: 6px; }
-  .ans b { color: var(--sky); font-weight: 600; }
-  .final { text-align: center; position: relative; isolation: isolate; overflow: hidden; }
-  .final::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 50% 40%, rgba(47, 123, 255, .35), transparent 70%); }
-  .final .wrap { display: grid; justify-items: center; gap: 22px; }
-  .final img { width: 120px; height: 120px; border-radius: 30px; box-shadow: 0 0 80px -10px rgba(57, 190, 255, .7), 0 0 0 1px var(--panel-line); }
-  .final .lead { margin-inline: auto; }
-
-  footer { border-top: 1px solid var(--panel-line); padding-block: 30px calc(30px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--mist); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-  footer a { color: var(--mist); display: inline-block; padding-block: 10px; }
-
-  /* Mobile: the bot button stays at hand once the hero scrolls away. */
-  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: none;
-    padding: 12px max(12px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-    background: linear-gradient(180deg, transparent, rgba(3, 13, 51, .95) 40%); }
-  .sticky-cta .btn { width: 100%; }
-  @media (max-width: 899px) { .sticky-cta.show { display: block; } footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
-@media(max-width:899px){
-  .top .btn.sm { display:none }
-  .top .wrap { justify-content:center }
-  .hero .btn { min-height:48px }
-}
-</style>
-</head>
+<link rel="stylesheet" href="landing.css">
+<script src="landing.js" defer></script>
+<noscript><style>#menu,.sticky-cta{display:none}header{position:static}header .row{flex-wrap:wrap;height:auto;padding:12px 0}nav{display:flex;order:3;flex-wrap:wrap;gap:12px}.slide,.story{margin:28px 0}</style></noscript></head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="SoloGram, на главную"><img src="/img/logo-128.webp" width="38" height="38" alt="">SoloGram</a>
-    <nav class="links" aria-label="Разделы">
-      <a href="#who">Для кого</a>
-      <a href="#features">Возможности</a>
-      <a href="#price">Цена</a>
-      <a href="#faq">Вопросы</a>
-      <a href="/guide.html">Руководство</a>
-    </nav>
-    <a class="btn sm" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть бота</a>
-  </div>
-  <nav class="mobile-links" aria-label="Разделы">
-    <a href="#price">Цена</a>
-    <a href="#faq">Вопросы</a>
-    <a href="/guide.html">Руководство</a>
-  </nav>
-</header>
-
+<header><div class="wrap row">
+<a class="brand" href="/" aria-label="SoloGram, на главную"><img src="img/logo-128.webp" alt="" width="36" height="36">SoloGram</a>
+<nav id="links" aria-label="Разделы"><a href="#who">Для кого</a><a href="#screens">Экраны</a><a href="#features">Возможности</a><a href="#how">Как начать</a><a href="#price">Цена</a><a href="#faq">Вопросы</a><a href="guide.html">Руководство</a><a class="mobile" href="contacts.html">Поддержка</a></nav>
+<a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Открыть в Telegram</a>
+<button class="mobile" id="menu" aria-controls="links" aria-expanded="false" aria-label="Меню">☰</button>
+</div></header>
 <main>
-<section class="hero">
-  <svg class="flight" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="ribbon" x1="0" x2="1"><stop offset="0" stop-color="#39d7ff" stop-opacity="0"/><stop offset=".35" stop-color="#39d7ff"/><stop offset="1" stop-color="#2a5bff"/></linearGradient></defs>
-    <path d="M700 760 C 860 700, 900 560, 1010 470 S 1240 330, 1500 150"/>
-  </svg>
-  <div class="wrap">
-    <div class="hero-copy">
-      <h1><span class="eyebrow kicker">CRM для самозанятых и малого бизнеса · страны СНГ</span> Клиенты, заказы и оплаты под контролем <span class="grad">в&nbsp;Telegram</span></h1>
-      <p class="lead">Ведите клиентскую базу, принимайте заявки, планируйте записи, контролируйте оплаты и получайте напоминания. SoloGram помогает организовать работу без таблиц и отдельной CRM.</p>
-      <div class="cta-row">
-        <a class="btn" id="hero-cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 11.3l17.7-6.9c.8-.3 1.6.2 1.3 1.5l-3 14.2c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.8 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 14 2 12.6c-1-.3-1-1 .5-1.3z"/></svg>
-          Открыть бота · 7 дней бесплатно
-        </a>
-        <a class="btn line" href="#screens">Посмотреть экраны</a>
-      </div>
-      <ul class="facts">
-        <li>Ничего не платите сразу</li>
-        <li>Подписка потом, по желанию</li>
-      </ul>
-    </div>
-
-    <div class="stage" aria-hidden="true">
-      <div class="phone">
-        <div class="screen">
-          <div class="chat-head"><img src="/img/logo-128.webp" width="34" height="34" alt=""><div><b>Студия «Лето»</b><small>ответы через бота SoloGram</small></div></div>
-          <div class="msgs">
-            <div class="msg in">Здравствуйте! Можно на пятницу после обеда?<time>13:02</time></div>
-            <div class="msg out">Да, есть 15:00 и 16:30. Записать?<time>13:05</time></div>
-            <div class="msg in">Давайте на 15:00<time>13:06</time></div>
-            <div class="card-msg"><p>Вы записаны: <b>пт, 30 октября, 15:00</b>. Накануне напомним.</p><div class="kb"><span>Перенести</span><span>Отменить</span></div></div>
-          </div>
-          <div class="compose"><span>Сообщение</span></div>
-        </div>
-      </div>
-      <div class="float">
-        <div class="k">Заработано сегодня</div>
-        <div class="v" id="earned" data-alt="+ 240 BYN|+ 45 000 ₸">+ 7 500 ₽</div>
-        <div class="row"><span><i class="dot"></i>Визиты оплачены</span><span>5/6</span></div>
-        <div class="row"><span><i class="dot w"></i>Чеки к выставлению</span><span>1</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="screens">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Приложение</span>
-      <h2>Так выглядит CRM в Telegram</h2>
-      <p class="lead">Настоящие экраны приложения, заполненные тестовыми данными. Открываются кнопкой «Открыть CRM» в боте на телефоне и компьютере.</p>
-    </div>
-    <div class="shots">
-      <figure><div class="shot"><img src="/img/app/home.webp" width="585" height="1200" alt="Главная: что требует внимания сегодня и список чатов" loading="lazy"></div><figcaption><b>Главная</b>Что требует внимания сегодня и все чаты с клиентами</figcaption></figure>
-      <figure><div class="shot"><img src="/img/app/calendar.webp" width="585" height="1200" alt="Календарь записей на день со свободными окнами" loading="lazy"></div><figcaption><b>Записи</b>Календарь дня, свободные окна и загрузка</figcaption></figure>
-      <figure><div class="shot"><img src="/img/app/customer.webp" width="585" height="1200" alt="Карточка клиента с визитами, заказами и оплатами" loading="lazy"></div><figcaption><b>Клиент</b>Контакты, визиты, заказы и оплаты в одной карточке</figcaption></figure>
-      <figure><div class="shot"><img src="/img/app/summary.webp" width="585" height="1200" alt="Сводка: оплаты, средний чек и доход по услугам" loading="lazy"></div><figcaption><b>Сводка</b>Оплаты, средний чек, доход по услугам и расходы</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="who">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Для кого</span>
-      <h2>Под ваш вид деятельности</h2>
-      <p class="lead">При настройке вы выбираете, чем занимаетесь, и CRM включает нужные разделы. Работаете по времени, будут записи и календарь. Продаёте или ведёте заказы, будут заявки и сделки.</p>
-    </div>
-    <div class="who">
-      <article>
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-        <h3>Услуги по записи</h3>
-        <p>Календарь со свободными окнами, напоминания клиентам, онлайн-запись в боте, абонементы и групповые занятия.</p>
-        <div class="tags"><span>красота</span><span>здоровье</span><span>обучение</span><span>консультации</span><span>фото</span></div>
-      </article>
-      <article>
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 4v14a2 2 0 002 2h12a2 2 0 002-2V6l-2-4z"/><path d="M4 6h16M16 10a4 4 0 01-8 0"/></svg></div>
-        <h3>Товары и заказы</h3>
-        <p>Заявки, сделки по этапам, заказы с позициями, предоплата и остаток, сроки и долги.</p>
-        <div class="tags"><span>изделия</span><span>ремонт</span><span>IT</span><span>проекты</span></div>
-      </article>
-      <article>
-        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-9h6v9"/></svg></div>
-        <h3>Аренда</h3>
-        <p>Свой календарь у каждого объекта, брони на несколько дней с ценой за сутки, неделю или месяц, залог отдельно от оплаты.</p>
-        <div class="tags"><span>квартиры</span><span>техника</span><span>вещи</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="day">
-  <div class="wrap day-grid">
-    <div class="head">
-      <span class="eyebrow">Один день</span>
-      <h2>Бот помнит за вас</h2>
-      <p class="lead">Вы работаете с клиентами, а SoloGram следит, чтобы ничего не потерялось: ни сообщение, ни визит, ни чек.</p>
-    </div>
-    <ol class="day">
-      <li><time>09:00</time><i class="pin"></i><div><b>Клиент пишет боту по вашей ссылке</b><span>Сообщение приходит в CRM, вам — уведомление. Заявка создаётся сама.</span></div></li>
-      <li><time>11:00</time><i class="pin"></i><div><b>Забыли ответить</b><span>Прочитали и не ответили — через 2 часа бот напомнит. Ночью не беспокоит.</span></div></li>
-      <li><time>12:00</time><i class="pin"></i><div><b>Напоминание о чеках</b><span>После каждой оплаты CRM напоминает выставить чек и присылает список одним сообщением в 12:00, 16:00 и 20:00. Чек вы выставляете сами в налоговом сервисе, затем отмечаете его в CRM.</span></div></li>
-      <li><time>15:00</time><i class="pin"></i><div><b>Визит</b><span>Клиент получил «Вы записаны» и напоминание накануне. После визита вы отмечаете «Пришли» и оплату.</span></div></li>
-      <li><time>20:00</time><i class="pin"></i><div><b>Итоги дня</b><span>Бот присылает визиты дня без отметки с кнопкой «Все пришли» и напоминает клиентам о завтрашних записях.</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Возможности</span>
-      <h2>Вместо заметок, таблиц и переписки</h2>
-    </div>
-    <div class="bento">
-      <article class="wide">
-        <h3>Главная показывает, что требует внимания</h3>
-        <p>Записи на сегодня, неоплаченные визиты, чаты без ответа, новые заявки, задачи, дни рождения и доход с начала месяца.</p>
-        <div class="mini" aria-hidden="true">
-          <div><span>Записи из бота ждут ответа</span><em>2</em></div>
-          <div><span>Прошедшие визиты без оплаты</span><em>1</em></div>
-          <div><span>Дни рождения сегодня</span><em>Поздравить</em></div>
-        </div>
-      </article>
-      <article>
-        <h3>Все чаты в одном месте</h3>
-        <p>Ответ уходит клиенту в Telegram. Быстрые ответы, фото, голосовые. С Telegram Business переписка из личных сообщений тоже попадает в CRM.</p>
-      </article>
-      <article>
-        <h3>Онлайн-запись в боте</h3>
-        <p>Клиент сам выбирает услугу и время. Подтверждение вручную, предоплата для новых, лист ожидания, оценка визита.</p>
-      </article>
-      <article>
-        <h3>Заказы и оплаты</h3>
-        <p>Наличные, карта или перевод: вы отмечаете оплату, CRM считает остаток и долги. Суммы в валюте вашей страны: рубли, тенге, сумы, сомы, сомони, драмы, манаты, леи, лари. Возвраты, счёт и акт в PDF.</p>
-      </article>
-      <article>
-        <h3>Напоминания о чеках и налоговых сроках</h3>
-        <p>SoloGram помогает учитывать доходы и не забывать о необходимых действиях. Чеки вы выставляете самостоятельно в официальном налоговом сервисе своей страны.</p>
-        <div class="chk"><span>Шаблоны НПД для России и Беларуси</span><span>Свои ставки и сроки</span><span>История изменений</span></div>
-        <p>Укажите режим, ставку и срок уплаты. Если ставка изменится, задайте новые условия с нужной даты. Бот напомнит заранее и покажет доход за период и примерную сумму налога.</p>
-      </article>
-      <article class="wide">
-        <h3>«Сводка» показывает, на чём вы зарабатываете</h3>
-        <p>Доход за период и разница с прошлым, средний чек, доход по услугам, неявки, загрузка рабочего времени, расходы и источники клиентов. Первого числа бот присылает итоги месяца.</p>
-      </article>
-      <article>
-        <h3>Клиентская база</h3>
-        <p>История визитов, заказов и оплат, заметки, метки. Импорт из CSV, поиск по телефону в любом формате.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Как начать</span>
-      <h2>Три шага до первой записи, заказа или брони</h2>
-      <p class="lead">Вход через аккаунт Telegram, без паролей и установок.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Откройте бота</h3><span>Нажмите «Старт», затем «Открыть CRM».</span></li>
-      <li><h3>Ответьте на пару вопросов</h3><span>Название, вид деятельности и страна. Остальное можно заполнить позже.</span></li>
-      <li><h3>Начните с текущей работы</h3><span><a href="/guide.html#start-appointment">Запишите клиента</a>, <a href="/guide.html#start-order">примите заказ</a> или <a href="/guide.html#start-rental">поставьте бронь</a>. Для следующих шагов смотрите <a href="/guide.html#start-lessons">занятия по абонементу</a> и <a href="/guide.html#start-quote">согласование сметы</a>.</span></li>
-    </ol>
-    <div class="after-steps"><a class="btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть бота</a></div>
-  </div>
-</section>
-
-<section id="price">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Цена</span>
-      <h2>Оплата звёздами Telegram</h2>
-      <p class="lead">Подписка оформляется прямо в боте через Telegram Stars. Данных банковских карт сервис не получает.</p>
-    </div>
-    <div class="prices">
-      <div class="price">
-        <div class="t">Пробный период</div>
-        <div class="v">7 дней <small>бесплатно</small></div>
-        <p>Все функции сразу после настройки. Не нужно ничего оплачивать, привязывать карту или оформлять подписку.</p>
-      </div>
-      <div class="price main">
-        <div class="t">На 30 дней</div>
-        <div class="v">400<svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path fill="#ffc066" d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg></div>
-        <p>Продлевается автоматически. Дата следующего списания указана в подписках Telegram. Отключить можно в любой момент, доступ сохранится до конца периода.</p>
-      </div>
-      <div class="price">
-        <div class="t">Год сразу</div>
-        <div class="v">4000<svg class="star" viewBox="0 0 24 24" aria-label="Stars"><path fill="#ffc066" d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg> <small>за год</small></div>
-        <p>Одна оплата без автопродления. За неделю до конца бот напомнит.</p>
-      </div>
-    </div>
-    <p class="note">После пробного периода ничего не спишется само: подписку вы оформляете в боте, только если решите продолжить. Не оформили или не продлили? Данные не удаляются: CRM переходит в режим просмотра, а сообщения клиентов продолжают приходить.</p>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Вопросы</span>
-      <h2>Частые вопросы</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Клиенту нужно что-то устанавливать?</summary><p>Нет. Клиент пишет в Telegram: боту по вашей ссылке или вам в личку, если подключён Telegram Business.</p></details>
-      <details><summary>Можно работать с компьютера?</summary><p>Да, в Telegram Desktop или веб-версии Telegram: откройте бота и нажмите «Открыть CRM».</p></details>
-      <details><summary>Подойдёт ли для моей деятельности?</summary><div class="ans">
-        <p>При настройке вы выбираете вид деятельности, и CRM включает нужные разделы. Например:</p>
-        <ul>
-          <li><b>Мастера</b> (маникюр, парикмахер, массаж, косметолог): календарь, онлайн-запись в боте, напоминания клиентам о визите, абонементы.</li>
-          <li><b>Консультанты, репетиторы, психологи, тренеры</b>: серии занятий раз в неделю, групповые занятия, предоплата, переписка с клиентами в одном месте.</li>
-          <li><b>ИП и небольшие компании</b> (ремонт, IT, проекты): заявки, сделки по этапам, заказы со сроками, счёт и акт в PDF для организаций.</li>
-          <li><b>Торговля на заказ</b> (изделия, выпечка, одежда): заказы с позициями, предоплата и остаток, доставка и трек-номер, долги.</li>
-          <li><b>Аренда</b> (квартиры, техника, вещи): календарь каждого объекта, цена за сутки, неделю или месяц, залог.</li>
-        </ul>
-        <p>Если ничего не подошло, выберите «Другое» и включите нужные разделы сами.</p>
-      </div></details>
-      <details><summary>Что будет после 7 бесплатных дней?</summary><div class="ans">
-        <p>Ничего не спишется: подписки нет, пока вы сами её не оформите. После пробного периода есть ещё 2 дня, когда всё работает как прежде. Если подписку не оформить, CRM переходит в режим просмотра.</p>
-        <p><b>Сохраняется и работает:</b> все данные (клиенты, история, записи, заказы, оплаты), чтение чатов, «Сводка», отметка чеков, счета и акты PDF, поддержка. Новые сообщения клиентов продолжают приходить в CRM, ни одно не потеряется.</p>
-        <p><b>Становится недоступно:</b> ответы клиентам, новые записи, заказы и заявки, отметка оплат, изменение данных и настроек. Онлайн-запись в боте закрывается, напоминания клиентам и автоответ не отправляются.</p>
-        <p>Оформили подписку — всё снова работает сразу, с теми же данными.</p>
-      </div></details>
-      <details><summary>Нужна касса или эквайринг?</summary><p>Нет. Деньги вы принимаете как обычно и отмечаете оплату в CRM.</p></details>
-      <details><summary>Можно сменить направление или переехать?</summary><p>Да. В профиле можно поменять деятельность, часовой пояс или страну из доступных. Если начинаете новый бизнес, прежний можно оставить в архиве для просмотра. Подписка сохранится.</p></details>
-      <details><summary>CRM выставляет чеки в налоговую?</summary><p>Нет. Она напоминает выставить чек и хранит отметки. Сам чек вы выставляете в «Мой налог» (Россия), в сервисе МНС (Беларусь) или в налоговом сервисе своей страны.</p></details>
-      <details><summary>Кто видит мои данные?</summary><p>Только вы. Вход через ваш аккаунт Telegram, общего доступа нет. Данные банковских карт и пароли от государственных сервисов не хранятся.</p></details>
-      <details><summary>Клиенты увидят рекламу?</summary><p>Нет. Бот не делает рассылок и не пишет клиентам от себя: только ваши ответы и сообщения, которые вы включили, например напоминания о записи. Клиент видит чат с вами, свои записи и заказы. О SoloGram ему говорит только описание бота и справка /help, которую он открывает сам: там одна строка для тех, кто захочет такую же CRM.</p></details>
-    </div>
-    <p class="faq-more">Подробно обо всех функциях рассказано в <a href="/guide.html">руководстве пользователя</a>.</p>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <img src="/img/logo-256.webp" width="120" height="120" alt="Логотип SoloGram">
-    <h2>Попробуйте 7 дней бесплатно</h2>
-    <p class="lead">Откройте бота и ответьте на пару вопросов. Платить сейчас ничего не нужно: подписку оформите потом, если понравится.</p>
-    <a class="btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть бота</a>
-  </div>
-</section>
+<section class="hero"><div class="wrap split">
+<div><div class="eyebrow">CRM для самозанятых и малого бизнеса</div>
+<h1>Ваш бизнес —<br>прямо <span>в&nbsp;Telegram</span></h1>
+<p>Принимайте заявки, планируйте записи и ведите заказы. SoloGram покажет, кому ответить, когда выдать заказ и сколько осталось получить.</p>
+<div class="actions"><a class="cta" id="hero-cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a><a href="#who">Посмотреть, как работает ↓</a></div>
+<ul class="perks"><li>7 дней бесплатно</li><li>Без карты</li><li>Без установки</li></ul></div>
+<div class="showcase">
+<div class="orbit"></div>
+<a class="phone" href="img/app/chats.jpg" aria-label="Увеличить экран — Переписка с клиентами"><img width="390" height="810" src="img/app/chats.jpg" alt="Переписка с клиентами" fetchpriority="high"></a>
+<div class="bubble"><i>А</i><div><b id="stage">Новое сообщение</b><span id="event">Можно записаться на пятницу?</span></div></div>
+<div class="result"><span>Поступления за день</span><strong id="receipts">570 Br</strong><label>Пример <select aria-label="Валюта примера"><option value="570 Br">BYN</option><option value="18 500 ₽">RUB</option><option value="96 000 ₸">KZT</option><option value="2 450 000 сум">UZS</option><option value="15 800 сом">KGS</option><option value="1 850 сомони">TJS</option><option value="76 000 ֏">AMD</option><option value="325 ₼">AZN</option><option value="3 450 лей">MDL</option><option value="540 ₾">GEL</option></select></label></div>
+<button id="play" hidden>Ⅱ Пауза</button>
+</div></div></section>
+<section class="light problems"><div class="wrap">
+<h2>Знакомая ситуация?</h2>
+<div class="grid">
+<article><h3>«Я уже ответил?»</h3><p>Откройте чаты, где клиент ждёт ответа. Бот напомнит о пропущенном сообщении.</p></article>
+<article><h3>«На когда договорились?»</h3><p>Загляните в карточку клиента. Там есть ближайшая запись и история заказов.</p></article>
+<article><h3>«Сколько мне должны?»</h3><p>Отметьте предоплату. Остаток появится в заказе, а полученная сумма — в сводке.</p></article>
+</div></div></section>
+<section id="who"><div class="wrap">
+<h2>Чем вы занимаетесь?</h2>
+<div class="choices" hidden><button aria-controls="case-calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Услуги</button><button aria-controls="case-group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5M22 9v7"/></svg>Обучение</button><button aria-controls="case-repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a6 6 0 0 0-5 8L3 18a2.1 2.1 0 0 0 3 3l6-6a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></svg>Ремонт</button><button aria-controls="case-order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Продажи</button><button aria-controls="case-rental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-2zM17 7h.01"/></svg>Аренда</button><button aria-controls="case-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v12H3zM7 14h10m-10 3h6"/></svg>Проекты</button></div>
+<div id="day"><article id="case-calendar" class="story split">
+<div><div class="eyebrow">Услуги</div><h3>На 10 утра есть свободное окно</h3><p>В календаре видны свободные интервалы, перерыв и загрузка дня. Предложите время в чате или откройте запись через бота.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:00</b>Клиент спрашивает о свободном времени.</div>
+<div class="time"><b>09:05</b>Вы предлагаете окно перед следующей записью.</div>
+<div class="time"><b>10:50</b>После визита отмечаете посещение и оплату.</div>
+<a href="guide.html#start-appointment">Записать клиента →</a></div>
+<a class="phone" href="img/app/calendar.jpg" aria-label="Увеличить экран — На 10 утра есть свободное окно"><img width="390" height="810" src="img/app/calendar.jpg" alt="На 10 утра есть свободное окно" loading="lazy"></a></article>
+<article id="case-group" class="story split">
+<div><div class="eyebrow">Обучение</div><h3>Три ученика из четырёх</h3><p>В группе по акварели осталось одно место. Отметьте пришедших списком или отдельно по каждому ученику. Для регулярных занятий есть абонементы.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>10:00</b>Проверяете свободные места в группе.</div>
+<div class="time"><b>14:00</b>Добавляете нового ученика.</div>
+<div class="time"><b>17:20</b>Отмечаете посещение после занятия.</div>
+<a href="guide.html#start-lessons">Настроить занятия →</a></div>
+<a class="phone" href="img/app/group.jpg" aria-label="Увеличить экран — Три ученика из четырёх"><img width="390" height="810" src="img/app/group.jpg" alt="Три ученика из четырёх" loading="lazy"></a></article>
+<article id="case-repair" class="story split">
+<div><div class="eyebrow">Ремонт</div><h3>Камеру уже приняли. Цена будет после диагностики</h3><p>Сохраните модель, комплектность и жалобу клиента. Когда причина станет известна, добавьте работы и согласуйте стоимость.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:30</b>Принимаете камеру в сумке без зарядки.</div>
+<div class="time"><b>12:00</b>Сообщаете стоимость после диагностики.</div>
+<div class="time"><b>17:00</b>Отмечаете готовность и договариваетесь о выдаче.</div>
+<a href="guide.html#guide-quote">Согласовать стоимость →</a></div>
+<a class="phone" href="img/app/repair.jpg" aria-label="Увеличить экран — Камеру уже приняли. Цена будет после диагностики"><img width="390" height="810" src="img/app/repair.jpg" alt="Камеру уже приняли. Цена будет после диагностики" loading="lazy"></a></article>
+<article id="case-order" class="story split">
+<div><div class="eyebrow">Продажи</div><h3>Предоплата есть. Сколько осталось?</h3><p>Два набора керамики стоят 49 200 ₸. Клиент уже внёс 20 000 ₸. В заказе видны и платёж, и остаток в 29 200 ₸.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>10:00</b>Добавляете два набора в заказ.</div>
+<div class="time"><b>11:30</b>Отмечаете предоплату.</div>
+<div class="time"><b>16:00</b>При выдаче сверяете остаток и вносите второй платёж.</div>
+<a href="guide.html#start-order">Принять заказ →</a></div>
+<a class="phone" href="img/app/order.jpg" aria-label="Увеличить экран — Предоплата есть. Сколько осталось?"><img width="390" height="810" src="img/app/order.jpg" alt="Предоплата есть. Сколько осталось?" loading="lazy"></a></article>
+<article id="case-rental" class="story split">
+<div><div class="eyebrow">Аренда</div><h3>Две камеры и штатив в одной брони</h3><p>Проверьте состав комплекта, стоимость и время возврата. Можно выдать вещи вместе, принять по частям и учесть залог отдельно.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>10:00</b>Бронируете оборудование на вечер.</div>
+<div class="time"><b>18:20</b>Выдаёте комплект и отмечаете залог.</div>
+<div class="time"><b>20:20</b>Проверяете, всё ли вернули.</div>
+<a href="guide.html#start-rental">Оформить бронь →</a></div>
+<a class="phone" href="img/app/rental.jpg" aria-label="Увеличить экран — Две камеры и штатив в одной брони"><img width="390" height="810" src="img/app/rental.jpg" alt="Две камеры и штатив в одной брони" loading="lazy"></a></article>
+<article id="case-quote" class="story split">
+<div><div class="eyebrow">Проекты</div><h3>Смета, которую можно отправить клиенту</h3><p>В примере дизайн логотипа стоит 35 000 ₽. Укажите срок действия цены. Получите PDF для пересылки и отметьте решение клиента, когда он ответит.</p>
+</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:00</b>Обсуждаете дизайн логотипа.</div>
+<div class="time"><b>11:00</b>Отправляете смету в PDF.</div>
+<div class="time"><b>15:30</b>Получаете ответ и отмечаете согласование.</div>
+<a href="guide.html#start-quote">Подготовить смету →</a></div>
+<a class="phone" href="img/app/quote.jpg" aria-label="Увеличить экран — Смета, которую можно отправить клиенту"><img width="390" height="810" src="img/app/quote.jpg" alt="Смета, которую можно отправить клиенту" loading="lazy"></a></article></div>
+<p class="fine">Работаете иначе? При настройке выберите «Другое» и включите нужные разделы. В CRM время и валюта зависят от настроек бизнеса. На сайте показаны отдельные примеры для разных стран.</p>
+</div></section>
+<section id="screens" class="light"><div class="wrap">
+<h2>Загляните внутрь SoloGram</h2>
+<div class="choices" hidden><button aria-controls="slide-home">Главная</button><button aria-controls="slide-chats">Переписка</button><button aria-controls="slide-chat">Диалог</button><button aria-controls="slide-calendar">Календарь</button><button aria-controls="slide-visits">Записи</button><button aria-controls="slide-customer">Клиенты</button><button aria-controls="slide-order">Заказы</button><button aria-controls="slide-rental">Аренда</button><button aria-controls="slide-summary">Сводка</button></div>
+<div class="gallery"><article class="slide split" id="slide-home"><a class="phone" href="img/app/home.jpg" aria-label="Увеличить экран — Главная — Что осталось сделать сегодня"><img width="390" height="810" src="img/app/home.jpg" alt="Главная — Что осталось сделать сегодня" loading="lazy"></a><div><div class="eyebrow">Главная</div><h3>Что осталось сделать сегодня</h3><p>Проверьте ближайший визит и отметьте, кто пришёл и оплатил услугу.</p></div></article>
+<article class="slide split" id="slide-chats"><a class="phone" href="img/app/chats.jpg" aria-label="Увеличить экран — Переписка — Кто ждёт ответа"><img width="390" height="810" src="img/app/chats.jpg" alt="Переписка — Кто ждёт ответа" loading="lazy"></a><div><div class="eyebrow">Переписка</div><h3>Кто ждёт ответа</h3><p>Отфильтруйте непрочитанные чаты или найдите разговор по имени и телефону.</p></div></article>
+<article class="slide split" id="slide-chat"><a class="phone" href="img/app/chat.jpg" aria-label="Увеличить экран — Диалог — От сообщения к записи"><img width="390" height="810" src="img/app/chat.jpg" alt="Диалог — От сообщения к записи" loading="lazy"></a><div><div class="eyebrow">Диалог</div><h3>От сообщения к записи</h3><p>Прямо из чата можно предложить время, создать заказ или запланировать напоминание.</p></div></article>
+<article class="slide split" id="slide-calendar"><a class="phone" href="img/app/calendar.jpg" aria-label="Увеличить экран — Календарь — Где есть свободное время"><img width="390" height="810" src="img/app/calendar.jpg" alt="Календарь — Где есть свободное время" loading="lazy"></a><div><div class="eyebrow">Календарь</div><h3>Где есть свободное время</h3><p>Посмотрите загрузку дня и выберите свободное окно между визитами.</p></div></article>
+<article class="slide split" id="slide-visits"><a class="phone" href="img/app/visits.jpg" aria-label="Увеличить экран — Записи — Расписание по дням"><img width="390" height="810" src="img/app/visits.jpg" alt="Записи — Расписание по дням" loading="lazy"></a><div><div class="eyebrow">Записи</div><h3>Расписание по дням</h3><p>Сверьте время, имя клиента и услугу в списке предстоящих визитов.</p></div></article>
+<article class="slide split" id="slide-customer"><a class="phone" href="img/app/customer.jpg" aria-label="Увеличить экран — Клиенты — История под рукой"><img width="390" height="810" src="img/app/customer.jpg" alt="Клиенты — История под рукой" loading="lazy"></a><div><div class="eyebrow">Клиенты</div><h3>История под рукой</h3><p>Когда был последний визит, сколько было заказов и какую сумму клиент уже оплатил.</p></div></article>
+<article class="slide split" id="slide-order"><a class="phone" href="img/app/order.jpg" aria-label="Увеличить экран — Заказы — Сколько осталось получить"><img width="390" height="810" src="img/app/order.jpg" alt="Заказы — Сколько осталось получить" loading="lazy"></a><div><div class="eyebrow">Заказы</div><h3>Сколько осталось получить</h3><p>Проверьте состав заказа и остаток после предоплаты.</p></div></article>
+<article class="slide split" id="slide-rental"><a class="phone" href="img/app/rental.jpg" aria-label="Увеличить экран — Аренда — Что выдать и когда принять"><img width="390" height="810" src="img/app/rental.jpg" alt="Аренда — Что выдать и когда принять" loading="lazy"></a><div><div class="eyebrow">Аренда</div><h3>Что выдать и когда принять</h3><p>В одной брони видны вещи, количество, время и стоимость проката.</p></div></article>
+<article class="slide split" id="slide-summary"><a class="phone" href="img/app/summary.jpg" aria-label="Увеличить экран — Сводка — Какие услуги приносят доход"><img width="390" height="810" src="img/app/summary.jpg" alt="Сводка — Какие услуги приносят доход" loading="lazy"></a><div><div class="eyebrow">Сводка</div><h3>Какие услуги приносят доход</h3><p>За день поступило 570 Br. Сравните результат с предыдущим днём и посмотрите, какие услуги принесли больше.</p></div></article>
+<div class="controls" hidden><button aria-label="Предыдущий экран">←</button><span role="status"></span><button aria-label="Следующий экран">→</button></div>
+</div><p class="fine">Листайте экраны или нажмите на снимок, чтобы увеличить. Все данные в примерах вымышлены.</p>
+</div></section>
+<section class="client"><div class="wrap split"><div><h2>Что увидит клиент?</h2>
+<p>Анна спрашивает о записи в Telegram. Вы открываете её сообщение в CRM и предлагаете время. Анне достаточно ответить в том же чате.</p>
+<h3>Через бота</h3><p>Дайте клиенту ссылку на ваш бизнес. Можно включить самостоятельный выбор услуги и времени.</p>
+<h3>Через Telegram Business</h3><p>Подключите нужные личные чаты, если пользуетесь Premium. Оба способа работают и вместе.</p>
+<a href="guide.html#s3">Как подключить переписку →</a></div>
+<div class="pair"><div><b>Вы в CRM</b><a class="phone" href="img/app/chat.jpg" aria-label="Увеличить экран — Сообщение Анны в CRM"><img width="390" height="810" src="img/app/chat.jpg" alt="Сообщение Анны в CRM" loading="lazy"></a></div>
+<div><b>Клиент в Telegram</b><div class="example"><strong>Студия «Лето»</strong><small>Пример диалога</small><p>Здравствуйте! Можно записаться на стрижку в пятницу?</p><p>Свободно в 15:00 и 16:30. Когда удобнее?</p><p>В 15:00, спасибо!</p><p>Записали вас на пятницу, 15:00.</p></div></div></div>
+</div></section>
+<section id="features" class="light"><div class="wrap"><h2>Что ещё умеет SoloGram</h2><div class="grid">
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6"/></svg><h3><a href="guide.html#s8">Заявки и сделки ↗</a></h3><p>Ведите клиента от первого обращения до согласования сметы и заказа.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg><h3><a href="guide.html#s7">Напоминания ↗</a></h3><p>Напомните о визите, предложите освободившееся окно или поставьте задачу себе.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H7M3 17H2V5M14 9h4l4 4v4h-1M14 17h3M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M21 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><h3><a href="guide.html#guide-handover">Выдача и доставка ↗</a></h3><p>Планируйте самовывоз, храните адрес доставки и трек-номер в заказе.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H5a2 2 0 0 1 0-4h13v4M3 4v14a2 2 0 0 0 2 2h15V6M20 10h-5a3 3 0 0 0 0 6h5M15 13h.1"/></svg><h3><a href="guide.html#s9">Деньги и документы ↗</a></h3><p>Учитывайте предоплаты, долги и возвраты. Готовьте счета и акты в PDF.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg><h3><a href="guide.html#s10">Чеки и налоги ↗</a></h3><p>Настройте напоминания. Чеки вы выставляете сами в своём налоговом сервисе.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg><h3><a href="guide.html#s12">Итоги работы ↗</a></h3><p>Сравните доход по услугам, расходы и средний чек за разные периоды.</p></article>
+</div></div></section>
+<section id="how"><div class="wrap split"><div><h2>С чего начать</h2><ol>
+<li>Откройте бота на телефоне или компьютере. Нажмите «Старт», затем «Открыть CRM».</li>
+<li>Укажите название бизнеса, вид деятельности и страну. Проверьте часовой пояс и настройки работы.</li>
+<li>Добавьте первую запись, заказ или бронь. Если уже есть база клиентов, перенесите её из CSV.</li></ol><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Открыть в Telegram</a></div>
+<div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><h3>Ваши данные под вашим контролем</h3><p>Вход через Telegram. Доступ к рабочему пространству есть только у владельца. Сервис не получает данные вашей банковской карты.</p><p>Выгрузите клиентов, оплаты и расходы в CSV в разделе «Импорт и выгрузка».</p>
+<a href="guide.html#s14">Управление данными</a> · <a href="privacy.html">Конфиденциальность</a></div></div></section>
+<section id="price" class="light"><div class="wrap"><h2>Сколько стоит SoloGram?</h2>
+<p>Все функции доступны сразу. Через 7 дней вы сами решаете, нужна ли подписка. Оплата в Telegram Stars.</p>
+<div class="grid">
+<article><h3>Пробный период</h3><strong>7 дней</strong>Без карты и автоматических списаний.</article>
+<article><h3>На 30 дней</h3><strong>400 <span aria-label="Stars">★</span></strong>С автопродлением. Его можно отключить в любой момент.</article>
+<article><h3>На 365 дней</h3><strong>4 000 <span aria-label="Stars">★</span></strong>Один платёж без продления.<b>Экономия 800 ★</b>по сравнению с 12 платежами по 400&nbsp;★.</article>
+</div>
+<details><summary>Где купить Stars и сколько они стоят?</summary><p>Stars — звёзды Telegram для оплаты цифровых услуг. Купить их можно в самом Telegram. Звёзды также предлагают сторонние площадки цифровых товаров. Перед покупкой проверьте продавца, аккаунт получателя и итоговую сумму. Цена в вашей валюте может отличаться в зависимости от региона, местных налогов, комиссии и курса конвертации. SoloGram не продаёт звёзды. <a href="https://telegram.org/tos/stars">Условия Telegram Stars</a>.</p></details>
+<details><summary>Как отключить продление или получить помощь?</summary><p>В боте отправьте /cancel или откройте «Настройки → Telegram Stars → Подписки» в Telegram. Доступ сохранится до конца оплаченного периода. По вопросам оплаты подписки и возврата отправьте /paysupport.</p></details>
+<p><b>Данные сохранятся.</b> Без продления вы сможете просматривать историю, а сообщения клиентов продолжат поступать. <a href="guide.html#s2">Подробнее о режиме просмотра</a></p>
+<a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a></div></section>
+<section id="faq"><div class="wrap"><aside><h2>Частые вопросы</h2><div class="help"><p>Не нашли ответ? Расскажите, чем занимаетесь. Поможем разобраться, подойдёт ли вам SoloGram.</p><a class="support" href="contacts.html">Написать в поддержку</a><a href="guide.html">Руководство →</a></div></aside><div>
+<details><summary>Нужен ли Telegram Premium?</summary><p>Для работы через бота достаточно обычного аккаунта Telegram. Premium нужен для подключения Telegram Business, если вы хотите отвечать из CRM в личных чатах.</p></details>
+<details><summary>Что нужно установить мне и клиенту?</summary><p>Достаточно Telegram на телефоне или компьютере. Откройте бота и нажмите «Открыть CRM». Клиент пишет по вашей ссылке. Ему не нужна учётная запись в SoloGram.</p></details>
+<details><summary>Можно работать без онлайн-записи?</summary><p>Да. Вносите визиты вручную, принимайте заказы или ведите аренду. Самостоятельную запись клиентов можно включить позже.</p></details>
+<details><summary>Подойдёт ли SoloGram для ремонта и проката?</summary><p>В ремонте можно принять вещь до согласования цены и найти заказ по модели или серийному номеру. В прокате есть календарь объектов, залоги и частичный возврат комплектов.</p></details>
+<details><summary>Как перенести клиентов из Excel и забрать данные?</summary><p>Сохраните таблицу в CSV. В настройках откройте «Импорт и выгрузка» и сверьтесь с образцом. Клиентов, оплаты и расходы можно выгрузить в CSV.</p></details>
+<details><summary>Какие страны поддерживаются?</summary><p>В справочнике есть Беларусь, Россия, Казахстан, Узбекистан, Кыргызстан, Таджикистан, Армения, Азербайджан, Молдова и Грузия. Актуальный список доступных стран виден при настройке. При переезде можно изменить страну и часовой пояс.</p></details>
+<details><summary>Можно дать доступ сотруднику?</summary><p>Сейчас с базой работает один владелец через свой аккаунт Telegram. Общего доступа для команды нет.</p></details>
+<details><summary>Как принимать деньги от клиентов?</summary><p>Принимайте оплату привычным способом, например наличными, картой или переводом. Вносите полученные суммы вручную. SoloGram рассчитает остаток. Звёзды нужны только для подписки на CRM.</p></details>
+<details><summary>Кто выставляет чеки?</summary><p>Вы сами выставляете чек в налоговом сервисе. SoloGram напоминает о нём и сохраняет отметку. Есть шаблоны НПД для Беларуси и России, а также настройки своего режима.</p></details>
+<details><summary>Что будет после 7 бесплатных дней?</summary><p>Автоматического списания нет. Ещё два дня все функции доступны. Затем без подписки останется просмотр. Сообщения клиентов продолжат приходить, но отвечать из CRM, менять данные и принимать онлайн-записи можно будет после оплаты.</p></details>
+<details><summary>Увидят ли клиенты рекламу?</summary><p>Рекламных рассылок нет. Клиенту приходят ваши ответы и включённые сообщения, например напоминания. Название SoloGram есть в описании и справке бота.</p></details>
+</div></div></section>
+<section class="end"><div class="wrap"><img loading="lazy" src="img/logo-128.webp" alt=""><h2>Попробуйте SoloGram в деле</h2><p>7 дней бесплатно. Продолжайте по подписке, только если захотите.</p><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Начать бесплатно</a></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 SoloGram</span>
-    <span><a href="/guide.html">Руководство</a> · <a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a> · <a href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">@sologram_crm_bot</a></span>
-  </div>
-</footer>
-
-<div class="sticky-cta" id="sticky-cta"><a class="btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть бота · 7 дней бесплатно</a></div>
-
-<script>
-  (function () {
-    // Yandex Metrica counter: loaded by consent.js once the visitor accepts cookies.
-    var YM_ID = 113790224;
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("[data-goal]");
-      if (a && YM_ID && typeof window.ym === "function") window.ym(YM_ID, "reachGoal", a.getAttribute("data-goal"));
-    });
-    // The phone's earnings card shows the currencies in turn: RUB at rest, then BYN and KZT.
-    var earned = document.getElementById("earned");
-    if (earned && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(function () {
-        earned.style.opacity = 0;
-        setTimeout(function () {
-          var rest = earned.getAttribute("data-alt").split("|");
-          var next = rest.shift();
-          rest.push(earned.textContent);
-          earned.setAttribute("data-alt", rest.join("|"));
-          earned.textContent = next;
-          earned.style.opacity = 1;
-        }, 300);
-      }, 3500);
-    }
-    var hero = document.getElementById("hero-cta"), bar = document.getElementById("sticky-cta");
-    if (hero && bar && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        bar.classList.toggle("show", !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
-      }).observe(hero);
-    }
-  })();
-</script>
-<script src="/consent.js"></script>
-</body>
-</html>
+<footer class="wrap row"><span>© 2026 SoloGram</span><a href="guide.html">Руководство</a><a href="contacts.html">Контакты</a><a href="privacy.html">Конфиденциальность</a><button id="cookies">Настройки cookies</button><a href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot">@sologram_crm_bot</a></footer>
+<div class="sticky-cta" hidden><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a></div>
+<dialog aria-label="Экран SoloGram"><form method="dialog"><button>Закрыть ×</button></form><img alt=""></dialog>
+<script src="consent.js"></script>
+</body></html>
