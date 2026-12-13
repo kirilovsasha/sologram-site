@@ -53,6 +53,30 @@ p{margin:12px 0 20px;max-width:67ch}
 .bubble i{border-radius:50%;background:#2863d5;display:grid;place-items:center;width:36px;height:36px;font-style:normal}
 .bubble span,.result span{display:block;font-size:14px;color:#d9e8ff}
 #play{position:absolute;bottom:0;min-height:40px;font-size:14px}
+.country-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
+.country-link:hover{text-decoration:underline}
+#countries{padding:36px 0;background:linear-gradient(115deg,#091a46,#0a2355);border-top:1px solid #80baff30}
+#countries .wrap{display:grid;grid-template-columns:30% 1fr;gap:4%;align-items:center}
+#countries h2{font-size:clamp(22px,2vw,27px);margin:0}
+#countries p{margin:10px 0 0;font-size:15px}
+#countries dl{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 12px;margin:0}
+#countries dt{font-weight:600;font-size:16px}
+#countries dd{margin:2px 0 0;color:#78ddff;font-size:13px;font-weight:500;letter-spacing:.07em}
+@media(max-width:1050px){
+  #countries .wrap{grid-template-columns:1fr;gap:22px}
+  #countries p{max-width:none}
+}
+@media(max-width:700px){
+  #countries{padding:28px 0}
+  #countries dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%}
+  #countries dl div{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+  #countries dt{font-size:clamp(14px,3.8vw,16px)}
+  #countries dd{font-size:12px;letter-spacing:.03em}
+  .country-link{margin-top:4px}
+}
+@media(max-width:350px){
+  #countries dl div{display:block;padding:7px 0}
+}
 .light{background:#f3f7ff;color:#0c1e49;--muted:#425777;--line:#cbd8ef;--blue:#1158ba}
 .grid p{margin-bottom:0}
 .choices{gap:8px;margin-bottom:32px}

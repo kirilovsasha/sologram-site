@@ -52,6 +52,26 @@ for (const engine of [chromium, webkit]) {
         await page.locator(".sg-cookie .n").click();
       }
       await check("home " + width);
+      assert.equal(await page.getAttribute(".country-link", "href"), "#countries");
+      const countries = await page.locator("#countries dl > div").evaluateAll((items) =>
+        items.map((item) => [item.querySelector("dt").textContent, item.querySelector("dd").textContent]),
+      );
+      assert.deepEqual(countries, [
+        ["Беларусь", "BYN"],
+        ["Россия", "RUB"],
+        ["Казахстан", "KZT"],
+        ["Узбекистан", "UZS"],
+        ["Кыргызстан", "KGS"],
+        ["Таджикистан", "TJS"],
+        ["Армения", "AMD"],
+        ["Азербайджан", "AZN"],
+        ["Молдова", "MDL"],
+        ["Грузия", "GEL"],
+      ]);
+      await page.click(".country-link");
+      assert.equal(new URL(page.url()).hash, "#countries");
+      assert.ok(await page.locator("#countries h2").evaluate((h) => h.getBoundingClientRect().top >= document.querySelector("header").offsetHeight - 1));
+      await page.evaluate(() => window.scrollTo(0, 0));
       assert.equal(await page.locator(".hero select").count(), 0);
       assert.equal(await page.textContent("#receipts"), "570 Br");
       assert.equal(await page.textContent(".sample small"), "Пример · Студия красоты");
