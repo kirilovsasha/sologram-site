@@ -57,6 +57,14 @@
   .toc a { color: inherit; text-decoration: none; }
   .toc .n { display: inline-block; width: 20pt; color: var(--accent); font-weight: 700; }
   @media screen and (max-width: 600px) { h1 { font-size: 21pt; margin-top: 12pt; } .toc { columns: 1; } }
+  .shortcuts {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+  .shortcuts a, #matches a {display:block;padding:11px 14px;border-radius:12px;background:#edf5ff;color:#124797;text-decoration:none}
+  .shortcuts a:hover, #matches a:hover {background:#dcecff}
+  #lookup input {box-sizing:border-box;width:100%;padding:14px;border-radius:12px;border:1px solid #8099bc;font:inherit;font-size:16px;margin:6px 0}
+  #matches a {margin:5px 0}
+  #matches small {display:block;font-size:10pt;color:#344763}
+  @media screen { [id^="start-"], #matches {scroll-margin-top:80px} }
+  @media print {#lookup,.shortcuts {display:none}}
   @media screen { html { scroll-padding-block-start: 5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
@@ -82,6 +90,20 @@
 <h1>Руководство SoloGram</h1>
 <p class="sub">Как вести переписку, записи, заказы, оплаты и чеки в Telegram.</p>
 
+<div id="lookup" hidden role="search">
+  <label for="query"><b>Найти инструкцию</b></label>
+  <input id="query" type="search" placeholder="Например, залог или импорт CSV" maxlength="100" autocomplete="off">
+  <div role="status" id="found"></div>
+  <div id="matches"></div>
+</div>
+<nav class="shortcuts" aria-label="Первые шаги">
+  <a href="#start-appointment">Записать клиента</a>
+  <a href="#start-order">Принять заказ</a>
+  <a href="#start-rental">Добавить объект аренды</a>
+  <a href="#s3">Подключить сообщения</a>
+  <a href="#s7">Настроить онлайн-запись</a>
+  <a href="#guide-import">Перенести клиентов из CSV</a>
+</nav>
 <ul class="toc" id="contents">
   <li><a href="#s1"><span class="n">1</span>Быстрый старт</a></li>
   <li><a href="#s2"><span class="n">2</span>Пробный период и подписка</a></li>
@@ -153,6 +175,7 @@
     <li><b>Год сразу</b> — 4000 Stars одной оплатой, без автопродления; за неделю до конца бот напомнит, а следующий год можно оплатить и заранее — оставшиеся дни сохранятся. С помесячной подписки можно <span class="ui">Перейти на год</span>: продление отключится, уже оплаченные дни сохранятся.</li>
   </ul>
   <p>Оформить: <span class="ui">Ещё → Настройки → Подписка на CRM</span> (или <span class="ui">Продлить</span> на баннере), либо команда <code>/subscribe</code>. Отметьте согласие с условиями (<code>/terms</code>) и оплатите счёт в Telegram. Доступ продлевается, как только Telegram подтвердит платёж, — приложение разблокируется само. Оплата только через Stars, данных банковских карт CRM не получает.</p>
+  <p>Stars — звёзды Telegram для оплаты цифровых услуг. Купить их можно в самом Telegram. Звёзды также предлагают сторонние площадки цифровых товаров. Перед покупкой проверьте продавца, аккаунт получателя и итоговую сумму. Цена в вашей валюте может отличаться в зависимости от региона, местных налогов, комиссии и курса конвертации. SoloGram не продаёт звёзды. <a href="https://telegram.org/tos/stars">Условия Telegram Stars</a>.</p>
   <p>Если Stars списались, а на экране подписки ещё ждут подтверждения, нажмите <span class="ui">Проверить оплату</span> через несколько минут. На том же устройстве экран ожидания доступен до пяти минут после закрытия окна оплаты. Если доступ не появился, напишите <code>/paysupport</code> в боте перед повторной оплатой.</p>
   <p>Если доступны оба срока, выберите 30 дней с продлением или 365 дней без продления. Проверьте сумму в Stars и примите условия, если бот запрашивает согласие. Выбор срока сам по себе ничего не списывает.</p>
   <h3>Отмена продления</h3>
@@ -179,7 +202,7 @@
     <tr><td>Ссылка для записи</td><td>Сразу открывает в боте выбор услуги и времени (если включена онлайн-запись, раздел 7). Удобно для профиля, визитки, сторис. Перед отправкой нажмите <span class="ui">Проверить ссылку для записи</span> и выберите услугу, чтобы увидеть ближайшее время для нового клиента. Если онлайн-запись выключена, включите её в разделе «Настройки записи через бота» под результатом проверки. Если не хватает рабочих часов или услуг, из результата можно открыть нужную настройку. После возврата проверка повторится. Для отдельной услуги нажмите <span class="ui">Поделиться ссылкой на услугу</span>. Клиент сразу увидит доступные дни по ней. При смене ссылки бизнеса старые ссылки на его услуги тоже перестают работать.</td></tr>
     <tr><td>Telegram Business<br>(нужен Premium)</td><td>Клиенты пишут вам в личку, переписка попадает в CRM, ответы уходят от вашего имени. Подключение: Telegram → Настройки → Telegram Business → Чат-боты → добавьте бота CRM, выберите чаты и включите право отвечать. В CRM статус станет «Подключено».</td></tr>
     <tr><td>Вручную</td><td>Кто позвонил или пришёл сам: <span class="ui">Добавить клиента</span> во вкладке «Клиенты», <span class="ui">+ Новая заявка</span> в «Заявках» (с возможной суммой в любой валюте бизнеса — она видна в заявке, подставится в сделку из неё, а у открытой заявки исправляется в чате кнопкой <span class="ui">Изменить сумму</span>) или прямо при записи в окне «Кого записать?».</td></tr>
-    <tr><td>Импорт</td><td>Загрузите CSV через <span class="ui">Ещё → Настройки → Импорт и выгрузка</span>. В разделе «Формат CSV и пример файла» есть образец. Пока база пустая, доступно и <span class="ui">Клиенты → Импортировать из файла</span>. CRM сравнивает полные номера с учётом кода страны и Telegram-имена. Для клиентов из другой страны укажите телефон с международным кодом. Импортированные считаются постоянными клиентами. В блоке «Пропущенные строки» можно посмотреть номера строк исходного файла и причину совпадения. Если совпадение найдено в CRM, можно открыть карточку клиента. Полный отчёт доступен в CSV. Кнопка «Скачать строки для исправления» сохраняет исходные ячейки строк с ошибками, их номера и причины. Исправьте ошибки в скачанном файле и загрузите его снова.</td></tr>
+    <tr id="guide-import"><td>Импорт</td><td>Загрузите CSV через <span class="ui">Ещё → Настройки → Импорт и выгрузка</span>. В разделе «Формат CSV и пример файла» есть образец. Пока база пустая, доступно и <span class="ui">Клиенты → Импортировать из файла</span>. CRM сравнивает полные номера с учётом кода страны и Telegram-имена. Для клиентов из другой страны укажите телефон с международным кодом. Импортированные считаются постоянными клиентами. В блоке «Пропущенные строки» можно посмотреть номера строк исходного файла и причину совпадения. Если совпадение найдено в CRM, можно открыть карточку клиента. Полный отчёт доступен в CSV. Кнопка «Скачать строки для исправления» сохраняет исходные ячейки строк с ошибками, их номера и причины. Исправьте ошибки в скачанном файле и загрузите его снова.</td></tr>
   </table>
   <p>Личный чат, попавший в CRM по ошибке, можно убрать: в чате — <span class="ui">⋯ → Исключить чат из CRM</span>. Сообщения такого клиента перестают сохраняться, напоминания и чеки ему не уходят. Передумали — в карточке клиента <span class="ui">Вернуть чат</span>.</p>
   <p>В новых и отредактированных сообщениях CRM скрывает номера карт, которые распознал Telegram. Это действует для текста и подписей к вложениям в обоих каналах.</p>
@@ -513,6 +536,47 @@
   <p><span class="ui">Ещё → Настройки → Поддержка</span> или <code>/support</code>. По оплате подписки — <code>/paysupport</code>.</p>
 </section>
 
+<script>
+(() => {
+  const input = document.getElementById("query");
+  const results = document.getElementById("matches");
+  const status = document.getElementById("found");
+  const normalize = s => s.toLowerCase().replaceAll("ё", "е");
+  const entries = Array.from(document.querySelectorAll("section h2, section h3, section p, section li, section tr, section .note"), (node, i) => {
+    const section = node.closest("section");
+    const title = section.querySelector("h2").textContent.replace(/^[0-9]+/, "");
+    const text = node.textContent.trim();
+    const target = node.closest("[id]:not(section)") || node;
+    if (!target.id) target.id = "guide-hit-" + i;
+    return {text, title, id:target.id, key:normalize(text), heading:node.matches("h2,h3")};
+  });
+  document.getElementById("lookup").hidden = false;
+  function search() {
+    results.replaceChildren();
+    const query = normalize(input.value.trim());
+    status.textContent = "";
+    if (!query) return;
+    const words = query.split(/\s+/);
+    const hits = entries.filter(row => words.every(word => row.key.includes(word)))
+      .sort((a,b) => Number(b.heading) - Number(a.heading));
+    status.textContent = hits.length ? "Совпадений — " + hits.length + (hits.length > 10 ? ". Показаны первые 10, уточните запрос." : "") : "Ничего не найдено. Попробуйте другое слово.";
+    for (const row of hits.slice(0,10)) {
+      const link = document.createElement("a");
+      link.href = "#" + row.id;
+      const excerpt = document.createElement("small");
+      const start = Math.max(0, row.key.indexOf(words[0]) - 40);
+      excerpt.textContent = (start ? "…" : "") + row.text.slice(start,start+135) + (row.text.length > start+135 ? "…" : "");
+      link.append(row.title,excerpt);
+      results.append(link);
+    }
+  }
+  input.addEventListener("input", search);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && results.firstChild) results.firstChild.click();
+  });
+  search();
+})();
+</script>
 <script>
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-goal]");
