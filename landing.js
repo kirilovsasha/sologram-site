@@ -83,12 +83,38 @@ const frames = [
   ["Запись подтверждена", "Клиент получил сообщение", "✓"],
   ["Оплата отмечена", "Визит завершён", "✓"],
 ];
+// Independent examples for different businesses, not exchange rates.
+const samples = [
+  ["570 Br", "Студия красоты"],
+  ["18 500 ₽", "Мастерская"],
+  ["96 000 ₸", "Прокат техники"],
+  ["2 450 000 сум", "Магазин"],
+  ["15 800 сом", "Фотостудия"],
+  ["1 850 сомони", "Ремонт техники"],
+  ["76 000 ֏", "Кондитерская"],
+  ["325 ₼", "Языковая школа"],
+  ["3 450 лей", "Ателье"],
+  ["540 ₾", "Аренда жилья"],
+];
+let sampleTick = 0;
+const sample = find(".sample");
+function nextSample() {
+  sampleTick = (sampleTick + 1) % (samples.length * 2);
+  if (sampleTick % 2) return;
+  const [amount, business] = samples[sampleTick / 2];
+  find("#receipts").textContent = amount;
+  sample.querySelector("small").textContent = "Пример · " + business;
+  if (!motion.matches) {
+    sample.animate([{ opacity: 0.3, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], 320);
+  }
+}
 const play = find("#play");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches;
 let frame = 0;
 function playback() {
   play.textContent = paused ? "▷ Смотреть пример" : "Ⅱ Пауза";
+  play.setAttribute("aria-label", paused ? "Запустить демонстрацию" : "Приостановить демонстрацию");
 }
 play.hidden = false;
 play.onclick = () => {
@@ -102,6 +128,7 @@ motion.addEventListener("change", () => {
 playback();
 setInterval(() => {
   if (paused || dialog.open || document.hidden || find(".hero").getBoundingClientRect().bottom < 0) return;
+  nextSample();
   frame = (frame + 1) % frames.length;
   const [title, description, icon] = frames[frame];
   find("#stage").textContent = title;
@@ -126,9 +153,3 @@ const observer = new IntersectionObserver(syncBar);
 [...actions, find("footer")].forEach((node) => observer.observe(node));
 new MutationObserver(syncBar).observe(menu, { attributes: true });
 syncBar();
-const currency = find(".result select");
-function showReceipts() {
-  find("#receipts").textContent = currency.value;
-}
-currency.onchange = showReceipts;
-showReceipts();

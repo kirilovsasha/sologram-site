@@ -52,12 +52,9 @@ for (const engine of [chromium, webkit]) {
         await page.locator(".sg-cookie .n").click();
       }
       await check("home " + width);
-      const amounts = await page.locator(".result option").evaluateAll((nodes) => nodes.map((node) => node.value));
-      assert.equal(amounts.length, 10);
-      for (const value of amounts) {
-        await page.selectOption(".result select", value);
-        assert.equal(await page.textContent("#receipts"), value);
-      }
+      assert.equal(await page.locator(".hero select").count(), 0);
+      assert.equal(await page.textContent("#receipts"), "570 Br");
+      assert.equal(await page.textContent(".sample small"), "Пример · Студия красоты");
       const links = await page.locator("a[data-goal]").evaluateAll((nodes) => nodes.map((n) => n.href));
       assert.ok(links.length >= 5 && links.every((href) => href === "https://t.me/sologram_crm_bot?start=site"));
       const questions = await page
@@ -140,6 +137,28 @@ for (const engine of [chromium, webkit]) {
       }
       console.log("PASS", engine.name(), width);
     }
+    await page.clock.install();
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(base);
+      await page.clock.runFor(6200);
+      assert.equal(await page.textContent("#receipts"), "570 Br");
+      await page.click("#play");
+      const samples = new Set();
+      const bounds = await page.locator(".result").boundingBox();
+      for (let i = 0; i < 10; i++) {
+        samples.add(await page.textContent("#receipts"));
+        assert.ok(await page.locator(".sample").evaluate((el) => el.scrollWidth <= el.clientWidth));
+        assert.deepEqual(await page.locator(".result").boundingBox(), bounds);
+        await page.clock.runFor(6000);
+      }
+      assert.equal(samples.size, 10);
+      await page.click("#play");
+      const stopped = await page.textContent(".showcase");
+      await page.clock.runFor(9000);
+      assert.equal(await page.textContent(".showcase"), stopped);
+    }
+    console.log("PASS", engine.name(), "receipt samples and pause");
   } finally {
     await browser.close();
   }
