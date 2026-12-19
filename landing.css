@@ -30,7 +30,7 @@ header{background:#fffffff5;border-bottom:1px solid #196ed61c;position:sticky;to
 header .row{height:76px}
 .brand,nav a,.cta,.preview{text-decoration:none}
 .brand{font:600 19px Unbounded,system-ui,sans-serif;color:var(--ink);gap:10px}
-.brand img{border-radius:11px}
+.brand .sg-mark{border-radius:11px}
 nav{gap:clamp(15px,1.9vw,31px)}
 nav a{font-size:15px;font-weight:500;color:var(--ink)}
 nav a:hover,.preview:hover{color:var(--blue)}
@@ -283,9 +283,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){
   header .row{gap:5px}
   header .cta{font-size:13px;padding:8px 11px}
-  header svg{display:none}
+  header .cta svg{display:none}
   .brand{font-size:15px;gap:5px}
-  .brand img{width:30px;height:30px}
+  .brand .sg-mark{width:30px;height:30px}
   #menu{width:35px}
   h2{font-size:30px;margin-bottom:20px}
   .actions a{padding:10px 9px;font-size:14px;gap:6px}
@@ -308,7 +308,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:380px){
   header .brand{font-size:13px;gap:4px}
-  header .brand img{width:26px;height:26px}
+  header .brand .sg-mark{width:26px;height:26px}
   header .cta{font-size:12px;white-space:nowrap;padding:9px 8px}
   .hero .eyebrow{font-size:12px}
   .perks{font-size:12px;gap:8px}

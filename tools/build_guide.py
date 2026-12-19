@@ -8,6 +8,8 @@ The guide itself stays the single source; this adds the site's head tags and the
 import sys
 from pathlib import Path
 
+from brand import header_logo
+
 
 BOT = "https://t.me/sologram_crm_bot?start=site"
 
@@ -28,20 +30,20 @@ HEAD = """<title>Руководство пользователя SoloGram — CR
  {"@type": "ListItem", "position": 1, "name": "SoloGram", "item": "https://sologram.pro/"},
  {"@type": "ListItem", "position": 2, "name": "Руководство пользователя", "item": "https://sologram.pro/guide.html"}]}
 </script>
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48">
+<link rel="stylesheet" href="/theme.css">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">"""
 
 STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
-  .site-bar a.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13pt; }
+  .site-bar a.home { color: inherit; font-size: 17px; }
   .site-bar a.contents { color:inherit; padding:12px 0; font-size:11pt; }
   @media screen and (max-width:440px) {
     .site-bar { gap:8px; }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
-  .site-bar img { width: 32px; height: 32px; border-radius: 9px; }
   .site-btn { display: inline-block; color: #02123d; text-decoration: none; font-weight: 600; border-radius: 10px;
     padding: 9px 14px; font-size: 11pt; background: linear-gradient(100deg, #46e3ff, #6bb4ff); }
   .site-end { text-align: center; margin: 28pt 0 36pt; }
@@ -51,7 +53,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
 </style>"""
 
 BAR = f"""<body>
-<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><img src="/img/logo-128.webp" width="32" height="32" alt="">SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
+<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную">{header_logo(32)}</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
 
 END = f"""<script>
   document.addEventListener("click", function (e) {{
