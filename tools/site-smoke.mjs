@@ -186,6 +186,15 @@ for (const engine of [chromium, webkit]) {
           .evaluateAll((links) => links.map((a) => a.hash));
         await page.click(".theme-toggle");
         await check("night " + width);
+        await page.click(".showcase .phone");
+        const close = page.locator("dialog[open] button");
+        assert.ok(await close.evaluate(button => {
+          const rgb = color => color.match(/\d+/g).slice(0,3).map(Number);
+          const foreground = rgb(getComputedStyle(button).color);
+          const surface = rgb(getComputedStyle(button.closest("dialog")).backgroundColor);
+          return foreground.every((value, i) => value - surface[i] > 120);
+        }), "White screenshot controls need a dark surface");
+        await close.click();
         await page.click(".preview");
         assert.ok(await page.locator(".demo-screen .incoming").evaluate(node =>
           getComputedStyle(node).color === getComputedStyle(document.querySelector(".hero p")).color));

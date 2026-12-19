@@ -127,7 +127,7 @@ h1 span:after{content:"";position:absolute;left:8%;width:96%;height:.18em;bottom
 .controls span{min-width:9em;text-align:center}
 
 /* Client chat, feature index and setup */
-.client,.end,footer,dialog:not(#demo){background:var(--ink);color:white;--muted:#cbddf7;--blue:#73dbff;--line:#ffffff33}
+.client,.end,footer,dialog:not(#demo){background:#0c2145;color:white;--muted:#cbddf7;--blue:#73dbff;--line:#ffffff33}
 .client{background:radial-gradient(ellipse at 75% 55%,#164995,transparent 58%),#0a1c43}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:15px;text-align:center}
 .pair b{display:block;margin-bottom:14px}
