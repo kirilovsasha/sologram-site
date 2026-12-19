@@ -15,7 +15,7 @@ HEAD = """<title>Руководство пользователя SoloGram — CR
 <meta name="description" content="Как работать в SoloGram: записи, онлайн-запись в боте, чаты с клиентами, заказы и оплаты, чеки и налоги, подписка и настройки.">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="/fonts/type.css">
 <link rel="canonical" href="https://sologram.pro/guide.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
@@ -79,7 +79,22 @@ def main() -> None:
     out = replace_once(out, "</style>", STYLE)
     out = replace_once(out, "<body>", BAR)
     out = replace_once(out, "</body>", END)
+    out = replace_once(out, '<input id="query"', '<input id="query" class="ym-disable-keys"')
     out = replace_once(out, "<h1>Telegram CRM</h1>", "<h1>Руководство SoloGram</h1>")
+    for anchor, image, label in [
+        ("start-appointment", "calendar", "Свободные окна в календаре"),
+        ("start-order", "order", "Заказ и предоплата"),
+        ("start-lessons", "group", "Список группы"),
+        ("start-quote", "quote", "Смета для клиента"),
+        ("guide-rental", "rental", "Состав брони"),
+        ("guide-chat", "chat", "Действия в переписке"),
+    ]:
+        start = out.index(f'<h3 id="{anchor}">')
+        pos = out.index("</h3>", start) + len("</h3>")
+        shot = (f'<details class="guide-shot"><summary>Показать экран · {label}</summary>'
+                f'<a href="img/app/{image}.jpg"><img src="img/app/{image}.webp" loading="lazy" '
+                f'width="390" height="810" alt="{label}. Пример с вымышленными данными"></a></details>')
+        out = out[:pos] + shot + out[pos:]
     Path(__file__).resolve().parent.parent.joinpath("guide.html").write_text(out, encoding="utf-8")
 
 

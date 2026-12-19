@@ -69,3 +69,28 @@ header .theme-toggle{margin-right:auto}
 [hidden]{display:none!important}
 #city-time dl{grid-template-columns:1fr 1.4fr;gap:0 12px}
 #city-time dd{font-variant-numeric:tabular-nums}
+
+.doc .business-intro{display:flex;align-items:center;margin:28px 0 8px;padding:24px;gap:26px;background:var(--panel);border-radius:24px}
+.doc .business-intro h2{margin:0 0 16px;font-size:clamp(20px,3vw,26px);font-weight:700}
+.doc .business-intro img{flex:none}
+.doc summary{cursor:pointer;font-weight:600;padding:14px 0;color:var(--cyan)}
+.doc details{border-bottom:1px solid var(--line)}
+#questions,#picker{scroll-margin-top:88px}
+.currency-title{display:flex;align-items:center;gap:14px}
+.card label{display:block;width:100%;font-size:15px;font-weight:600}
+#city-time select,.calculator input{display:block;width:100%;min-height:46px;font:400 16px/1.4 var(--body);background:var(--ink);border:1px solid #829bb6;padding:10px 12px;border-radius:12px;color:var(--sky);margin:5px 0 12px}
+.calculator{width:100%}
+.calculator output,.calculator small{display:block;margin-bottom:12px}
+.calculator output{font-weight:700}
+.calculator small{color:var(--mist)}
+.news article{padding:20px 24px;margin-block:16px;border:1px solid var(--line);border-radius:20px}
+.news h3{margin:0 0 10px}
+@media(max-width:540px){
+  .doc .business-intro{gap:12px;padding:16px}
+  .doc .business-intro img{width:72px;height:auto}
+  .doc .business-intro h2{font-size:17px}
+  .doc .business-intro .btn{font-size:14px;padding:8px 10px}
+  .doc .card{padding:16px}
+  .currency-title img{width:32px;height:32px}
+  .doc .currency-title h2{font-size:19px}
+}

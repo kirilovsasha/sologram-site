@@ -1,12 +1,19 @@
 // Standalone examples. No network, customer input or CRM writes.
 (() => {
+  document.body.insertAdjacentHTML("beforeend", `<dialog id="demo" aria-label="Демонстрация SoloGram">
+<div class="demo-toolbar"><button class="demo-back" aria-label="Предыдущий шаг">←</button><b>Демо SoloGram</b><button class="demo-close" aria-label="Закрыть демо">×</button></div>
+<select aria-label="Вид бизнеса"></select>
+<progress max="5" aria-label="Шаг демонстрации"></progress>
+<div class="step"></div><div class="demo-screen" aria-live="polite"></div>
+<small>Учебный пример. Данные не сохраняются.</small>
+</dialog>`);
   const panel = document.getElementById("demo");
   if (!panel.showModal) return;
   const screen = panel.querySelector(".demo-screen");
   const picker = panel.querySelector("select");
   const progress = panel.querySelector("progress");
   const service = (request, item, amount) => ({
-    request, item, amount, action: "Записать", question: "Выберите время", options: ["Пятница, 10:00", "Пятница, 15:00"],
+    request, item, amount, calendar:true, action: "Записать", question: "Выберите время", options: ["Пятница, 10:00", "Пятница, 15:00"],
     confirm: "Подтвердить запись", next: "Визит состоялся", summary: "Визит завершён",
   });
   const order = (request, item, amount) => ({
@@ -47,7 +54,34 @@
     custom: order("Можно заказать пошив штор?", "Пошив штор", "180 Br"),
   };
   const labels = ["Переписка", "Выбор", "Подтверждение", "Оплата", "Сводка"];
-  let step, choice, paid;
+  const names = {
+    beauty:"Красота", lessons:"Обучение", repair:"Ремонт", sales:"Продажи", rent:"Аренда",
+    freelance:"Фриланс", photo:"Фотография", cakes:"Кондитеры", consulting:"Консультации", custom:"Другое",
+  };
+  for (const [key,label] of Object.entries(names)) picker.add(new Option(label, key));
+  let step, choice, paid, current;
+  // A local illustrative week, independent of any workspace calendar.
+  function showWeek(week) {
+    const friday = new Date();
+    friday.setHours(12, 0, 0, 0);
+    friday.setDate(friday.getDate() + ((5 - friday.getDay() + 7) % 7 || 7));
+    const label = friday.toLocaleDateString("ru-RU", {day:"numeric", month:"long", year:"numeric"});
+    const title = document.createElement("b");
+    title.textContent = "Пятница, " + label;
+    week.append(title);
+    ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach((day, i) => {
+      const date = new Date(friday);
+      date.setDate(friday.getDate() + i - 4);
+      const cell = document.createElement("span");
+      cell.append(day, document.createElement("br"), String(date.getDate()));
+      week.append(cell);
+    });
+  }
+  function leave() {
+    if (step < 4) window.sgGoal?.("demo_exit", { example:current, step:step + 1 });
+  }
+  panel.addEventListener("close", leave);
+  window.addEventListener("pagehide", () => { if (panel.open) leave(); });
 
   function add(tag, text, action) {
     const node = document.createElement(tag);
@@ -60,6 +94,7 @@
     step = n;
     if (!step) { choice = 0; paid = 0; }
     const key = picker.value;
+    current = key;
     const c = cases[key];
     const total = c.amounts?.[choice] || c.amount;
     const [digits, unit] = total.split(/ (?=[^0-9 ]+$)/);
@@ -72,13 +107,25 @@
     const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : c.summary);
     heading.tabIndex = -1;
     if (n === 0) {
+      heading.className = "demo-client";
+      const stamp = document.createElement("small");
+      stamp.textContent = "Сегодня, 09:15";
+      heading.append(stamp);
       add("p", c.request).className = "incoming";
       add("button", c.action, () => show(1));
     } else if (n === 1) {
+      if (c.calendar || key === "lessons" || key === "rent") {
+        const week = add("div", "");
+        week.className = "week";
+        showWeek(week);
+      }
       c.options.forEach((text, i) => add("button", text, () => { choice = i; show(2); }));
     } else if (n === 2) {
       add("p", c.options[choice]);
-      if (!c.amounts) add("strong", "К оплате " + total);
+      if (key === "sales") add("p", "2 набора × 24 600 ₸").className = "item-line";
+      if (key === "rent") add("p", "2 камеры · 1 штатив · залог 100 ₾ отдельно").className = "item-line";
+      if (key === "freelance" && choice) add("p", "Логотип 35 000 ₽ + визитки 7 000 ₽").className = "item-line";
+      add("strong", "Итого " + total);
       add("button", c.confirm, () => show(3));
     } else if (n === 3) {
       add("p", "Отметьте сумму, которую получили от клиента. В демо деньги не списываются.");
@@ -89,31 +136,47 @@
       }
       add("button", "Получено " + total, () => record(price));
     } else {
-      add("p", (c.choices || c.options)[choice]);
+      heading.className = "success";
+      add("p", c.item + " · " + (c.choices || c.options)[choice]).className = "item-line";
+      add("div", "Стоимость " + total);
       add("strong", "Поступило " + money(paid));
-      add("p", paid === price ? "Оплачено полностью" : "Осталось получить " + money(price - paid));
+      const balance = add("p", paid === price ? "Оплачено полностью" : "Осталось получить " + money(price - paid));
+      balance.className = "balance";
+      const lesson = paid !== price ? "Вы отметили предоплату. Остаток будет виден в заказе." :
+        c.calendar ? "Вы выбрали время и отметили оплату визита." :
+        key === "rent" ? "В поступления вошла только аренда. Залог учтён отдельно." :
+        key === "lessons" ? "Вы добавили ученика и отметили оплату занятия." :
+        "Вы согласовали заказ и отметили оплату. В CRM он сохранится в истории клиента.";
+      add("p", lesson).className = "takeaway";
+      const launch = add("a", "Начать в Telegram");
+      launch.href = "https://t.me/sologram_crm_bot?start=site";
+      launch.dataset.goal = "open_bot";
+      launch.className = "start-bot";
       add("button", "Пройти ещё раз", () => show(0));
+      add("button", "Другой сценарий", () => {
+        picker.selectedIndex = (picker.selectedIndex + 1) % picker.length;
+        show(0);
+        picker.focus();
+      });
       window.sgGoal?.("demo_complete", { example:key });
     }
+    if (!n) window.sgGoal?.("demo_start", { example:key });
+    window.sgGoal?.("demo_step", { example:key, step:n + 1 });
     panel.scrollTop = 0;
     if (panel.open) heading.focus({preventScroll:true});
   }
   document.querySelectorAll("[data-demo]").forEach(link => {
-    const key = link.dataset.demo;
-    if (!cases[key]) return;
-    if (link.closest(".story")) {
-      picker.add(new Option(link.closest(".story").querySelector(".eyebrow").textContent, key));
-    }
     link.onclick = event => {
+      const key = link.dataset.demo;
+      if (!Object.hasOwn(cases,key)) return;
       if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
       picker.value = key;
       show(0);
       panel.showModal();
-      window.sgGoal?.("demo_start", { example:key });
     };
   });
-  picker.onchange = () => show(0);
+  picker.onchange = () => { leave(); show(0); };
   panel.querySelector(".demo-back").onclick = () => show(step - 1);
   panel.querySelector(".demo-close").onclick = () => panel.close();
 })();

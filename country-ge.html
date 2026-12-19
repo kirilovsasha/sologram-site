@@ -10,9 +10,11 @@
 <meta property="og:title" content="CRM в Telegram для бизнеса в Грузии — SoloGram">
 <meta property="og:description" content="При выборе страны «Грузия» SoloGram предложит валюту GEL. Проверьте часовой пояс бизнеса перед первой записью.">
 <meta property="og:image" content="https://sologram.pro/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="favicon.ico">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@600&amp;display=swap">
+<link rel="stylesheet" href="fonts/type.css">
 <link rel="stylesheet" href="doc.css">
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -21,23 +23,29 @@
 <a class="brand" href="./" aria-label="SoloGram, на главную"><img src="img/logo-128.webp" width="34" height="34" alt="">SoloGram</a>
 <a class="btn sm" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot">Открыть в Telegram</a>
 </div></header>
-<main class="wrap doc">
+<main class="wrap doc" id="top">
 <a class="back" href="./#countries">← Все страны и валюты</a>
 <h1>CRM в Telegram для бизнеса в Грузии</h1>
 <p>При выборе страны «Грузия» SoloGram предложит валюту GEL. Проверьте часовой пояс бизнеса перед первой записью.</p>
 
 <div class="card">
-<h2>Прокат оборудования · Тбилиси</h2>
+<div class="currency-title"><img src="img/flags/ge.png" width="46" height="46" alt=""><h2>Прокат оборудования · Тбилиси</h2></div>
 <p>Пример расчёта в GEL</p>
 <dl><dt>Сумма заказа</dt><dd>240 ₾</dd>
 <dt>Предоплата</dt><dd>80 ₾</dd>
 <dt>Осталось получить</dt><dd>160 ₾</dd></dl>
+<details class="calculator ym-hide-content" hidden data-unit="₾">
+<summary>Рассчитать свой остаток</summary>
+<label>Сумма заказа, GEL<input inputmode="decimal" maxlength="15" value="240" class="ym-disable-keys"></label>
+<label>Предоплата, GEL<input inputmode="decimal" maxlength="15" value="80" class="ym-disable-keys"></label>
+<output aria-live="polite"></output><small>Расчёт на этом устройстве. Заказ в CRM не создаётся.</small>
+</details>
 <a href="for-rent.html">Посмотреть пример работы →</a></div>
 <h2>Время встреч</h2>
 <p>В профиле укажите часовой пояс своего бизнеса. Для онлайн-встреч сообщите клиенту город и время на дату записи. При смене часового пояса можно оставить местное время или сохранить момент встречи.</p>
 <div class="card" hidden id="city-time" data-zone="Asia/Tbilisi">
 <b>Текущее время для сравнения</b><dl>
-<dt>Тбилиси</dt><dd class="city"></dd>
+<dt id="city-name">Тбилиси</dt><dd class="city"></dd>
 <dt>Ваше устройство</dt><dd class="device"></dd>
 </dl></div>
 <script src="city-time.js"></script>
@@ -49,7 +57,7 @@
 <a class="btn" href="./#price">Посмотреть тарифы</a>
 </main>
 <footer><div class="wrap">
-<a href="guide.html">Руководство</a><a href="contacts.html">Поддержка</a>
+<a href="guide.html">Руководство</a><a href="updates.html">Что нового</a><a href="contacts.html">Поддержка</a>
 <a href="privacy.html">Конфиденциальность</a>
 <a href="#" onclick="return window.sgCookieSettings &amp;&amp; window.sgCookieSettings()">Настройки cookies</a>
 </div></footer>

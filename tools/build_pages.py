@@ -3,6 +3,8 @@
 from pathlib import Path
 import re
 
+from examples import NEWS, RUSSIA, TOPICS
+
 ROOT = Path(__file__).resolve().parents[1]
 BOT = "https://t.me/sologram_crm_bot?start=site"
 # Key, label, headline, offer, screenshot, guide, first setup, three steps, follow-up.
@@ -93,6 +95,8 @@ ZONES = {
 def page(slug, title, description, body, back, label):
     path = f"{slug}.html"
     url = f"https://sologram.pro/{path}"
+    preview = f"img/previews/{slug}.jpg" if slug.startswith("for-") else "og.png"
+    demo = '<link rel="stylesheet" href="demo.css"><script defer src="demo.js"></script>' if slug.startswith("for-") else ""
     html = f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -104,10 +108,12 @@ def page(slug, title, description, body, back, label):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title} — SoloGram">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://sologram.pro/og.png">
+<meta property="og:image" content="https://sologram.pro/{preview}">
+<meta name="twitter:card" content="summary_large_image">
+{demo}
 <link rel="icon" href="favicon.ico">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@600&amp;display=swap">
+<link rel="stylesheet" href="fonts/type.css">
 <link rel="stylesheet" href="doc.css">
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -116,14 +122,14 @@ def page(slug, title, description, body, back, label):
 <a class="brand" href="./" aria-label="SoloGram, на главную"><img src="img/logo-128.webp" width="34" height="34" alt="">SoloGram</a>
 <a class="btn sm" href="{BOT}" data-goal="open_bot">Открыть в Telegram</a>
 </div></header>
-<main class="wrap doc">
+<main class="wrap doc" id="top">
 <a class="back" href="./#{back}">← {label}</a>
 <h1>{title}</h1>
 <p>{description}</p>
 {body}
 </main>
 <footer><div class="wrap">
-<a href="guide.html">Руководство</a><a href="contacts.html">Поддержка</a>
+<a href="guide.html">Руководство</a><a href="updates.html">Что нового</a><a href="contacts.html">Поддержка</a>
 <a href="privacy.html">Конфиденциальность</a>
 <a href="#" onclick="return window.sgCookieSettings &amp;&amp; window.sgCookieSettings()">Настройки cookies</a>
 </div></footer>
@@ -149,6 +155,20 @@ def landing():
     ]
     buttons, stories = [], []
     for icon, (key, name, title, intro, image, anchor, setup, steps, tip) in zip(icons, CASES, strict=True):
+        art = ROOT / "img" / "topics"
+        art.mkdir(exist_ok=True)
+        color = ["1468de","824ae4","dc6522","048572","cf3d85","515dd6","1577b1","be5153","6046cd","28629c"][len(buttons)]
+        (art / f"{key}.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+<defs><linearGradient id="t" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="81" cy="111" rx="50" ry="7" fill="#{color}" opacity=".16"/>
+<g transform="rotate(-9 80 66)">
+<rect x="34" y="21" width="92" height="91" rx="27" fill="#{color}"/>
+<rect x="34" y="15" width="92" height="91" rx="27" fill="#{color}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<rect x="34" y="15" width="92" height="90" rx="27" fill="url(#t)"/>
+<path transform="translate(47 27) scale(2.75)" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" d="{icon}"/>
+</g>
+<path d="M136 12q2 12 12 13-10 2-12 13-2-11-12-13 10-1 12-13M19 69q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10" fill="#{color}"/>
+</svg>\n''', encoding="utf-8")
         buttons.append(f'<button aria-controls="case-{key}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{name}</button>')
         timeline = "\n".join(f'<div class="time"><b>{s[:5]}</b>{s[6:]}</div>' for s in steps)
         stories.append(f"""<article id="case-{key}" class="story split">
@@ -156,8 +176,9 @@ def landing():
 <div class="timeline"><h4>Один рабочий день</h4>
 {timeline}
 <div class="try"><a class="cta" href="guide.html#{anchor}" data-demo="{key}">Пройти демо</a>
-<a href="for-{key}.html" data-goal="open_example">Как настроить →</a></div></div>
-<a class="phone" href="img/app/{image}.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/{image}.jpg" alt="Пример экрана CRM · {name}" loading="lazy"></a>
+<a href="for-{key}.html" data-goal="open_example">Как настроить →</a></div>
+<a class="related" href="for-{key}.html#questions">{TOPICS[key][1][0]} →</a></div>
+<a class="phone" href="img/app/{image}.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/{image}.webp" alt="Пример экрана CRM · {name}" loading="lazy"></a>
 </article>""")
     countries = [
         f'<div><dt><a href="country-{code}.html" data-goal="open_country"><img loading="lazy" src="img/flags/{code}.png" width="30" height="30" alt="">{name}</a></dt><dd>{currency}</dd></div>'
@@ -177,39 +198,55 @@ def landing():
 
 def build():
     landing()
-    urls = []
+    urls = [page("updates", "Что нового в SoloGram", "Обновления CRM и короткие инструкции для работы в Telegram.", NEWS, "how", "На главную")]
     for key, name, title, intro, image, anchor, setup, steps, tip in CASES:
         timeline = "\n".join(f"<li><b>{s[:5]}</b> {s[6:]}</li>" for s in steps)
-        urls.append(page(f"for-{key}", f"{title} · {name}", intro, f"""
+        heading, *questions = TOPICS[key]
+        faq = "".join(f'<details><summary>{q}</summary><p>{a} <a href="guide.html#{target}">Инструкция →</a></p></details>' for q,a,target in questions)
+        urls.append(page(f"for-{key}", heading, intro, f"""
+<div class="business-intro">
+<img src="img/topics/{key}.svg" width="132" height="106" alt="">
+<div><h2>{title}</h2><a href="./#case-{key}" class="btn" data-demo="{key}">Пройти демо за 5 шагов</a></div></div>
 <div class="walkthrough">
 <div><h2>Что настроить</h2><p>{setup}</p>
 <h2>Пример рабочего дня</h2><ol>{timeline}</ol>
 <h2>Что проверить</h2><p>{tip}</p></div>
-<a href="img/app/{image}.jpg"><img src="img/app/{image}.jpg" width="390" height="810" alt="Увеличить пример экрана CRM с тестовыми данными"></a>
+<a href="img/app/{image}.jpg"><img src="img/app/{image}.webp" width="390" height="810" alt="Увеличить пример экрана CRM с тестовыми данными"></a>
 </div>
-<div class="card"><a class="btn" href="./#case-{key}">Пройти пример на главной</a>
-<a href="guide.html#{anchor}">Открыть инструкцию</a></div>""", "who", "Все направления"))
+<h2 id="questions">Частые вопросы</h2>{faq}
+<div class="card"><a href="guide.html#{anchor}">Пошаговая инструкция →</a>
+<a href="./#picker">Подобрать другие возможности →</a></div>""", "who", "Все направления"))
 
     for code, name, local, currency, city, example, total, paid, unit, case in COUNTRIES:
         def money(value):
             return f"{value:,} {unit}".replace(",", " ")
+        selector = ""
+        if code == "ru":
+            options = "".join(f'<option value="{zone}"{" selected" if place == city else ""}>{place}</option>' for place, zone in RUSSIA.items())
+            selector = f'<label>Город для сравнения <select id="place">{options}</select></label>'
         tax = ("Если вы применяете НПД, выберите готовый шаблон. Для других режимов укажите свои параметры."
                if code in ("by", "ru") else
                "Выберите свой режим и укажите, нужны ли напоминания о чеках. Задайте период и день уплаты по своим правилам.")
         urls.append(page(f"country-{code}", f"CRM в Telegram для бизнеса в {local}",
                          f"При выборе страны «{name}» SoloGram предложит валюту {currency}. Проверьте часовой пояс бизнеса перед первой записью.", f"""
 <div class="card">
-<h2>{example} · {city}</h2>
+<div class="currency-title"><img src="img/flags/{code}.png" width="46" height="46" alt=""><h2>{example} · {city}</h2></div>
 <p>Пример расчёта в {currency}</p>
 <dl><dt>Сумма заказа</dt><dd>{money(total)}</dd>
 <dt>Предоплата</dt><dd>{money(paid)}</dd>
 <dt>Осталось получить</dt><dd>{money(total-paid)}</dd></dl>
+<details class="calculator ym-hide-content" hidden data-unit="{unit}">
+<summary>Рассчитать свой остаток</summary>
+<label>Сумма заказа, {currency}<input inputmode="decimal" maxlength="15" value="{total}" class="ym-disable-keys"></label>
+<label>Предоплата, {currency}<input inputmode="decimal" maxlength="15" value="{paid}" class="ym-disable-keys"></label>
+<output aria-live="polite"></output><small>Расчёт на этом устройстве. Заказ в CRM не создаётся.</small>
+</details>
 <a href="for-{case}.html">Посмотреть пример работы →</a></div>
 <h2>Время встреч</h2>
 <p>В профиле укажите часовой пояс своего бизнеса. Для онлайн-встреч сообщите клиенту город и время на дату записи. При смене часового пояса можно оставить местное время или сохранить момент встречи.</p>
 <div class="card" hidden id="city-time" data-zone="{ZONES[code]}">
-<b>Текущее время для сравнения</b><dl>
-<dt>{city}</dt><dd class="city"></dd>
+<b>Текущее время для сравнения</b>{selector}<dl>
+<dt id="city-name">{city}</dt><dd class="city"></dd>
 <dt>Ваше устройство</dt><dd class="device"></dd>
 </dl></div>
 <script src="city-time.js"></script>
