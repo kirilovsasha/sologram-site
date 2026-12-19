@@ -20,8 +20,8 @@ try {
   await page.addStyleTag({content:`
     header,main>section:not(.hero),footer,.actions,.country-link,#play,.theme-toggle{display:none!important}
     .hero{height:630px;padding-top:35px}
-    .intro .brand{font-size:32px;gap:14px;margin-bottom:38px}
-    .intro .brand img{width:52px;height:52px;border-radius:15px}
+    .intro .brand{font-size:30px;margin-bottom:38px}
+    .intro .brand .sg-mark{width:56px;height:56px}
     .hero p{margin-bottom:28px}
     .perks{font-size:18px}
     .flight{inset:-2% -7% 0 -12%}
@@ -47,8 +47,8 @@ try {
     await page.addStyleTag({content:`
       body{background:url(img/sky.svg) center bottom/100% 55% no-repeat,radial-gradient(circle at 82% 45%,#9ecfff,#eaf5ff 54%,#fff);width:1200px;height:630px;position:relative}
       main{width:725px;padding:92px 0 0 68px}
-      .brand{font-size:30px;gap:16px}
-      .brand img{width:58px;height:58px}
+      .brand{font-size:30px}
+      .brand .sg-mark{width:58px;height:58px}
       h1{font:700 62px/1.1 Onest;color:#105ecf;letter-spacing:-.04em;margin:60px 0 28px;text-wrap:balance}
       h2{color:#0c2145;font:600 35px/1.22 Onest;text-wrap:balance;margin:0}
       body>img:first-of-type{position:absolute;right:114px;top:50px;width:263px;height:auto;transform:rotate(5deg);border:8px solid #142b48;border-radius:36px;box-shadow:0 24px 50px #264e903d}

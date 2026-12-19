@@ -29,6 +29,18 @@ const server = createServer(async (req, res) => {
 }).listen(0, "127.0.0.1");
 await once(server, "listening");
 const base = "http://127.0.0.1:" + server.address().port + "/";
+const ico = await readFile(root + "favicon.ico");
+const sizes = [16,24,32,48];
+assert.equal(ico.readUInt16LE(4), sizes.length);
+for (const [i,size] of sizes.entries()) {
+  const pos = 6 + 16 * i;
+  const start = ico.readUInt32LE(pos + 12);
+  const bytes = ico.subarray(start, start + ico.readUInt32LE(pos + 8));
+  assert.equal(ico[pos], size);
+  assert.equal(ico[pos + 1], size);
+  assert.equal(bytes.readUInt32BE(16), size);
+  assert.equal(bytes.readUInt32BE(20), size);
+}
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
@@ -49,8 +61,41 @@ for (const engine of [chromium, webkit]) {
       );
       assert.deepEqual(bad, [], label + " overflow " + bad);
       assert.deepEqual(errors, []);
+      const mark = page.locator("header .sg-mark, .site-bar .sg-mark");
+      assert.equal(await mark.count(), 1, label + " header logo");
+      assert.ok(await mark.evaluate(svg => {
+        const {width, height} = svg.getBoundingClientRect();
+        const text = getComputedStyle(svg.parentElement);
+        return width >= 26 && width === height && text.fontFamily.includes("Unbounded") &&
+          svg.querySelector(".sg-plane") && svg.parentElement.textContent.trim() === "SoloGram";
+      }), label + " visible logo and wordmark");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), label + " body overflow");
     };
+    await page.goto(base);
+    const mark = page.locator("header .sg-mark");
+    await mark.hover();
+    const plane = page.locator("header .sg-plane");
+    assert.equal(await plane.evaluate(el => getComputedStyle(el).animationName), "none");
+    await page.mouse.move(0,0);
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    if (await page.evaluate(() => matchMedia("(hover:hover) and (pointer:fine)").matches)) {
+      const before = await mark.boundingBox();
+      await mark.hover();
+      const state = await plane.evaluate(el => {
+        const animation = el.getAnimations().find(a => a.animationName === "sg-lift");
+        animation.pause();
+        animation.currentTime = animation.effect.getTiming().duration * .42;
+        return [getComputedStyle(el).transform, animation.effect.getTiming().iterations];
+      });
+      assert.notEqual(state[0],"none");
+      assert.equal(state[1],1);
+      assert.deepEqual(await mark.boundingBox(),before);
+      await plane.evaluate(el => el.getAnimations().forEach(a => a.finish()));
+      await page.waitForFunction(() => getComputedStyle(document.querySelector(".sg-plane")).transform === "none");
+    }
+    await page.mouse.move(0,0);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    console.log("PASS", engine.name(), "logo motion preferences");
     for (const width of [320, 360, 390, 430, 768, 820, 1024, 1100, 1440]) {
       await page.setViewportSize({ width, height: width < 390 ? 680 : 844 });
       await page.goto(base);

@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 
+from brand import header_logo
 from examples import NEWS, RUSSIA, TOPICS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,7 +112,8 @@ def page(slug, title, description, body, back, label):
 <meta property="og:image" content="https://sologram.pro/{preview}">
 <meta name="twitter:card" content="summary_large_image">
 {demo}
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="fonts/type.css">
 <link rel="stylesheet" href="doc.css">
@@ -119,7 +121,7 @@ def page(slug, title, description, body, back, label):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="./" aria-label="SoloGram, на главную"><img src="img/logo-128.webp" width="34" height="34" alt="">SoloGram</a>
+<a class="brand" href="./" aria-label="SoloGram, на главную">{header_logo(34)}</a>
 <a class="btn sm" href="{BOT}" data-goal="open_bot">Открыть в Telegram</a>
 </div></header>
 <main class="wrap doc" id="top">
@@ -198,6 +200,12 @@ def landing():
 
 def build():
     landing()
+    for name in ("index", "contacts", "privacy", "404"):
+        file = ROOT / f"{name}.html"
+        before, tail = file.read_text(encoding="utf-8").split("<!-- brand -->")
+        after = tail.split("<!-- /brand -->")[1]
+        logo = header_logo(36 if name == "index" else 34)
+        file.write_text(before + "<!-- brand -->" + logo + "<!-- /brand -->" + after, encoding="utf-8")
     urls = [page("updates", "Что нового в SoloGram", "Обновления CRM и короткие инструкции для работы в Telegram.", NEWS, "how", "На главную")]
     for key, name, title, intro, image, anchor, setup, steps, tip in CASES:
         timeline = "\n".join(f"<li><b>{s[:5]}</b> {s[6:]}</li>" for s in steps)

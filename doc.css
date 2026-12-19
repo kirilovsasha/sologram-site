@@ -20,8 +20,7 @@ a { color: var(--cyan); }
 .wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header.top { position: sticky; top: 0; z-index: 10; background: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 header.top .wrap { max-width: 1140px; display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--sky); text-decoration: none; font: 600 18px/1 var(--display); }
-.brand img { width: 34px; height: 34px; border-radius: 10px; }
+.brand { color:var(--sky);font-size:18px }
 .btn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 12px; font: 600 15px/1 var(--body);
   text-decoration: none; color: white; background: #095ed8; }
 .doc { padding-block: 40px 64px; }
@@ -38,8 +37,8 @@ footer { border-top: 1px solid var(--line); padding-block: 24px calc(24px + env(
 footer .wrap { max-width: 1140px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 footer a { color: var(--mist); display: inline-block; padding-block: 10px; }
 @media(max-width:420px) {
-  header .brand {font-size:13px;gap:5px}
-  header .brand img {width:28px;height:28px}
+  header .brand {font-size:13px}
+  header .brand .sg-mark {width:28px;height:28px}
   header .btn.sm {white-space:nowrap;font-size:13px;padding:0 10px}
 }
 @media(max-width:402px) {

@@ -12,3 +12,26 @@
   .theme-toggle svg{display:block}
 }
 @media print{.theme-toggle{display:none}}
+
+/* One wordmark at all header sizes. Only the paper plane moves. */
+a:is(.brand, .home) {
+  display:flex;
+  align-items:center;
+  gap:.46em;
+  font-family:Unbounded,system-ui,sans-serif;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.025em;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.sg-mark { display:block; flex:none; border-radius:29%; overflow:hidden }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  @keyframes sg-lift {
+    42% { transform:rotate(-7deg) }
+  }
+  :is(header .brand, .site-bar .home):hover .sg-plane {
+    transform-origin:46px 28px;
+    animation:sg-lift .52s ease-in-out;
+  }
+}

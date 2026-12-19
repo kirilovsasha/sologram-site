@@ -94,7 +94,7 @@ nav{margin-inline:auto}
 }
 @media(max-width:450px){
   header .brand{font-size:13px}
-  header .brand img{width:27px;height:27px}
+  header .brand .sg-mark{width:27px;height:27px}
   header .cta{padding-inline:7px;font-size:12px}
   #who .choices button{padding-inline:5px}
 }

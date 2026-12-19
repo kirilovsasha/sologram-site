@@ -4,7 +4,7 @@
 
 - `index.html` — главная с примерами работы, обзором экранов CRM и ценами. Стили и интерактивные элементы находятся в `landing.css` и `landing.js`, иллюстрации и снимки Mini App — в `img/`.
 - `guide.html` — руководство пользователя. Собирается из `docs/user-guide.html` репозитория CRM, руками не править:
-  `python tools/build_guide.py ../telegram-crm/docs/user-guide.html`, затем коммит.
+  `python -B tools/build_guide.py ../telegram-crm/docs/user-guide.html`, затем коммит.
 - `og.png` — картинка для превью ссылки (1200×630); логотип — `img/`, `favicon.ico`, `favicon-48.png`, `apple-touch-icon.png`.
 - `CNAME` — домен `sologram.pro`; `robots.txt`, `sitemap.xml`, `404.html`.
 
@@ -14,14 +14,21 @@
 
 Исходник знака — [img/logo.svg](img/logo.svg). В верхней части буквы S расположен бумажный самолёт. Для аватара Telegram используйте [квадратный PNG 1024 × 1024](img/telegram-avatar.png) без рамки и скругления. Внутренние отступы рассчитаны на круглый кадр. В шапке страницы скругление задают стили сайта.
 
-Для сборки нужны Playwright и Chromium. Обе команды запускаются из корня сайта.
+- Монохромные знаки на прозрачном фоне для печати и PDF — `img/logo-navy.svg` и `img/logo-white.svg`. Для редакторов без SVG есть одноимённые PNG.
+- В `favicon.ico` входят упрощённые иконки 16 и 24 пикселя из `img/logo-small.svg` и полноцветные 32 и 48 пикселей. Для Telegram и домашнего экрана используется полноцветный знак.
+- В шапках `tools/brand.py` встраивает знак из исходного SVG. Отступ, начертание Unbounded 600 и разрядка надписи общие в `theme.css`. При наведении самолёт один раз поднимается и возвращается. На устройствах без точного указателя или при сокращении движения эффект отключён.
+
+Для повторной сборки нужны Python 3.10+, Playwright и Chromium. Запустите из корня сайта с исходником руководства соответствующего релиза CRM.
 
 ```sh
 node tools/build_logo.mjs
+python -B tools/build_pages.py
+python -B tools/build_guide.py ../telegram-crm/docs/user-guide.html
 node tools/build_previews.mjs
+node tools/site-smoke.mjs
 ```
 
-Первая команда обновляет WebP 128 и 256, PNG 512, аватар Telegram, значок для домашнего экрана и favicon с размерами 16, 32 и 48. Вторая пересобирает `og.png` и десять обложек направлений. Проверьте маленький знак в шапке обеих тем и круглый кадр перед заменой аватара.
+Проверьте знак в обеих темах, обложки `og.png` и `img/previews/`, а также обрезку аватара в круг.
 
 ## Обновление примеров
 

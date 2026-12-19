@@ -29,8 +29,7 @@ section{padding:76px 0}
 header{background:#fffffff5;border-bottom:1px solid #196ed61c;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
 header .row{height:76px;gap:12px}
 .brand,nav a,.cta,.preview{text-decoration:none}
-.brand{font:600 19px Unbounded,system-ui,sans-serif;color:var(--ink);gap:10px}
-.brand img{border-radius:11px}
+.brand{font-size:19px;color:var(--ink)}
 nav{gap:clamp(15px,1.4vw,25px)}
 nav a{font-size:15px;font-weight:500;color:var(--ink)}
 nav a:hover,.preview:hover{color:var(--blue)}
@@ -281,9 +280,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){
   header .row{gap:5px}
   header .cta{font-size:13px;padding:8px 11px}
-  header svg{display:none}
-  .brand{font-size:15px;gap:5px}
-  .brand img{width:30px;height:30px}
+  header .cta svg{display:none}
+  .brand{font-size:15px}
+  .brand .sg-mark{width:30px;height:30px}
   #menu{width:35px}
   h2{font-size:30px;margin-bottom:20px}
   .actions a{padding:10px 9px;font-size:14px;gap:6px}
@@ -305,8 +304,8 @@ body:has(dialog[open]){overflow:hidden}
   #countries dd{font-size:12px;letter-spacing:.03em}
 }
 @media(max-width:380px){
-  header .brand{font-size:13px;gap:4px}
-  header .brand img{width:26px;height:26px}
+  header .brand{font-size:13px}
+  header .brand .sg-mark{width:26px;height:26px}
   header .cta{font-size:12px;white-space:nowrap;padding:9px 8px}
   .hero .eyebrow{font-size:12px}
   .perks{font-size:12px;gap:8px}
@@ -318,7 +317,6 @@ body:has(dialog[open]){overflow:hidden}
   .example p{font-size:15px}
 }
 @media(max-width:350px){
-  header .brand{font-size:12px;gap:3px}
   .perks{gap:6px;font-size:11px}
   .perks li{gap:4px}
   #countries dl div{display:block;padding:7px 0}
