@@ -10,6 +10,14 @@
 
 Кнопки ведут на `https://t.me/sologram_crm_bot?start=site`: бот принимает неизвестный параметр как обычный старт.
 
+## Обновление примеров
+
+- Данные направлений, стран и инструкция по Stars хранятся в `tools/build_pages.py`. Запустите `python tools/build_pages.py` на Python 3.10+ и добавьте в коммит обновлённые блоки `index.html`, страницы `for-*.html`, `country-*.html`, `stars.html` и `sitemap.xml`.
+- Шаги демо находятся в `demo.js`. Ключ примера совпадает с ключом в CASES. Демо работает в браузере без API CRM. Для города-примера `city-time.js` использует часовой пояс IANA и часы устройства.
+- Светлая тема включена по умолчанию. Выбор сохраняется на устройстве под ключом `sg_theme`. Внешний вид задают `theme.css`, `experience.css` и `doc.css`.
+- Флаги в `img/flags/` взяты без изменений из [Twemoji 14.0.2](https://github.com/twitter/twemoji/tree/v14.0.2/assets/72x72), © Twitter и авторы, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). QR-код в `img/bot-qr.png` ведёт по той же ссылке, что и кнопки бота.
+- После согласия на аналитику отправляются цели `view_example`, `demo_start`, `demo_complete`, `open_example`, `open_country` и `open_bot`. В параметрах только идентификаторы разделов и примеров. Запрос поиска в эти события не добавляется.
+
 ## Проверка главной
 
 При установленном Playwright с Chromium и WebKit запустите `node tools/site-smoke.mjs`. Скрипт поднимет локальный сервер, проверит навигацию, примеры, показ поступлений, галерею и ссылки на руководство на ширинах от 320 до 1440 пикселей.

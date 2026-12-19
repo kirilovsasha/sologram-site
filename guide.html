@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Руководство пользователя SoloGram — CRM в Telegram</title>
 <meta name="description" content="Как работать в SoloGram: записи, онлайн-запись в боте, чаты с клиентами, заказы и оплаты, чеки и налоги, подписка и настройки.">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;display=swap">
 <link rel="canonical" href="https://sologram.pro/guide.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
@@ -65,19 +68,57 @@
   #matches small {display:block;font-size:10pt;color:#344763}
   @media screen { [id^="start-"], #matches {scroll-margin-top:80px} }
   @media print {#lookup,.shortcuts {display:none}}
+  @media screen {
+    :root {
+      --accent: #095ed8; --soft: #edf5ff; --text: #0c2145; --muted: #415572;
+      --line: #dce6f3; --surface: white; --hover: #dcecff; --note: #f4f7fb;
+      --action: #095ed8;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --accent: #8acbff; --soft: #142e51; --text: #edf5ff; --muted: #bfd0e9;
+      --line: #294361; --surface: #0a1930; --hover: #204471; --note: #172941;
+      --warn: #382d20;
+    }
+    body {
+      max-width: 860px; padding-bottom: 32px; background: var(--surface);
+      font: 16px/1.65 Onest, "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -.035em; }
+    h2 { font-size: clamp(22px, 4vw, 29px); letter-spacing: -.025em; border-color: var(--line); }
+    h3 { margin-top: 24px; font-size: 19px; }
+    section { margin-top: 40px; }
+    .note { background: var(--note); }
+    .steps > li::before { background: var(--action); }
+    .toc { column-gap: 24px; }
+    .toc a:hover, a { color: var(--accent); }
+    .shortcuts a, #matches a { background: var(--soft); color: var(--accent); }
+    .shortcuts a:hover, #matches a:hover { background: var(--hover); }
+    #lookup { border-radius: 20px; padding: 18px; background: var(--soft); }
+    #lookup input, #matches a { background: var(--surface); color: var(--text); }
+    #matches small, .meta { color: var(--muted); font-size: 14px; }
+    table { font-size: 15px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [id^="guide-hit-"]:target { background: var(--soft); outline: 2px solid var(--accent); }
+    [id^="guide-hit-"] { scroll-margin-block-start: 84px; }
+  }
   @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
+    gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--line); }
   .site-bar a.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13pt; }
   .site-bar a.contents { color:inherit; padding:12px 0; font-size:11pt; }
-  @media screen and (max-width:440px) {
+  @media screen and (max-width:520px) {
     .site-bar { gap:8px; }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
+  @media screen and (max-width:370px) {
+    .site-bar { gap:4px; padding-inline:8px; }
+    .site-bar .site-btn, .site-bar a.contents { font-size:12px; }
+  }
   .site-bar img { width: 32px; height: 32px; border-radius: 9px; }
-  .site-btn { display: inline-block; color: #02123d; text-decoration: none; font-weight: 600; border-radius: 10px;
-    padding: 9px 14px; font-size: 11pt; background: linear-gradient(100deg, #46e3ff, #6bb4ff); }
+  .site-btn { display: inline-block; color: white; text-decoration: none; font-weight: 600; border-radius: 10px;
+    padding: 9px 14px; font-size: 11pt; background: #095ed8; }
   .site-end { text-align: center; margin: 28pt 0 36pt; }
   .site-links { text-align: center; font-size: 10pt; color: var(--muted); margin: 0 0 24pt; }
   .site-links a { color: inherit; display: inline-block; padding: 8px 0; }
@@ -100,6 +141,8 @@
   <a href="#start-appointment">Записать клиента</a>
   <a href="#start-order">Принять заказ</a>
   <a href="#start-rental">Добавить объект аренды</a>
+  <a href="#start-lessons">Вести занятия</a>
+  <a href="#start-quote">Подготовить смету</a>
   <a href="#s3">Подключить сообщения</a>
   <a href="#s7">Настроить онлайн-запись</a>
   <a href="#guide-import">Перенести клиентов из CSV</a>
@@ -584,12 +627,6 @@
   });
   search();
 })();
-</script>
-<script>
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("[data-goal]");
-    if (a && typeof window.ym === "function") window.ym(113790224, "reachGoal", a.getAttribute("data-goal"));
-  });
 </script>
 <div class="site-end"><a class="site-btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
 <p class="site-links"><a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></p>

@@ -186,7 +186,11 @@
   ]
 }
 </script>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="experience.css">
+<script src="demo.js" defer></script>
 <script src="landing.js" defer></script>
 <noscript><style>#menu,.sticky-cta{display:none}header{position:static}header .row{flex-wrap:wrap;height:auto;padding:12px 0}nav{display:flex;order:3;flex-wrap:wrap;gap:12px}.slide,.story{margin:28px 0}</style></noscript></head>
 <body>
@@ -208,7 +212,7 @@
 <h1>Клиенты и заказы<br><span>в Telegram</span></h1>
 <p>Запишите клиента, отправьте смету или оформите заказ прямо из чата. SoloGram покажет, кому пора ответить и сколько осталось получить.</p>
 <div class="actions"><a class="cta" id="hero-cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Начать бесплатно</a>
-<a class="preview" href="#screens"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5 17 12l-7 4.5z" fill="currentColor"/></svg>Посмотреть CRM</a></div>
+<a class="preview" href="#screens" data-demo="beauty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5 17 12l-7 4.5z" fill="currentColor"/></svg>Демо CRM</a></div>
 <ul class="perks"><li>7 дней бесплатно</li><li>Без карты</li><li>Без установки</li></ul>
 <a class="country-link" href="#countries">
   <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -229,58 +233,133 @@
 </div></div></section>
 <section id="who"><div class="wrap">
 <h2>SoloGram для вашего дела</h2>
-<p class="subtitle">Выберите направление и посмотрите, как проходит рабочий день.</p>
-<div class="choices" hidden><button aria-controls="case-calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Услуги</button><button aria-controls="case-group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5M22 9v7"/></svg>Обучение</button><button aria-controls="case-repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a6 6 0 0 0-5 8L3 18a2.1 2.1 0 0 0 3 3l6-6a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></svg>Ремонт</button><button aria-controls="case-order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Продажи</button><button aria-controls="case-rental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-2zM17 7h.01"/></svg>Аренда</button><button aria-controls="case-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v12H3zM7 14h10m-10 3h6"/></svg>Проекты</button></div>
-<div id="day"><article id="case-calendar" class="story split">
-<div><div class="eyebrow">Услуги</div><h3>На 10 утра есть свободное окно</h3><p>В календаре видны свободные интервалы, перерыв и загрузка дня. Предложите время в чате или откройте запись через бота.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
-<div class="time"><b>09:00</b>Клиент спрашивает о свободном времени.</div>
-<div class="time"><b>09:05</b>Вы предлагаете окно перед следующей записью.</div>
-<div class="time"><b>10:50</b>После визита отмечаете посещение и оплату.</div>
-<a href="guide.html#start-appointment">Записать клиента →</a></div>
-<a class="phone" href="img/app/calendar.jpg" aria-label="Увеличить экран — На 10 утра есть свободное окно"><img width="390" height="810" src="img/app/calendar.jpg" alt="На 10 утра есть свободное окно" loading="lazy"></a></article>
-<article id="case-group" class="story split">
-<div><div class="eyebrow">Обучение</div><h3>В группе осталось одно место</h3><p>На акварель записались трое из четырёх. Добавьте ещё одного ученика. Если он ходит по абонементу, в его карточке видно, сколько занятий осталось.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
+<p class="subtitle">Выберите направление и пройдите демо за пять шагов. Регистрация не нужна.</p>
+<!-- cases -->
+<div class="choices" hidden>
+<button aria-controls="case-beauty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Красота</button>
+<button aria-controls="case-lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5M22 9v7"/></svg>Обучение</button>
+<button aria-controls="case-repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a6 6 0 0 0-5 8L3 18a2.1 2.1 0 0 0 3 3l6-6a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></svg>Ремонт</button>
+<button aria-controls="case-sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Продажи</button>
+<button aria-controls="case-rent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-2zM17 7h.01"/></svg>Аренда</button>
+<button aria-controls="case-freelance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v12H3zM7 14h10m-10 3h6"/></svg>Фриланс</button>
+<button aria-controls="case-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Фотография</button>
+<button aria-controls="case-cakes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h18v10zM3 14q3 4 6 0 3 4 6 0 3 4 6 0M7 10V6m5 4V4m5 6V6"/></svg>Кондитеры</button>
+<button aria-controls="case-consulting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 12h6"/></svg>Консультации</button>
+<button aria-controls="case-custom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM17 15v6m-3-3h6"/></svg>Другое</button>
+</div><div id="day">
+<article id="case-beauty" class="story split">
+<div><div class="eyebrow">Красота</div><h3>Свободное окно перед следующим визитом</h3><p>Анна хочет прийти сегодня. Найдите в календаре свободные 50 минут и предложите время прямо из переписки.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:00</b>Анна спрашивает, есть ли место утром.</div>
+<div class="time"><b>09:05</b>Предлагаете окно с 10:00 до 10:50.</div>
+<div class="time"><b>10:50</b>Отмечаете визит и полученную оплату.</div>
+<div class="try"><a class="cta" href="guide.html#start-appointment" data-demo="beauty">Пройти демо</a>
+<a href="for-beauty.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/calendar.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/calendar.jpg" alt="Пример экрана CRM · Красота" loading="lazy"></a>
+</article>
+<article id="case-lessons" class="story split">
+<div><div class="eyebrow">Обучение</div><h3>В группе осталось одно место</h3><p>На акварель записались трое из четырёх. Добавьте ученика и проверьте в его карточке, сколько занятий осталось по абонементу.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
 <div class="time"><b>10:00</b>Проверяете свободные места в группе.</div>
-<div class="time"><b>14:00</b>Добавляете нового ученика.</div>
-<div class="time"><b>17:20</b>Отмечаете посещение после занятия.</div>
-<a href="guide.html#start-lessons">Настроить занятия →</a></div>
-<a class="phone" href="img/app/group.jpg" aria-label="Увеличить экран — Три ученика из четырёх"><img width="390" height="810" src="img/app/group.jpg" alt="Три ученика из четырёх" loading="lazy"></a></article>
+<div class="time"><b>14:00</b>Записываете четвёртого ученика.</div>
+<div class="time"><b>17:20</b>Отмечаете, кто пришёл на занятие.</div>
+<div class="try"><a class="cta" href="guide.html#start-lessons" data-demo="lessons">Пройти демо</a>
+<a href="for-lessons.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/group.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/group.jpg" alt="Пример экрана CRM · Обучение" loading="lazy"></a>
+</article>
 <article id="case-repair" class="story split">
-<div><div class="eyebrow">Ремонт</div><h3>Приём в ремонт без точной цены</h3><p>Сохраните модель, комплектность и жалобу клиента. Когда причина станет известна, добавьте работы и согласуйте стоимость.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
+<div><div class="eyebrow">Ремонт</div><h3>Приём в ремонт без точной цены</h3><p>Примите камеру на диагностику. Запишите модель, комплектность и неисправность. Стоимость можно согласовать позже.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
 <div class="time"><b>09:30</b>Принимаете камеру в сумке без зарядки.</div>
-<div class="time"><b>12:00</b>Сообщаете стоимость после диагностики.</div>
+<div class="time"><b>12:00</b>После диагностики отправляете смету.</div>
 <div class="time"><b>17:00</b>Отмечаете готовность и договариваетесь о выдаче.</div>
-<a href="guide.html#guide-quote">Согласовать стоимость →</a></div>
-<a class="phone" href="img/app/repair.jpg" aria-label="Увеличить экран — Камеру уже приняли. Цена будет после диагностики"><img width="390" height="810" src="img/app/repair.jpg" alt="Камеру уже приняли. Цена будет после диагностики" loading="lazy"></a></article>
-<article id="case-order" class="story split">
-<div><div class="eyebrow">Продажи</div><h3>Предоплата есть. Сколько осталось?</h3><p>Два набора керамики стоят 49 200 ₸. Клиент уже внёс 20 000 ₸. В заказе видны и платёж, и остаток в 29 200 ₸.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="try"><a class="cta" href="guide.html#guide-quote" data-demo="repair">Пройти демо</a>
+<a href="for-repair.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/repair.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/repair.jpg" alt="Пример экрана CRM · Ремонт" loading="lazy"></a>
+</article>
+<article id="case-sales" class="story split">
+<div><div class="eyebrow">Продажи</div><h3>Сколько получить при выдаче?</h3><p>Два набора керамики стоят 49 200 ₸. Клиент внёс 20 000 ₸. В заказе видны платёж и остаток в 29 200 ₸.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
 <div class="time"><b>10:00</b>Добавляете два набора в заказ.</div>
-<div class="time"><b>11:30</b>Отмечаете предоплату.</div>
-<div class="time"><b>16:00</b>При выдаче сверяете остаток и вносите второй платёж.</div>
-<a href="guide.html#start-order">Принять заказ →</a></div>
-<a class="phone" href="img/app/order.jpg" aria-label="Увеличить экран — Предоплата есть. Сколько осталось?"><img width="390" height="810" src="img/app/order.jpg" alt="Предоплата есть. Сколько осталось?" loading="lazy"></a></article>
-<article id="case-rental" class="story split">
-<div><div class="eyebrow">Аренда</div><h3>Две камеры и штатив в одной брони</h3><p>Проверьте состав комплекта, стоимость и время возврата. Можно выдать вещи вместе, принять по частям и учесть залог отдельно.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>11:30</b>Отмечаете полученную предоплату.</div>
+<div class="time"><b>16:00</b>Сверяете остаток и вносите второй платёж.</div>
+<div class="try"><a class="cta" href="guide.html#start-order" data-demo="sales">Пройти демо</a>
+<a href="for-sales.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/order.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/order.jpg" alt="Пример экрана CRM · Продажи" loading="lazy"></a>
+</article>
+<article id="case-rent" class="story split">
+<div><div class="eyebrow">Аренда</div><h3>Две камеры и штатив в одной брони</h3><p>Укажите срок проката, проверьте доступность комплекта и учтите залог отдельно от стоимости аренды.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
 <div class="time"><b>10:00</b>Бронируете оборудование на вечер.</div>
 <div class="time"><b>18:20</b>Выдаёте комплект и отмечаете залог.</div>
 <div class="time"><b>20:20</b>Проверяете, всё ли вернули.</div>
-<a href="guide.html#start-rental">Оформить бронь →</a></div>
-<a class="phone" href="img/app/rental.jpg" aria-label="Увеличить экран — Две камеры и штатив в одной брони"><img width="390" height="810" src="img/app/rental.jpg" alt="Две камеры и штатив в одной брони" loading="lazy"></a></article>
-<article id="case-quote" class="story split">
-<div><div class="eyebrow">Проекты</div><h3>Смета, которую можно отправить клиенту</h3><p>Отправьте смету на дизайн логотипа за 35 000 ₽ прямо из CRM. Под PDF клиент сможет согласовать сумму или запросить изменения. Ответ сохранится в карточке сметы.</p>
-</div><div class="timeline"><h4>Один рабочий день</h4>
+<div class="try"><a class="cta" href="guide.html#start-rental" data-demo="rent">Пройти демо</a>
+<a href="for-rent.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/rental.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/rental.jpg" alt="Пример экрана CRM · Аренда" loading="lazy"></a>
+</article>
+<article id="case-freelance" class="story split">
+<div><div class="eyebrow">Фриланс</div><h3>Смета для согласования в Telegram</h3><p>Отправьте смету на дизайн логотипа за 35 000 ₽. Под PDF клиент сможет согласовать сумму или запросить изменения.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
 <div class="time"><b>09:00</b>Обсуждаете дизайн логотипа.</div>
 <div class="time"><b>11:00</b>Отправляете смету в PDF.</div>
-<div class="time"><b>15:30</b>Получаете ответ и отмечаете согласование.</div>
-<a href="guide.html#start-quote">Подготовить смету →</a></div>
-<a class="phone" href="img/app/quote.jpg" aria-label="Увеличить экран — Смета, которую можно отправить клиенту"><img width="390" height="810" src="img/app/quote.jpg" alt="Смета, которую можно отправить клиенту" loading="lazy"></a></article></div>
-<p class="fine">Работаете иначе? При настройке выберите «Другое» и включите нужные разделы.</p>
+<div class="time"><b>15:30</b>Проверяете ответ в карточке сметы.</div>
+<div class="try"><a class="cta" href="guide.html#start-quote" data-demo="freelance">Пройти демо</a>
+<a href="for-freelance.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/quote.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/quote.jpg" alt="Пример экрана CRM · Фриланс" loading="lazy"></a>
+</article>
+<article id="case-photo" class="story split">
+<div><div class="eyebrow">Фотография</div><h3>Съёмка и срок передачи фотографий</h3><p>Клиент выбрал дату съёмки. Сохраните время встречи и поставьте себе отдельное напоминание об отправке готовой серии.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:30</b>Сверяете расписание на день.</div>
+<div class="time"><b>11:00</b>Встречаетесь с клиентом на съёмке.</div>
+<div class="time"><b>12:30</b>Ставите задачу передать снимки в пятницу.</div>
+<div class="try"><a class="cta" href="guide.html#s6" data-demo="photo">Пройти демо</a>
+<a href="for-photo.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/visits.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/visits.jpg" alt="Пример экрана CRM · Фотография" loading="lazy"></a>
+</article>
+<article id="case-cakes" class="story split">
+<div><div class="eyebrow">Кондитеры</div><h3>Торт к празднику с выдачей в субботу</h3><p>Сохраните начинку, вес и пожелания к надписи в заказе. Время выдачи поможет спланировать работу к нужной дате.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>10:00</b>Уточняете детали у постоянного клиента.</div>
+<div class="time"><b>12:00</b>Отмечаете предоплату за торт.</div>
+<div class="time"><b>17:00</b>Указываете время выдачи на субботу.</div>
+<div class="try"><a class="cta" href="guide.html#guide-handover" data-demo="cakes">Пройти демо</a>
+<a href="for-cakes.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/customer.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/customer.jpg" alt="Пример экрана CRM · Кондитеры" loading="lazy"></a>
+</article>
+<article id="case-consulting" class="story split">
+<div><div class="eyebrow">Консультации</div><h3>Время встречи согласовано в чате</h3><p>Предложите клиенту два свободных окна. После ответа создайте запись в том же диалоге и включите напоминание о встрече.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:15</b>Клиент уточняет, когда можно созвониться.</div>
+<div class="time"><b>09:20</b>Предлагаете свободные интервалы.</div>
+<div class="time"><b>14:00</b>После встречи планируете следующий контакт.</div>
+<div class="try"><a class="cta" href="guide.html#s7" data-demo="consulting">Пройти демо</a>
+<a href="for-consulting.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/chat.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/chat.jpg" alt="Пример экрана CRM · Консультации" loading="lazy"></a>
+</article>
+<article id="case-custom" class="story split">
+<div><div class="eyebrow">Другое</div><h3>Соберите рабочий день под себя</h3><p>Начните с одной задачи. Ответьте на сообщение, оформите заказ или запланируйте встречу. Лишние разделы можно скрыть.</p></div>
+<div class="timeline"><h4>Один рабочий день</h4>
+<div class="time"><b>09:00</b>Проверяете задачи на главной.</div>
+<div class="time"><b>12:00</b>Возвращаетесь к переписке с клиентом.</div>
+<div class="time"><b>18:00</b>Сверяете полученные суммы в сводке.</div>
+<div class="try"><a class="cta" href="guide.html#s13" data-demo="custom">Пройти демо</a>
+<a href="for-custom.html" data-goal="open_example">Как настроить →</a></div></div>
+<a class="phone" href="img/app/home.jpg" aria-label="Увеличить пример экрана CRM"><img width="390" height="810" src="img/app/home.jpg" alt="Пример экрана CRM · Другое" loading="lazy"></a>
+</article>
+</div>
+<!-- /cases -->
+<p class="fine">В демо используются вымышленные данные. Сообщения клиентам не отправляются.</p>
 </div></section>
+<section class="compare"><div class="wrap">
+<h2>Когда заказов становится больше</h2>
+<div class="versus"><div><strong><img src="img/conversations.svg" width="86" height="62" loading="lazy" alt="">В переписке</strong><strong><img src="img/checklist.svg" width="86" height="62" loading="lazy" alt="">В SoloGram</strong></div>
+<div><span>«Я уже ответил Анне?»</span><a href="guide.html#s5">Чаты, где клиент ждёт ответа</a></div>
+<div><span>«Кто записан на пятницу?»</span><a href="guide.html#s6">Календарь с визитами и свободными окнами</a></div>
+<div><span>«Сколько ещё нужно доплатить?»</span><a href="guide.html#guide-payment">Остаток после предоплаты в заказе</a></div>
+<div><span>«Что заказывали в прошлый раз?»</span><a href="guide.html#s11">История заказов в карточке клиента</a></div>
+<div><span>«Я выдал чек за вчерашний заказ?»</span><a href="guide.html#s10">Отметки о чеках и напоминания</a></div>
+</div></div></section>
 <section id="screens" class="light"><div class="wrap">
 <h2>Как устроен SoloGram</h2>
 <p class="subtitle">Переключайтесь между разделами. Любой снимок можно увеличить.</p>
@@ -326,40 +405,49 @@
 <li>Откройте бота на телефоне или компьютере. Нажмите «Старт», затем «Открыть CRM».</li>
 <li>Укажите название бизнеса, вид деятельности и страну. Проверьте часовой пояс и настройки работы.</li>
 <li>Добавьте первую запись, заказ или бронь. Если уже есть база клиентов, перенесите её из CSV.</li></ol><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Открыть в Telegram</a></div>
-<div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><h3>Кто видит данные клиентов?</h3><p>Вход через Telegram. Доступ к рабочему пространству есть только у владельца. Сервис не получает данные вашей банковской карты.</p><p>Выгрузите клиентов, оплаты и расходы в CSV в разделе «Импорт и выгрузка».</p>
+<div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><h3>Ваши данные под вашим контролем</h3><p>Войти в CRM может только владелец через свой аккаунт Telegram. Для пробного периода карта не нужна.</p><p>Выгружайте клиентов, оплаты и расходы в CSV. После окончания подписки история доступна для просмотра. Удаление аккаунта можно отменить в течение 7 дней.</p>
 <a href="guide.html#s14">Управление данными</a> · <a href="privacy.html">Конфиденциальность</a></div></div></section>
 <section id="countries" aria-labelledby="countries-title">
   <div class="wrap">
     <div>
       <h2 id="countries-title">Страны и валюты</h2>
-      <p>Выберите страну бизнеса при настройке. SoloGram подставит валюту, а время записей и напоминаний рассчитает по часовому поясу бизнеса.</p>
+      <p>Выберите страну бизнеса при настройке. SoloGram подставит валюту, а время записей и напоминаний рассчитает по часовому поясу бизнеса. Выберите страну для примера расчёта и настроек чеков.</p>
     </div>
     <dl>
-      <div><dt>Беларусь</dt><dd>BYN</dd></div>
-      <div><dt>Россия</dt><dd>RUB</dd></div>
-      <div><dt>Казахстан</dt><dd>KZT</dd></div>
-      <div><dt>Узбекистан</dt><dd>UZS</dd></div>
-      <div><dt>Кыргызстан</dt><dd>KGS</dd></div>
-      <div><dt>Таджикистан</dt><dd>TJS</dd></div>
-      <div><dt>Армения</dt><dd>AMD</dd></div>
-      <div><dt>Азербайджан</dt><dd>AZN</dd></div>
-      <div><dt>Молдова</dt><dd>MDL</dd></div>
-      <div><dt>Грузия</dt><dd>GEL</dd></div>
-    </dl>
+<!-- countries -->
+<div><dt><a href="country-by.html" data-goal="open_country"><img loading="lazy" src="img/flags/by.png" width="30" height="30" alt="">Беларусь</a></dt><dd>BYN</dd></div>
+<div><dt><a href="country-ru.html" data-goal="open_country"><img loading="lazy" src="img/flags/ru.png" width="30" height="30" alt="">Россия</a></dt><dd>RUB</dd></div>
+<div><dt><a href="country-kz.html" data-goal="open_country"><img loading="lazy" src="img/flags/kz.png" width="30" height="30" alt="">Казахстан</a></dt><dd>KZT</dd></div>
+<div><dt><a href="country-uz.html" data-goal="open_country"><img loading="lazy" src="img/flags/uz.png" width="30" height="30" alt="">Узбекистан</a></dt><dd>UZS</dd></div>
+<div><dt><a href="country-kg.html" data-goal="open_country"><img loading="lazy" src="img/flags/kg.png" width="30" height="30" alt="">Кыргызстан</a></dt><dd>KGS</dd></div>
+<div><dt><a href="country-tj.html" data-goal="open_country"><img loading="lazy" src="img/flags/tj.png" width="30" height="30" alt="">Таджикистан</a></dt><dd>TJS</dd></div>
+<div><dt><a href="country-am.html" data-goal="open_country"><img loading="lazy" src="img/flags/am.png" width="30" height="30" alt="">Армения</a></dt><dd>AMD</dd></div>
+<div><dt><a href="country-az.html" data-goal="open_country"><img loading="lazy" src="img/flags/az.png" width="30" height="30" alt="">Азербайджан</a></dt><dd>AZN</dd></div>
+<div><dt><a href="country-md.html" data-goal="open_country"><img loading="lazy" src="img/flags/md.png" width="30" height="30" alt="">Молдова</a></dt><dd>MDL</dd></div>
+<div><dt><a href="country-ge.html" data-goal="open_country"><img loading="lazy" src="img/flags/ge.png" width="30" height="30" alt="">Грузия</a></dt><dd>GEL</dd></div>
+<!-- /countries -->
+</dl>
+<small class="credit">Флаги <a href="https://github.com/twitter/twemoji">Twemoji</a> © Twitter и авторы, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
   </div>
 </section>
 <section id="price" class="light"><div class="wrap"><h2>Сколько стоит SoloGram?</h2>
 <p>Все функции входят в подписку. Заказы клиенты оплачивают вам привычным способом. Звёзды Telegram нужны только для оплаты SoloGram.</p>
 <div class="grid">
-<article><h3>Пробный период</h3><strong>7 дней</strong>Бесплатно, без карты и автоматических списаний.</article>
-<article><h3>На 30 дней</h3><strong>400 <span aria-label="Stars">★</span></strong>С автопродлением. Дата следующего списания видна в подписках Telegram. Продление можно отключить.</article>
-<article><h3>На 365 дней</h3><strong>4 000 <span aria-label="Stars">★</span></strong>Один платёж без продления.<b>Экономия 800 ★</b>по сравнению с 12 платежами по 400&nbsp;★.</article>
+<article class="trial"><h3>Пробный период</h3><strong>7 дней</strong>Бесплатно, без карты и автоматических списаний.</article>
+<article><h3>На 30 дней</h3><strong>400 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>С автопродлением. Дата следующего списания видна в подписках Telegram. Продление можно отключить.</article>
+<article><h3>На 365 дней</h3><strong>4 000 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>Один платёж без продления.<b>Экономия 800 ★</b>12 платежей по 400&nbsp;★ обойдутся в 4&nbsp;800&nbsp;★.</article>
 </div>
+<div class="pay-steps"><h3>Как оформить подписку</h3>
+<ol><li>Проверьте баланс звёзд в Telegram.</li><li>Выберите срок в SoloGram.</li><li>Подтвердите оплату в Telegram.</li></ol>
+<a href="stars.html">Как купить звёзды и проверить оплату →</a></div>
 <details><summary>Где купить Stars и сколько они стоят?</summary><p>Stars — звёзды Telegram для оплаты цифровых услуг. Купить их можно в самом Telegram. Звёзды также предлагают сторонние площадки цифровых товаров. Перед покупкой проверьте продавца, аккаунт получателя и итоговую сумму. Цена в вашей валюте может отличаться в зависимости от региона, местных налогов, комиссии и курса конвертации. SoloGram не продаёт звёзды. <a href="https://telegram.org/tos/stars">Условия Telegram Stars</a>.</p></details>
 <details><summary>Как отключить продление или получить помощь?</summary><p>В боте отправьте /cancel или откройте «Настройки → Telegram Stars → Подписки» в Telegram. Доступ сохранится до конца оплаченного периода. По вопросам оплаты подписки и возврата отправьте /paysupport.</p></details>
 <p><b>Данные сохранятся.</b> Без продления вы сможете просматривать историю, а сообщения клиентов продолжат поступать. <a href="guide.html#s2">Подробнее о режиме просмотра</a></p>
 <a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a></div></section>
-<section id="faq"><div class="wrap"><aside><h2>Частые вопросы</h2><div class="help"><p>Не нашли ответ? Расскажите, чем занимаетесь. Поможем разобраться, подойдёт ли вам SoloGram.</p><a class="support" href="contacts.html">Написать в поддержку</a><a href="guide.html">Руководство →</a></div></aside><div>
+<section id="faq"><div class="wrap"><aside><h2>Частые вопросы</h2>
+<div id="faq-search" hidden><label for="faq-query">Поиск по вопросам и ответам</label>
+<input id="faq-query" class="ym-disable-keys" type="search" autocomplete="off" placeholder="Например, оплата или CSV">
+<div role="status"></div></div><div class="help"><p>Не нашли ответ? Расскажите, чем занимаетесь. Поможем разобраться, подойдёт ли вам SoloGram.</p><a class="support" href="contacts.html">Написать в поддержку</a><a href="guide.html">Руководство →</a></div></aside><div>
 <details><summary>Нужен ли Telegram Premium?</summary><p>Для работы через бота достаточно обычного аккаунта Telegram. Premium нужен для подключения Telegram Business, если вы хотите отвечать из CRM в личных чатах.</p></details>
 <details><summary>Что нужно установить мне и клиенту?</summary><p>Достаточно Telegram на телефоне или компьютере. Откройте бота и нажмите «Открыть CRM». Клиент пишет по вашей ссылке. Ему не нужна учётная запись в SoloGram.</p></details>
 <details><summary>Можно работать без онлайн-записи?</summary><p>Да. Вносите визиты вручную, принимайте заказы или ведите аренду. Самостоятельную запись клиентов можно включить позже.</p></details>
@@ -372,10 +460,20 @@
 <details><summary>Что будет после 7 бесплатных дней?</summary><p>Автоматического списания нет. Ещё два дня все функции доступны. Затем без подписки останется просмотр. Сообщения клиентов продолжат приходить, но отвечать из CRM, менять данные и принимать онлайн-записи можно будет после оплаты.</p></details>
 <details><summary>Увидят ли клиенты рекламу?</summary><p>Рекламных рассылок нет. Клиенту приходят ваши ответы и включённые сообщения, например напоминания. Название SoloGram есть в описании и справке бота.</p></details>
 </div></div></section>
-<section class="end"><div class="wrap"><img loading="lazy" src="img/logo-128.webp" alt=""><h2>Начните с одного клиента</h2><p>Откройте бота и добавьте первую запись или заказ. Все функции доступны бесплатно на 7 дней.</p><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Начать бесплатно</a></div></section>
+<section class="end"><div class="wrap"><img loading="lazy" src="img/logo-128.webp" alt=""><h2>Начните с одного клиента</h2><p>Откройте бота и добавьте первую запись или заказ. Все функции доступны бесплатно на 7 дней.</p><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Начать бесплатно</a>
+<details class="qr"><summary>Открыть на телефоне</summary>
+<img src="img/bot-qr.png" alt="QR-код для перехода в @sologram_crm_bot" width="185" height="185"><p>Наведите камеру телефона и откройте бота @sologram_crm_bot.</p></details>
+</div></section>
 </main>
 <footer><div class="wrap row"><span>© 2026 SoloGram</span><a href="guide.html">Руководство</a><a href="contacts.html">Контакты</a><a href="privacy.html">Конфиденциальность</a><button id="cookies">Настройки cookies</button><a href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot">@sologram_crm_bot</a></div></footer>
 <div class="sticky-cta" hidden><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a></div>
 <dialog aria-label="Экран SoloGram"><form method="dialog"><button>Закрыть ×</button></form><img alt=""></dialog>
+<dialog id="demo" aria-label="Демонстрация SoloGram">
+<div class="demo-toolbar"><button class="demo-back" aria-label="Предыдущий шаг">←</button><b>Демо SoloGram</b><button class="demo-close" aria-label="Закрыть демо">×</button></div>
+<select aria-label="Вид бизнеса"></select>
+<progress max="5" aria-label="Шаг демонстрации"></progress>
+<div class="step"></div><div class="demo-screen" aria-live="polite"></div>
+<small>Учебный пример. Данные не сохраняются.</small>
+</dialog>
 <script src="consent.js"></script>
 </body></html>

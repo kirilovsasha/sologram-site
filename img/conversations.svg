@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 90">
+ <defs>
+  <linearGradient id="lilac" x2=".4" y2="1"><stop stop-color="#f0ddff"/><stop offset="1" stop-color="#a88fff"/></linearGradient>
+  <linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#95edff"/><stop offset="1" stop-color="#1b74ef"/></linearGradient>
+  <path id="bubble" d="M22 4H62Q79 4 79 21V36Q79 53 62 53H41L23 65V53Q5 53 5 36V21Q5 4 22 4Z"/>
+ </defs>
+ <g transform="translate(52 0) rotate(9 28 25) scale(.8)">
+  <use href="#bubble" fill="#8061d8" y="5"/><use href="#bubble" fill="url(#lilac)"/>
+  <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M30 22h31M27 33h18"/>
+ </g>
+ <g transform="translate(4 17) rotate(-8 44 31)">
+  <use href="#bubble" fill="#1151c9" y="5"/><use href="#bubble" fill="url(#blue)"/>
+  <path stroke="#fff" stroke-width="7" stroke-linecap="round" d="M26 30h.1m15 0h.1m15 0h.1"/>
+ </g>
+ <circle cx="87" cy="57" r="15" fill="#cd4563"/><circle cx="87" cy="54" r="15" fill="#ff7184"/>
+ <path stroke="white" stroke-width="4" stroke-linecap="round" d="M87 46v8m0 7v.1"/>
+</svg>

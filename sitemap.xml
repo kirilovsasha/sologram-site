@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sologram.pro/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://sologram.pro/guide.html</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://sologram.pro/contacts.html</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://sologram.pro/privacy.html</loc><lastmod>2026-10-31</lastmod></url>
+  <url><loc>https://sologram.pro/</loc></url>
+  <url><loc>https://sologram.pro/guide.html</loc></url>
+  <url><loc>https://sologram.pro/contacts.html</loc></url>
+  <url><loc>https://sologram.pro/privacy.html</loc></url>
+  <!-- Examples -->
+  <url><loc>https://sologram.pro/for-beauty.html</loc></url>
+  <url><loc>https://sologram.pro/for-lessons.html</loc></url>
+  <url><loc>https://sologram.pro/for-repair.html</loc></url>
+  <url><loc>https://sologram.pro/for-sales.html</loc></url>
+  <url><loc>https://sologram.pro/for-rent.html</loc></url>
+  <url><loc>https://sologram.pro/for-freelance.html</loc></url>
+  <url><loc>https://sologram.pro/for-photo.html</loc></url>
+  <url><loc>https://sologram.pro/for-cakes.html</loc></url>
+  <url><loc>https://sologram.pro/for-consulting.html</loc></url>
+  <url><loc>https://sologram.pro/for-custom.html</loc></url>
+  <url><loc>https://sologram.pro/country-by.html</loc></url>
+  <url><loc>https://sologram.pro/country-ru.html</loc></url>
+  <url><loc>https://sologram.pro/country-kz.html</loc></url>
+  <url><loc>https://sologram.pro/country-uz.html</loc></url>
+  <url><loc>https://sologram.pro/country-kg.html</loc></url>
+  <url><loc>https://sologram.pro/country-tj.html</loc></url>
+  <url><loc>https://sologram.pro/country-am.html</loc></url>
+  <url><loc>https://sologram.pro/country-az.html</loc></url>
+  <url><loc>https://sologram.pro/country-md.html</loc></url>
+  <url><loc>https://sologram.pro/country-ge.html</loc></url>
+  <url><loc>https://sologram.pro/stars.html</loc></url>
 </urlset>

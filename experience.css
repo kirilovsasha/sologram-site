@@ -1,0 +1,143 @@
+/* Shared accents and practical examples */
+:root{--surface:white;--tint:#eef6ff;--panel:#f6faff}
+nav [aria-current]{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header .theme-toggle{order:1}
+header .cta{order:2}
+#menu{order:3}
+nav{margin-inline:auto}
+#who .choices button{padding:10px 6px}
+#who button:nth-child(7) svg{color:#13738d;background:#d9faff}
+#who button:nth-child(8) svg{color:#a75342;background:#ffe4dc}
+#who button:nth-child(9) svg{color:#634cbd;background:#f1ebff}
+#who button:nth-child(10) svg{color:#405a80;background:#eff4fb}
+#who .choices button[aria-pressed=true] svg{color:white;background:#ffffff30}
+.try{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.try a{margin:0;font-size:16px}
+.try .cta{display:inline-flex;min-height:46px;padding:10px 18px}
+.compare{padding:34px 0 64px;background:linear-gradient(var(--surface),var(--panel))}
+.compare h2{text-align:center}
+.versus{margin:auto;max-width:920px;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.versus>div{display:grid;grid-template-columns:1fr 1.15fr;background:var(--surface)}
+.versus>div+div{border-top:1px solid var(--line)}
+.versus>* >*{padding:14px 24px}
+.versus>* >:last-child{background:var(--tint)}
+.versus strong{display:flex;align-items:center;gap:14px;font-size:20px}
+.versus span{color:var(--muted)}
+.versus a{text-decoration:none;font-weight:550}
+.versus a:hover{text-decoration:underline}
+#countries .wrap{row-gap:12px}
+#countries dt a{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+#countries dl div{position:relative}
+#countries dt a:after{content:"";position:absolute;inset:0}
+#countries dt a:hover{color:var(--blue);text-decoration:underline}
+#countries dd{padding-left:36px}
+.credit{grid-column:1/-1;text-align:right;font-size:12px;color:var(--muted)}
+.credit a{color:inherit}
+.trial{box-shadow:inset 0 0 0 2px #1478ed}
+.trial strong{color:var(--blue)}
+.star{vertical-align:-6px;filter:drop-shadow(0 3px 4px #d7760026)}
+.pay-steps{margin:30px 0;padding:24px;border-radius:22px;background:var(--surface)}
+.pay-steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:16px 0;padding-left:22px}
+.pay-steps li::marker{font-weight:700;color:var(--blue)}
+#faq-search{margin:0 0 20px;font-size:15px}
+#faq-query,#demo select{width:100%;border:1px solid #879ebc;border-radius:14px;background:var(--surface);color:inherit;padding:12px;font:inherit;font-size:16px;margin:6px 0}
+.qr{max-width:290px;margin:18px auto 0;border:none}
+.qr summary{justify-content:center;padding:8px;font-size:15px}
+.qr img{width:185px;height:185px;border-radius:12px;margin:10px 0;box-shadow:none}
+.qr p{font-size:15px;margin-bottom:0}
+
+/* Only the example contents change. The phone frame and its controls stay put. */
+#demo{width:min(394px,96vw);max-height:94dvh;padding:18px;background:var(--tint);color:var(--ink);border:6px solid #172e4d;border-radius:34px;overscroll-behavior:contain}
+.demo-toolbar{display:flex;justify-content:space-between;align-items:center}
+.demo-toolbar button{width:44px;font-size:26px;line-height:1}
+.demo-toolbar button:disabled{opacity:.3;cursor:default}
+#demo progress{display:block;width:100%;height:10px;accent-color:#1475ed;margin:10px 0}
+.step,#demo small{font-size:14px;color:var(--muted);display:block;text-align:center}
+.demo-screen{display:flex;flex-direction:column;justify-content:center;min-height:min(310px,46dvh);padding:22px 18px;border-radius:22px;background:var(--surface);margin:14px 0}
+.demo-screen h3{line-height:1.25;font-size:22px;outline:none}
+.demo-screen strong{color:var(--blue);font-size:20px;margin-top:10px}
+.demo-screen .incoming{padding:14px;border-radius:18px 18px 18px 3px;background:var(--tint)}
+.demo-screen button{margin-top:12px;line-height:1.3;padding:12px 10px;background:#0a63dd;color:white;border-radius:14px;font-weight:600}
+.demo-screen button+button{color:var(--blue);background:var(--tint)}
+#demo button:hover:not(:disabled){filter:brightness(.92)}
+#demo::backdrop{background:#071d40ab;backdrop-filter:blur(5px)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes drift{50%{transform:translate(4px,-7px)}}
+  @keyframes breeze{50%{background-position:54% bottom,center,center}}
+  @keyframes notify{from{transform:translateY(4px);opacity:.7}}
+  .playing .flight{animation:drift 8s ease-in-out infinite}
+  .playing .bubble i,.demo-screen h3{animation:notify .24s ease-out}
+  .story,.phone,.try a,.grid article{transition:box-shadow .22s,transform .22s}
+  @media(min-width:801px){
+    .hero.playing{background-size:110% 57%,cover,cover;animation:breeze 16s ease-in-out infinite}
+  }
+  @media(hover:hover){
+    #features article:hover,.try .cta:hover,.story .phone:hover{transform:translateY(-3px)}
+  }
+}
+@media(min-width:1091px) and (max-width:1180px){
+  header .row{gap:9px}
+  header .brand{font-size:16px}
+  header .cta{font-size:14px;padding-inline:12px}
+}
+@media(max-width:1090px){
+  header .theme-toggle{margin-left:auto}
+  header .cta{margin-left:0}
+}
+@media(max-width:960px){
+  #who .choices button{flex-direction:column;font-size:14px;gap:6px}
+  #countries dl{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  #who .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #who .choices button{flex-direction:row;justify-content:start;padding:7px 8px;line-height:1.15;border-radius:13px;font-size:clamp(13px,3.8vw,15px)}
+  #who .choices svg{width:30px;height:30px;flex:none;padding:5px;border-radius:9px}
+  .compare{padding:12px 0 38px}
+  .versus>div{display:block;font-size:15px;padding:14px}
+  .versus>div:first-child{display:grid;grid-template-columns:1fr 1fr;background:var(--tint)}
+  .versus strong{font-size:15px;flex-direction:column;gap:2px}
+  .versus strong:last-child{margin:0}
+  .versus>* >*{display:block;padding:0}
+  .versus>* >:last-child{margin-top:5px;background:none}
+  #countries dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #countries dl div{display:block;padding:4px 0}
+  #countries dd{margin-top:-3px}
+  #countries dt{font-size:clamp(13px,3.6vw,16px)}
+  .credit{text-align:left}
+  .pay-steps ol{grid-template-columns:1fr;gap:8px}
+  .qr{display:none}
+}
+@media(max-width:450px){
+  header .brand{font-size:13px}
+  header .brand img{width:27px;height:27px}
+  header .cta{padding-inline:7px;font-size:12px}
+  #who .choices button{padding-inline:5px}
+}
+@media(max-width:364px){
+  header .brand{font-size:0;gap:0}
+  #who .choices svg{width:24px;height:24px;padding:3px}
+  #countries dt img{width:23px;height:23px}
+  #countries dd{padding-left:29px}
+}
+
+/* Dark surfaces preserve the screenshot colors. */
+:root[data-theme=dark]{
+  color-scheme:dark;--ink:#eef5ff;--muted:#bdd1ed;--blue:#8dcfff;--line:#294567;
+  --surface:#0a1930;--panel:#0e213b;--tint:#152e50;
+}
+[data-theme=dark] body,[data-theme=dark] header,[data-theme=dark] nav.open,[data-theme=dark] .sticky-cta,
+[data-theme=dark] #features article,[data-theme=dark] #price article:not(:last-child),
+[data-theme=dark] .choices button:not([aria-pressed=true]),[data-theme=dark] .controls button{background:var(--surface)}
+[data-theme=dark] .hero{background:radial-gradient(ellipse at 75% 55%,#164995,transparent 58%),var(--surface)}
+[data-theme=dark] h1 span{color:#77c7ff}
+[data-theme=dark] .preview,[data-theme=dark] .bubble,[data-theme=dark] .result{background:#112b50;border-color:#446697}
+[data-theme=dark] #play,[data-theme=dark] .controls button{color:var(--blue)}
+[data-theme=dark] .story{background:radial-gradient(ellipse at 74% 58%,#21487d,transparent 58%),var(--panel)}
+[data-theme=dark] .light,[data-theme=dark] .trust,[data-theme=dark] .client,
+[data-theme=dark] footer,[data-theme=dark] #faq .support:hover{background:var(--panel)}
+[data-theme=dark] .choices [aria-pressed=true],[data-theme=dark] details[open] summary:after{background:#095ed8}
+[data-theme=dark] summary:after,[data-theme=dark] #how li:before{background:var(--tint)}
+[data-theme=dark] .end .cta{color:#0c2145}
+[data-theme=dark] #price article:last-child{border-color:#5786c4}
+[data-theme=dark] .time:not(:last-of-type):after{background:#4470a6}
+[data-theme=dark] .perks li:before{border-color:#5ceabc}

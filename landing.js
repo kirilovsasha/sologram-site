@@ -7,8 +7,6 @@ function toggleMenu(open) {
 menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) toggleMenu(false);
-  const link = event.target.closest("[data-goal]");
-  if (link && typeof window.ym === "function") window.ym(113790224, "reachGoal", link.dataset.goal);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -34,7 +32,12 @@ function switcher(selector) {
         buttons[current].textContent + " · " + (current + 1) + " / " + buttons.length;
   }
   section.querySelector(".choices").hidden = false;
-  buttons.forEach((button, i) => (button.onclick = () => select(i)));
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      select(i);
+      window.sgGoal?.("view_example", { section:button.getAttribute("aria-controls") });
+    };
+  });
   if (controls) {
     controls.hidden = false;
     controls.firstElementChild.onclick = () => select(current - 1);
@@ -56,7 +59,15 @@ function switcher(selector) {
       touch = null;
     });
   }
-  select(0);
+  function revealCase() {
+    const index = buttons.findIndex(button => "#" + button.getAttribute("aria-controls") === location.hash);
+    if (index < 0) return false;
+    select(index);
+    document.getElementById(location.hash.slice(1)).scrollIntoView();
+    return true;
+  }
+  window.addEventListener("hashchange", revealCase);
+  if (!revealCase()) select(0);
 }
 switcher("#who");
 switcher("#screens");
@@ -113,6 +124,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches;
 let frame = 0;
 function playback() {
+  find(".hero").classList.toggle("playing", !paused);
   play.textContent = paused ? "▷ Смотреть пример" : "Ⅱ Пауза";
   play.setAttribute("aria-label", paused ? "Запустить демонстрацию" : "Приостановить демонстрацию");
 }
@@ -127,7 +139,7 @@ motion.addEventListener("change", () => {
 });
 playback();
 setInterval(() => {
-  if (paused || dialog.open || document.hidden || find(".hero").getBoundingClientRect().bottom < 0) return;
+  if (paused || document.querySelector("dialog[open]") || document.hidden || find(".hero").getBoundingClientRect().bottom < 0) return;
   nextSample();
   frame = (frame + 1) % frames.length;
   const [title, description, icon] = frames[frame];
@@ -138,7 +150,7 @@ setInterval(() => {
 }, 3000);
 
 const bar = find(".sticky-cta");
-const actions = Array.from(document.querySelectorAll("main .cta, #price, .phone, .controls"));
+const actions = Array.from(document.querySelectorAll("main .cta, #price, #faq-search, #who .choices, #screens .choices, .phone, .controls"));
 function syncBar() {
   bar.hidden =
     actions[0].getBoundingClientRect().bottom > 0 ||
@@ -153,3 +165,38 @@ const observer = new IntersectionObserver(syncBar);
 [...actions, find("footer")].forEach((node) => observer.observe(node));
 new MutationObserver(syncBar).observe(menu, { attributes: true });
 syncBar();
+
+// Keep the active section in sync when following links or scrolling back.
+const sections = Array.from(document.querySelectorAll('nav a[href^="#"]'), link => ({
+  link, section:find(link.hash),
+}));
+function markSection() {
+  const edge = find("header").offsetHeight + 40;
+  for (const {link, section} of sections) {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= edge && rect.bottom > edge) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("scroll", markSection, {passive:true});
+window.addEventListener("resize", markSection);
+markSection();
+
+const searchBox = find("#faq-search");
+const query = find("#faq-query");
+const questions = Array.from(document.querySelectorAll("#faq details"));
+const normalize = text => text.toLowerCase().replaceAll("ё", "е");
+function searchFaq() {
+  const words = normalize(query.value.trim()).split(/\s+/);
+  let count = 0;
+  for (const row of questions) {
+    const text = normalize(row.textContent);
+    row.hidden = !words.every(word => text.includes(word));
+    if (!row.hidden) count++;
+  }
+  searchBox.querySelector("[role=status]").textContent = !query.value.trim() ? "" :
+    count ? "Найдено вопросов — " + count : "Совпадений нет. Попробуйте другое слово или откройте руководство.";
+}
+query.oninput = searchFaq;
+searchBox.hidden = false;
+searchFaq();

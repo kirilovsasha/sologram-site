@@ -13,6 +13,9 @@ BOT = "https://t.me/sologram_crm_bot?start=site"
 
 HEAD = """<title>Руководство пользователя SoloGram — CRM в Telegram</title>
 <meta name="description" content="Как работать в SoloGram: записи, онлайн-запись в боте, чаты с клиентами, заказы и оплаты, чеки и налоги, подписка и настройки.">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;display=swap">
 <link rel="canonical" href="https://sologram.pro/guide.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
@@ -33,17 +36,21 @@ HEAD = """<title>Руководство пользователя SoloGram — CR
 
 STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: #030d33; color: #e9f4ff; }
+    gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--line); }
   .site-bar a.home { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13pt; }
   .site-bar a.contents { color:inherit; padding:12px 0; font-size:11pt; }
-  @media screen and (max-width:440px) {
+  @media screen and (max-width:520px) {
     .site-bar { gap:8px; }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
+  @media screen and (max-width:370px) {
+    .site-bar { gap:4px; padding-inline:8px; }
+    .site-bar .site-btn, .site-bar a.contents { font-size:12px; }
+  }
   .site-bar img { width: 32px; height: 32px; border-radius: 9px; }
-  .site-btn { display: inline-block; color: #02123d; text-decoration: none; font-weight: 600; border-radius: 10px;
-    padding: 9px 14px; font-size: 11pt; background: linear-gradient(100deg, #46e3ff, #6bb4ff); }
+  .site-btn { display: inline-block; color: white; text-decoration: none; font-weight: 600; border-radius: 10px;
+    padding: 9px 14px; font-size: 11pt; background: #095ed8; }
   .site-end { text-align: center; margin: 28pt 0 36pt; }
   .site-links { text-align: center; font-size: 10pt; color: var(--muted); margin: 0 0 24pt; }
   .site-links a { color: inherit; display: inline-block; padding: 8px 0; }
@@ -53,13 +60,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
 BAR = f"""<body>
 <div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><img src="/img/logo-128.webp" width="32" height="32" alt="">SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
 
-END = f"""<script>
-  document.addEventListener("click", function (e) {{
-    var a = e.target.closest && e.target.closest("[data-goal]");
-    if (a && typeof window.ym === "function") window.ym(113790224, "reachGoal", a.getAttribute("data-goal"));
-  }});
-</script>
-<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
+END = f"""<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
 <p class="site-links"><a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></p>
 <script src="/consent.js"></script>
 </body>"""
