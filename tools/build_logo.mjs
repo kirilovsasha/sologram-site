@@ -74,6 +74,7 @@ try {
   for (const size of [128, 256]) {
     await writeFile("img/logo-" + size + ".webp", await render(size, "full", "webp"));
   }
+  await writeFile("img/mark-640.webp", await render(640, "full", "webp"));
   await writeFile("img/logo-512.png", await render(512));
   await writeFile("img/telegram-avatar.png", await render(1024));
   await writeFile("apple-touch-icon.png", await render(180));
