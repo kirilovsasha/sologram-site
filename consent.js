@@ -12,7 +12,16 @@
     try { localStorage.setItem(KEY, value); } catch (e) { /* private mode: ask again next time */ }
   }
 
+  var allowed = false;
+  window.sgGoal = function (goal, params) {
+    if (allowed && typeof window.ym === "function") window.ym(YM_ID, "reachGoal", goal, params || {});
+  };
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("[data-goal]");
+    if (link) window.sgGoal(link.dataset.goal);
+  });
   function loadMetrica() {
+    allowed = true;
     if (window.__sgMetrica) return;
     window.__sgMetrica = true;
     (function (m, e, t, r, i, k, a) {
@@ -56,6 +65,7 @@
       '<a href="/privacy.html">Политика конфиденциальности</a></p>' +
       '<div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div></div>';
     function close(value) {
+      allowed = value === "yes";
       write(value);
       if (observer) observer.disconnect();
       window.removeEventListener("resize", measure);
@@ -63,7 +73,8 @@
       document.documentElement.style.removeProperty("--cookie-space");
       box.remove();
       document.body.classList.remove("sg-cookie-open");
-      if (value === "yes") loadMetrica();
+      if (allowed) loadMetrica();
+      else if (window.__sgMetrica && read() === "no") location.reload();
     }
     box.querySelector(".y").addEventListener("click", function () { close("yes"); });
     box.querySelector(".n").addEventListener("click", function () { close("no"); });

@@ -1,5 +1,11 @@
-/* Text pages (privacy, contacts): the landing's navy world, set for reading. */
 :root {
+  color-scheme: light;
+  --ink: #fff; --panel: #eef6ff; --line: #dce6f3;
+  --sky: #0c2145; --mist: #415572; --cyan: #095ed8;
+  --display: "Unbounded",system-ui,sans-serif;
+  --body: "Onest",system-ui,sans-serif;
+}
+:root[data-theme=dark] {
   color-scheme: dark;
   --ink: #030d33; --panel: #0b2263; --line: rgba(140, 200, 255, .16);
   --sky: #e9f4ff; --mist: #b4c7e6; --cyan: #39d7ff;
@@ -12,30 +18,78 @@ body { margin: 0; background: var(--ink); color: var(--sky); font: 17px/1.65 var
 a { color: var(--cyan); }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header.top { position: sticky; top: 0; z-index: 10; background: rgba(3, 13, 51, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+header.top { position: sticky; top: 0; z-index: 10; background: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 header.top .wrap { max-width: 1140px; display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--sky); text-decoration: none; font: 600 18px/1 var(--display); }
-.brand .sg-mark { width: 34px; height: 34px; border-radius: 10px; }
+.brand { color:var(--sky);font-size:18px }
 .btn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 12px; font: 600 15px/1 var(--body);
-  text-decoration: none; color: #02123d; background: linear-gradient(100deg, #46e3ff, #5aa8ff); }
+  text-decoration: none; color: white; background: #095ed8; }
 .doc { padding-block: 40px 64px; }
-.doc h1 { font: 600 clamp(24px, 6vw, 40px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
-.doc h2 { font: 600 20px/1.3 var(--display); margin: 36px 0 10px; text-wrap: balance; }
+.doc h1 { font: 600 clamp(24px, 6vw, 40px)/1.15 var(--body); margin: 0 0 8px; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.doc h2 { font: 600 20px/1.3 var(--body); margin: 36px 0 10px; text-wrap: balance; }
 .doc p, .doc li { color: var(--mist); }
 .doc p { margin: 0 0 14px; }
 .doc ul { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
 .doc b { color: var(--sky); font-weight: 600; }
 .meta { font-size: 15px; }
 .card { margin: 24px 0; padding: 24px; border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 12px; justify-items: start; }
-.card .big { font: 600 22px/1.2 var(--display); color: var(--sky); text-decoration: none; }
+.card .big { font: 600 22px/1.2 var(--body); color: var(--sky); text-decoration: none; }
 footer { border-top: 1px solid var(--line); padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--mist); }
 footer .wrap { max-width: 1140px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 footer a { color: var(--mist); display: inline-block; padding-block: 10px; }
 @media(max-width:420px) {
-  header .brand {font-size:14px;gap:5px}
+  header .brand {font-size:13px}
   header .brand .sg-mark {width:28px;height:28px}
   header .btn.sm {white-space:nowrap;font-size:13px;padding:0 10px}
 }
-@media(max-width:350px) {
+@media(max-width:402px) {
   header .brand {font-size:0;gap:0}
+}
+
+header .theme-toggle{margin-right:auto}
+.doc h1{font-weight:700;letter-spacing:-.03em}
+.doc .lost{width:200px;display:block;margin-left:auto}
+@media(max-width:350px){header.top .wrap{gap:4px}}
+.doc .back{display:inline-block;margin-bottom:16px;text-decoration:none}
+.doc .back:hover{text-decoration:underline}
+.doc .card h2{margin:0;font:700 23px/1.3 var(--body)}
+.doc dl{display:grid;grid-template-columns:1fr auto;width:100%;margin:0}
+.doc dd,.doc dt{padding:10px 0;margin:0;border-bottom:1px solid var(--line)}
+.doc dd{text-align:right;font-weight:600}
+.walkthrough{display:grid;grid-template-columns:1fr 230px;align-items:center;gap:40px;margin-bottom:24px}
+.walkthrough img{display:block;width:100%;height:auto;border-radius:28px;border:6px solid #142b48;box-shadow:0 12px 25px #0e4b8220}
+.walkthrough ol{list-style:none;padding:0}
+.walkthrough li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding-block:6px}
+.walkthrough li b{color:var(--cyan)}
+@media(max-width:680px){
+  .walkthrough{grid-template-columns:1fr;gap:12px}
+  .walkthrough img{max-width:230px;margin:auto}
+}
+
+[hidden]{display:none!important}
+#city-time dl{grid-template-columns:1fr 1.4fr;gap:0 12px}
+#city-time dd{font-variant-numeric:tabular-nums}
+
+.doc .business-intro{display:flex;align-items:center;margin:28px 0 8px;padding:24px;gap:26px;background:var(--panel);border-radius:24px}
+.doc .business-intro h2{margin:0 0 16px;font-size:clamp(20px,3vw,26px);font-weight:700}
+.doc .business-intro img{flex:none}
+.doc summary{cursor:pointer;font-weight:600;padding:14px 0;color:var(--cyan)}
+.doc details{border-bottom:1px solid var(--line)}
+#questions,#picker{scroll-margin-top:88px}
+.currency-title{display:flex;align-items:center;gap:14px}
+.card label{display:block;width:100%;font-size:15px;font-weight:600}
+#city-time select,.calculator input{display:block;width:100%;min-height:46px;font:400 16px/1.4 var(--body);background:var(--ink);border:1px solid #829bb6;padding:10px 12px;border-radius:12px;color:var(--sky);margin:5px 0 12px}
+.calculator{width:100%}
+.calculator output,.calculator small{display:block;margin-bottom:12px}
+.calculator output{font-weight:700}
+.calculator small{color:var(--mist)}
+.news article{padding:20px 24px;margin-block:16px;border:1px solid var(--line);border-radius:20px}
+.news h3{margin:0 0 10px}
+@media(max-width:540px){
+  .doc .business-intro{gap:12px;padding:16px}
+  .doc .business-intro img{width:72px;height:auto}
+  .doc .business-intro h2{font-size:17px}
+  .doc .business-intro .btn{font-size:14px;padding:8px 10px}
+  .doc .card{padding:16px}
+  .currency-title img{width:32px;height:32px}
+  .doc .currency-title h2{font-size:19px}
 }

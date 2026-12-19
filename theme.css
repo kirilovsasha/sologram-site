@@ -1,10 +1,18 @@
-@font-face {
-  font-family:Unbounded;
-  src:url(fonts/unbounded-latin.woff2) format("woff2");
-  font-weight:600;
-  font-display:swap;
-  unicode-range:U+0000-00FF;
+.theme-toggle{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;
+  background:#e9f4ff;color:#095ed8;border:0;border-radius:50%;cursor:pointer;
 }
+.theme-toggle svg{width:21px;height:21px}
+.theme-toggle g,[data-theme=dark] .theme-toggle svg>path{display:none}
+[data-theme=dark] .theme-toggle{background:#1b365b;color:#ffcf65}
+[data-theme=dark] .theme-toggle g{display:block}
+.theme-toggle:focus-visible{outline:3px solid #ee841b;outline-offset:2px}
+@media(max-width:600px){
+  .theme-toggle{width:36px;height:36px}
+  .theme-toggle svg{display:block}
+}
+@media print{.theme-toggle{display:none}}
+
 /* One wordmark at all header sizes. Only the paper plane moves. */
 a:is(.brand, .home) {
   display:flex;

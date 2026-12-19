@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" fill="none">
+  <defs>
+    <linearGradient id="wing" x2=".82" y2="1">
+      <stop stop-color="#75dbff"/><stop offset=".5" stop-color="#249bff"/><stop offset="1" stop-color="#1856de"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".2" y2="1">
+      <stop stop-color="#d5faff"/><stop offset=".7" stop-color="#85d7ff"/><stop offset="1" stop-color="#36a1ff"/>
+    </linearGradient>
+    <linearGradient id="tip" x2="1" y2=".3">
+      <stop stop-color="#1663dc"/><stop offset="1" stop-color="#0e41b0"/>
+    </linearGradient>
+    <path id="glint" d="M0-15Q2-2 13 0 2 2 0 15-2 2-13 0-2-2 0-15Z"/>
+  </defs>
+  <g transform="translate(478 35) scale(.86) rotate(-8 80 64)" stroke-linejoin="round">
+    <path d="M4 46 163 3 98 133 63 84Z" fill="url(#wing)" stroke="#64c8ff"/>
+    <path d="M4 46 163 3 61 74Z" fill="url(#fold)"/>
+    <path d="M56 113 101 98 75 84Z" fill="#1973df"/>
+    <path d="M75 84 163 3 61 74 56 113Z" fill="url(#fold)"/>
+    <path d="M75 84 163 3 82 92 56 113Z" fill="url(#tip)"/>
+    <path d="M75 84 163 3 119 133Z" fill="url(#wing)"/>
+    <path d="M6 46 161 4 76 84" stroke="#dcf8ff" stroke-width="1.6"/>
+  </g>
+</svg>

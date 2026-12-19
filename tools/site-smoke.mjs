@@ -1,5 +1,6 @@
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
+import { once } from "node:events";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,7 @@ const server = createServer(async (req, res) => {
     js: "application/javascript",
     css: "text/css",
     woff2: "font/woff2",
+    png: "image/png",
     jpg: "image/jpeg",
     svg: "image/svg+xml",
     webp: "image/webp",
@@ -24,8 +26,9 @@ const server = createServer(async (req, res) => {
     res.writeHead(404);
     res.end();
   }
-}).listen(8484, "127.0.0.1");
-const base = "http://127.0.0.1:8484/";
+}).listen(0, "127.0.0.1");
+await once(server, "listening");
+const base = "http://127.0.0.1:" + server.address().port + "/";
 const ico = await readFile(root + "favicon.ico");
 const sizes = [16,24,32,48];
 assert.equal(ico.readUInt16LE(4), sizes.length);
@@ -52,7 +55,7 @@ for (const engine of [chromium, webkit]) {
         [...document.querySelectorAll("body *")]
           .filter(
             (e) =>
-              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".flight,dialog"),
+              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".flight,dialog,#who .choices button"),
           )
           .map((e) => e.tagName + "." + e.className),
       );
@@ -66,6 +69,7 @@ for (const engine of [chromium, webkit]) {
         return width >= 26 && width === height && text.fontFamily.includes("Unbounded") &&
           svg.querySelector(".sg-plane") && svg.parentElement.textContent.trim() === "SoloGram";
       }), label + " visible logo and wordmark");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), label + " body overflow");
     };
     await page.goto(base);
     const mark = page.locator("header .sg-mark");
@@ -101,6 +105,13 @@ for (const engine of [chromium, webkit]) {
       }
       await check("home " + width);
       await page.click(".preview");
+      assert.ok(await page.isVisible("#demo"));
+      assert.ok(await page.locator(".demo-screen .incoming").evaluate(node => {
+        const color = getComputedStyle(node).color;
+        return color === getComputedStyle(document.querySelector(".hero p")).color;
+      }));
+      await page.click(".demo-close");
+      await page.evaluate(() => { location.hash = "screens"; });
       assert.equal(new URL(page.url()).hash, "#screens");
       assert.ok(await page.locator("#screens h2").evaluate((h) => h.getBoundingClientRect().top >= document.querySelector("header").offsetHeight - 1));
       assert.equal(await page.locator(".slide a[href^='guide.html#']").count(), 9);
@@ -128,7 +139,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator(".hero select").count(), 0);
       assert.equal(await page.textContent("#receipts"), "570 Br");
       assert.equal(await page.textContent(".sample small"), "Пример · Студия красоты");
-      const links = await page.locator("a[data-goal]").evaluateAll((nodes) => nodes.map((n) => n.href));
+      const links = await page.locator("a[data-goal=open_bot]").evaluateAll((nodes) => nodes.map((n) => n.href));
       assert.ok(links.length >= 5 && links.every((href) => href === "https://t.me/sologram_crm_bot?start=site"));
       const questions = await page
         .locator("#faq details")
@@ -154,11 +165,11 @@ for (const engine of [chromium, webkit]) {
         await page.click("#menu");
         await page.click('nav a[href="#price"]');
         assert.equal(await page.getAttribute("#menu", "aria-expanded"), "false");
-        await page.locator(".sticky-cta").waitFor({ state: "hidden" });
+        assert.equal(await page.locator(".sticky-cta").count(),0);
       }
       if ([320, 390, 820, 1440].includes(width)) {
         for (const [selector, n] of [
-          ["#who", 6],
+          ["#who", 10],
           ["#screens", 9],
         ]) {
           const options = page.locator(selector + " .choices button");
@@ -168,7 +179,31 @@ for (const engine of [chromium, webkit]) {
             await btn.click();
             const id = await btn.getAttribute("aria-controls");
             const shot = page.locator("#" + id + " .phone");
-            assert.equal(await shot.getAttribute("href"), "img/app/" + id.split("-")[1] + ".jpg");
+            const shots = {
+              beauty:"calendar", lessons:"group", repair:"repair", sales:"order", rent:"rental",
+              freelance:"quote", photo:"visits", cakes:"customer", consulting:"chat", custom:"home",
+            };
+            const key = id.split("-")[1];
+            assert.equal(await shot.getAttribute("href"), "img/app/" + (selector === "#who" ? shots[key] : key) + ".jpg");
+            if (selector === "#who" && [320,1440].includes(width)) {
+              await page.click("#" + id + " [data-demo]");
+              assert.equal(await page.inputValue("#demo select"),key);
+              const actions = page.locator(".demo-screen button");
+              await actions.first().click();
+              await actions.nth(width === 320 ? 0 : 1).click();
+              await page.click(".demo-back");
+              await actions.nth(width === 320 ? 0 : 1).click();
+              await actions.first().click();
+              await actions.first().click();
+              const result = await page.innerText(".demo-screen");
+              assert.ok(result.includes("Поступило") && !result.includes("NaN"),result);
+              if (key === "sales") assert.match(result.replace(/\s/g," "), /29 200 ₸/);
+              if (key === "rent") assert.ok(result.includes(width === 320 ? "240 ₾" : "360 ₾"));
+              assert.equal(await page.getAttribute("#demo .start-bot","href"),"https://t.me/sologram_crm_bot?start=site");
+              await actions.first().click();
+              assert.equal(await page.locator("#demo progress").getAttribute("value"), "1");
+              await page.click(".demo-close");
+            }
             await shot.click();
             await page.locator("dialog[open] img").evaluate((img) => img.decode());
             assert.equal(
@@ -185,6 +220,17 @@ for (const engine of [chromium, webkit]) {
         assert.ok(await page.isVisible("#slide-home"));
         await page.click(".controls button:first-child");
         assert.ok(await page.isVisible("#slide-summary"));
+        await page.click("#picker summary");
+        await page.check('#picker [value="start-lessons"]');
+        await page.check('#picker [value="s10"]');
+        assert.equal(await page.locator("#suggestions p").count(),2);
+        await page.click("#picker button");
+        assert.equal(await page.locator("#suggestions p").count(),0);
+        await page.fill("#faq-query","перенести");
+        assert.equal(await page.locator("#faq details:visible").count(),1);
+        await page.fill("#faq-query","небывалыйзапрос");
+        assert.equal(await page.locator("#faq details:visible").count(),0);
+        await page.fill("#faq-query","");
         await page.click("#cookies");
         await page.click(".sg-cookie .n");
         await page.locator("details").evaluateAll((ds) => ds.forEach((d) => (d.open = true)));
@@ -192,12 +238,86 @@ for (const engine of [chromium, webkit]) {
         const targets = await page
           .locator('a[href^="guide.html#"]')
           .evaluateAll((links) => links.map((a) => a.hash));
+        await page.click(".theme-toggle");
+        await check("night " + width);
+        await page.click(".showcase .phone");
+        const close = page.locator("dialog[open] button").first();
+        assert.ok(await close.evaluate(button => {
+          const rgb = color => color.match(/\d+/g).slice(0,3).map(Number);
+          const foreground = rgb(getComputedStyle(button).color);
+          const surface = rgb(getComputedStyle(button.closest("dialog")).backgroundColor);
+          return foreground.every((value, i) => value - surface[i] > 120);
+        }), "White screenshot controls need a dark surface");
+        await page.click("#viewer .zoom");
+        assert.equal(await page.getAttribute("#viewer .zoom","aria-pressed"), "true");
+        await close.click();
+        await page.click(".preview");
+        assert.ok(await page.locator(".demo-screen .incoming").evaluate(node =>
+          getComputedStyle(node).color === getComputedStyle(document.querySelector(".hero p")).color));
+        await page.click(".demo-close");
+        const pages = await page.locator('a[href^="country-"], .try a[href^="for-"], a[href="stars.html"], footer a[href="updates.html"]').evaluateAll(links => links.map(a=>a.href));
+        assert.equal(new Set(pages).size,22);
+        if (width === 320) {
+          for (const url of pages) {
+            await page.goto(url);
+            assert.equal(await page.getAttribute("html","data-theme"),"dark");
+            if (url.includes("country-")) {
+              assert.ok(await page.isVisible("#city-time"));
+              assert.match(await page.innerText(".city"), /\d{1,2}:\d{2}/);
+            }
+            if (url.includes("country-")) {
+              await page.click(".calculator summary");
+              const inputs = page.locator(".calculator input");
+              await inputs.first().fill("1 000,55");
+              await inputs.last().fill("500.15");
+              assert.match(await page.innerText("output"), /500,40/);
+              await inputs.last().fill("1001");
+              assert.match(await page.innerText("output"), /больше/);
+              if(url.endsWith("country-ru.html")){
+                await page.selectOption("#place","Europe/Moscow");
+                assert.equal(await page.innerText("#city-name"),"Москва");
+              }
+            }
+            if (url.includes("for-")) {
+              await page.click("[data-demo]");
+              assert.equal(await page.inputValue("#demo select"),url.split("for-")[1].split(".")[0]);
+              await page.click(".demo-close");
+              assert.equal(await page.locator("main details").count(),2);
+            }
+            await check(url);
+          }
+          await page.goto(base + "#case-cakes");
+          assert.ok(await page.isVisible("#case-cakes"));
+          await page.goto(base + "404.html");
+          await check("404");
+        }
         await page.goto(base + "guide.html");
+        assert.equal(await page.getAttribute("html","data-theme"),"dark");
+        await page.click(".theme-toggle");
+        assert.equal(await page.getAttribute("html","data-theme"),"light");
         await check("guide");
+        assert.equal(await page.locator(".guide-start li").count(),10);
+        assert.equal(await page.locator(".guide-shot").count(),6);
+        if (width === 1440) {
+          assert.ok(await page.isVisible(".guide-panel"));
+          await page.click('.guide-panel a[href="#s6"]');
+        } else {
+          await page.click(".site-bar .contents");
+          await page.click('.guide-drawer a[href="#s6"]');
+          assert.ok(!await page.isVisible(".guide-drawer"));
+        }
+        await page.locator('.toc a[href="#s6"][aria-current]').first().waitFor({state:"attached"});
+        await page.locator(".guide-shot summary").first().click();
+        await page.locator(".guide-shot img").first().evaluate(img=>img.decode());
+        await page.locator("#start-order").evaluate(h=>h.scrollIntoView());
+        await page.waitForTimeout(500);
+        await page.reload();
+        assert.equal(await page.getAttribute(".guide-resume","href"),"#start-order");
         for (const hash of targets) assert.equal(await page.locator(hash).count(), 1, hash);
         for (const q of ["чистой базы", "импорт", "Stars", "закрыть бизнес", "абонемент"]) {
           await page.fill("#query", q);
           assert.ok(await page.locator("#matches a").count(), q);
+          assert.ok(await page.locator("#matches mark").count(), q);
           await page.press("#query", "Enter");
           assert.ok(page.url().includes("#"));
         }
@@ -210,7 +330,40 @@ for (const engine of [chromium, webkit]) {
       }
       console.log("PASS", engine.name(), width);
     }
-    await page.clock.install();
+    await page.setViewportSize({width:320,height:680});
+    await page.goto(base);
+    await page.click('[aria-controls="case-sales"]');
+    await page.reload();
+    assert.ok(await page.isVisible("#case-sales"));
+    assert.ok(await page.locator('[aria-controls="case-sales"]').evaluate(button => {
+      const item = button.getBoundingClientRect();
+      const strip = button.parentElement.getBoundingClientRect();
+      return item.left >= strip.left - 1 && item.right <= strip.right + 1;
+    }));
+    await page.click("#case-selection button");
+    assert.ok(await page.isVisible("#case-beauty"));
+    await page.evaluate(() => {
+      window.events = [];
+      window.ym = (...args) => window.events.push(args[2]);
+    });
+    await page.click(".preview");
+    await page.click(".demo-close");
+    assert.deepEqual(await page.evaluate(()=>window.events),[]);
+    await page.click("#cookies");
+    await page.click(".sg-cookie .y");
+    await page.click(".preview");
+    await page.click(".demo-close");
+    await page.waitForFunction(() => window.events.includes("demo_exit"));
+    const goals = await page.evaluate(()=>window.events);
+    assert.ok(goals.includes("demo_start") && goals.includes("demo_step") && goals.includes("demo_exit"));
+    await page.click("#cookies");
+    await page.click(".sg-cookie .n");
+    await page.waitForLoadState();
+    await page.clock.install({time:new Date(2026,11,30,12)});
+    await page.click(".preview");
+    await page.locator(".demo-screen button").first().click();
+    assert.match(await page.textContent(".week b"), /1 января 2027/);
+    await page.click(".demo-close");
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(base);
