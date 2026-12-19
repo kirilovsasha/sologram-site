@@ -13,15 +13,7 @@
   </defs>
   <path d="M4 424C78 478 191 458 162 390 131 315 59 444 229 437 364 431 527 370 563 279 596 194 488 213 517 261 550 315 634 212 559 121"
     stroke="#4199f3" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 8"/>
-  <g transform="translate(478 35) scale(.86) rotate(-8 80 64)" stroke-linejoin="round">
-    <path d="M4 46 163 3 98 133 63 84Z" fill="url(#wing)" stroke="#64c8ff"/>
-    <path d="M4 46 163 3 61 74Z" fill="url(#fold)"/>
-    <path d="M56 113 101 98 75 84Z" fill="#1973df"/>
-    <path d="M75 84 163 3 61 74 56 113Z" fill="url(#fold)"/>
-    <path d="M75 84 163 3 82 92 56 113Z" fill="url(#tip)"/>
-    <path d="M75 84 163 3 119 133Z" fill="url(#wing)"/>
-    <path d="M6 46 161 4 76 84" stroke="#dcf8ff" stroke-width="1.6"/>
-  </g>
+
   <g fill="#398ffa">
     <use href="#glint" transform="translate(154 72) scale(.8)"/>
     <use href="#glint" transform="translate(74 337) scale(1.1)"/>
