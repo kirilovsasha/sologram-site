@@ -11,6 +11,7 @@ const server = createServer(async (req, res) => {
     js: "application/javascript",
     css: "text/css",
     jpg: "image/jpeg",
+    svg: "image/svg+xml",
     webp: "image/webp",
   };
   try {
@@ -29,6 +30,7 @@ for (const engine of [chromium, webkit]) {
   try {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     page.setDefaultTimeout(4000);
+    page.setDefaultNavigationTimeout(15000);
     await page.route("https://**", (route) => route.abort());
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
@@ -37,7 +39,7 @@ for (const engine of [chromium, webkit]) {
         [...document.querySelectorAll("body *")]
           .filter(
             (e) =>
-              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".orbit,dialog"),
+              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".flight,dialog"),
           )
           .map((e) => e.tagName + "." + e.className),
       );
@@ -52,6 +54,11 @@ for (const engine of [chromium, webkit]) {
         await page.locator(".sg-cookie .n").click();
       }
       await check("home " + width);
+      await page.click(".preview");
+      assert.equal(new URL(page.url()).hash, "#screens");
+      assert.ok(await page.locator("#screens h2").evaluate((h) => h.getBoundingClientRect().top >= document.querySelector("header").offsetHeight - 1));
+      assert.equal(await page.locator(".slide a[href^='guide.html#']").count(), 9);
+      await page.evaluate(() => window.scrollTo(0, 0));
       assert.equal(await page.getAttribute(".country-link", "href"), "#countries");
       const countries = await page.locator("#countries dl > div").evaluateAll((items) =>
         items.map((item) => [item.querySelector("dt").textContent, item.querySelector("dd").textContent]),
