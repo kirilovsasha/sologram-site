@@ -12,6 +12,25 @@ try {
     localStorage.setItem("sg_cookie_consent", "no");
     localStorage.setItem("sg_theme", "light");
   });
+  await page.goto(pathToFileURL(resolve("index.html")).href);
+  await page.evaluate(() => {
+    const brand = document.querySelector(".brand");
+    document.querySelector(".intro").prepend(brand);
+  });
+  await page.addStyleTag({content:`
+    header,main>section:not(.hero),footer,.actions,.country-link,#play,.theme-toggle{display:none!important}
+    .hero{height:630px;padding-top:35px}
+    .intro .brand{font-size:32px;gap:14px;margin-bottom:38px}
+    .intro .brand img{width:52px;height:52px;border-radius:15px}
+    .hero p{margin-bottom:28px}
+    .perks{font-size:18px}
+    .flight{inset:-2% -7% 0 -12%}
+  `});
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.querySelectorAll(".hero img")].map(img => img.decode()));
+  });
+  await page.screenshot({path:"og.png"});
   for (const file of (await readdir(".")).filter(name => /^for-.*\.html$/.test(name))) {
     await page.goto(pathToFileURL(resolve(file)).href);
     await page.evaluate(() => {
