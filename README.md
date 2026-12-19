@@ -2,13 +2,17 @@
 
 Лендинг SoloGram — CRM для самозанятых в Telegram. Статический сайт на GitHub Pages, без сборки.
 
-- `index.html` — главная (оффер, возможности, цена, вопросы, кнопка «Открыть бота»).
+- `index.html` — главная с примерами работы, обзором экранов CRM и ценами. Стили и интерактивные элементы находятся в `landing.css` и `landing.js`, иллюстрации и снимки Mini App — в `img/`.
 - `guide.html` — руководство пользователя. Собирается из `docs/user-guide.html` репозитория CRM, руками не править:
   `python tools/build_guide.py ../telegram-crm/docs/user-guide.html`, затем коммит.
 - `og.png` — картинка для превью ссылки (1200×630); логотип — `img/`, `favicon.ico`, `favicon-48.png`, `apple-touch-icon.png`.
 - `CNAME` — домен `sologram.pro`; `robots.txt`, `sitemap.xml`, `404.html`.
 
 Кнопки ведут на `https://t.me/sologram_crm_bot?start=site`: бот принимает неизвестный параметр как обычный старт.
+
+## Проверка главной
+
+При установленном Playwright с Chromium и WebKit запустите `node tools/site-smoke.mjs`. Скрипт поднимет локальный сервер, проверит навигацию, примеры, показ поступлений, галерею и ссылки на руководство на ширинах от 320 до 1440 пикселей.
 
 ## Публикация
 
