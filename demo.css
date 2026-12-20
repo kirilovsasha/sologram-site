@@ -46,3 +46,8 @@
  @keyframes settle{from{transform:translateY(6px);opacity:.2}}
 }
 body:has(#demo[open]){overflow:hidden}
+
+#demo .demo-share,.demo-country button{background:transparent;color:var(--blue);font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:4px 8px;border:0;text-decoration:underline;text-underline-offset:3px}
+#demo .demo-share{display:block;margin:auto}
+#demo .takeaway+a{display:block;font-size:15px;margin-top:8px;color:var(--blue)}
+.demo-country{font-weight:600;margin:8px 0;--blue:var(--cyan)}
