@@ -57,6 +57,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
+  @media screen and (max-width:460px) { .site-bar .site-btn span { display:none; } }
   @media screen and (max-width:370px) {
     .site-bar { gap:4px; padding-inline:8px; }
     .site-bar .site-btn, .site-bar a.contents { font-size:12px; }
@@ -70,7 +71,7 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
 </style>"""
 
 BAR = f"""<body>
-<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную">{header_logo(32)}</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
+<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную">{header_logo(32)}</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" aria-label="Открыть в Telegram" data-goal="open_bot" rel="noopener">Открыть<span> в Telegram</span></a></div>"""
 
 END = f"""<dialog id="viewer" aria-label="Экран SoloGram"><form method="dialog"><button>Закрыть ×</button><button type="button" class="zoom" aria-pressed="false">Увеличить</button></form><div class="pan"><img alt=""></div></dialog>
 <div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
@@ -87,6 +88,11 @@ def replace_once(text: str, old: str, new: str) -> str:
 
 def main() -> None:
     src = Path(sys.argv[1]).read_text(encoding="utf-8")
+    shared = src.split("// Shared search start", 1)[1].split("// Shared search end", 1)[0].strip()
+    root = Path(__file__).resolve().parent.parent
+    (root / "guide-topics.js").write_text(
+        "// Generated from the CRM guide by tools/build_guide.py\n" + shared + "\n", encoding="utf-8"
+    )
     start, end = src.index("<title>"), src.index("</title>") + len("</title>")
     out = src[:start] + HEAD + src[end:]
     out = replace_once(out, "</style>", STYLE)

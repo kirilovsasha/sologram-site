@@ -126,6 +126,8 @@ def page(slug, title, description, body, back, label):
     url = f"https://sologram.pro/{path}"
     preview = f"img/previews/{slug}.jpg" if slug.startswith("for-") else "og.png"
     demo = '<link rel="stylesheet" href="viewer.css"><script defer src="viewer.js"></script><link rel="stylesheet" href="demo.css"><script defer src="examples.js"></script><script defer src="demo.js"></script>' if slug.startswith("for-") else ""
+    if slug.startswith("country-"):
+        demo = '<link rel="stylesheet" href="demo.css"><script defer src="examples.js"></script><script defer src="demo.js"></script>'
     html = f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -253,7 +255,7 @@ def build():
 </div>
 <h2 id="questions">Частые вопросы</h2>{faq}
 <div class="card"><a href="guide.html#{anchor}">Пошаговая инструкция →</a>
-<a href="./#picker">Подобрать другие возможности →</a></div>""", "who", "Все направления"))
+<a href="./?business={key}#picker">Подобрать другие возможности →</a></div>""", "who", "Все направления"))
 
     for code, name, local, currency, city, example, total, paid, unit, case in COUNTRIES:
         def money(value):
@@ -273,24 +275,33 @@ def build():
 <dl><dt>Сумма заказа</dt><dd>{money(total)}</dd>
 <dt>Предоплата</dt><dd>{money(paid)}</dd>
 <dt>Осталось получить</dt><dd>{money(total-paid)}</dd></dl>
-<details class="calculator ym-hide-content" hidden data-unit="{unit}">
+<details class="calculator ym-hide-content" hidden data-code="{code}" data-unit="{unit}" data-currency="{currency}">
 <summary>Рассчитать свой остаток</summary>
-<label>Сумма заказа, {currency}<input inputmode="decimal" maxlength="15" value="{total}" class="ym-disable-keys"></label>
-<label>Предоплата, {currency}<input inputmode="decimal" maxlength="15" value="{paid}" class="ym-disable-keys"></label>
-<output aria-live="polite"></output><small>Расчёт на этом устройстве. Заказ в CRM не создаётся.</small>
+<label>Сумма заказа, {currency}<input inputmode="decimal" maxlength="30" value="{total}" class="ym-disable-keys"></label>
+<label>Предоплата, {currency}<input inputmode="decimal" maxlength="30" value="{paid}" class="ym-disable-keys"></label>
+<output aria-live="polite"></output>
+<div class="calc-actions">
+<button type="button" class="use-sum" hidden>Демо с моими суммами</button>
+<button type="button" class="copy-sum">Скопировать расчёт</button>
+<button type="button" class="reset-sum">Сбросить</button>
+</div><small>Расчёт на этом устройстве. Заказ в CRM не создаётся.</small>
 </details>
-<a href="for-{case}.html?country={code}">Продолжить пример в {currency} →</a></div>
+<a href="for-{case}.html?country={code}">Открыть учебный пример в {currency} →</a></div>
 <h2>Время встреч</h2>
 <p>В профиле укажите часовой пояс своего бизнеса. Для онлайн-встреч сообщите клиенту город и время на дату записи. При смене часового пояса можно оставить местное время или сохранить момент встречи.</p>
 <div class="card" hidden id="city-time" data-zone="{ZONES[code]}">
 <b>Текущее время для сравнения</b>{selector}<dl>
 <dt id="city-name">{city}</dt><dd class="city"></dd>
 <dt>Ваше устройство</dt><dd class="device"></dd>
-</dl></div>
+</dl>
+<details class="meeting ym-hide-content"><summary>Проверить время встречи</summary>
+<label>Дата и время в городе <span id="meeting-city">{city}</span>
+<input type="datetime-local" class="ym-disable-keys" step="60" min="2000-01-01T00:00" max="2100-12-31T23:59"></label>
+<output aria-live="polite"></output></details></div>
 <script src="city-time.js"></script>
 <h2>Чеки и напоминания</h2>
 <p>{tax} Чек вы оформляете сами в своём налоговом сервисе. SoloGram помогает помнить о сроках и сохраняет отметки.</p>
-<p><a href="guide.html#s10">Настройка чеков и налогов</a> · <a href="guide.html#s1">Смена страны и времени</a></p>
+<p><a href="guide.html#s10">Настройка чеков и налогов</a> · <a href="guide.html#guide-change-business">Смена страны и времени</a></p>
 <h2>Оплата</h2>
 <p>Деньги от клиента вы получаете самостоятельно. Отметьте поступление в заказе в {currency}. Подписка на SoloGram оплачивается отдельно в Telegram Stars.</p>
 <a class="btn" href="./#price">Посмотреть тарифы</a>""", "countries", "Все страны и валюты"))
@@ -303,10 +314,21 @@ def build():
 <p>В приложении Telegram для iOS или Android выберите покупку звёзд. В Telegram Desktop, Web и версии Android с сайта Telegram можно использовать <a href="https://t.me/PremiumBot">@PremiumBot</a>.</p>
 <p>Выберите пакет и проверьте итог в своей валюте перед подтверждением. Доступность способов покупки и сумма могут зависеть от региона и комиссии. <a href="https://telegram.org/tos/stars">Условия Telegram Stars</a>.</p>
 <h2>3. Подтвердите подписку</h2>
-<p>В SoloGram откройте «Ещё → Настройки → Подписка на CRM» или отправьте /subscribe боту, выберите период и ознакомьтесь с условиями. Проверьте сумму в окне Telegram и подтвердите платёж. После подтверждения проверьте срок доступа в CRM.</p>
-<div class="card"><b>Если звёзды списались, а срок не изменился</b>
-<p>Не повторяйте оплату сразу. Отправьте /paysupport в боте SoloGram. Если не зачислились сами звёзды, обратитесь в сервис, через который вы их купили.</p>
-<a href="guide.html#s2">Как отключить продление или перейти на год</a></div>""", "price", "Тарифы SoloGram"))
+<p>В SoloGram откройте «Ещё → Настройки → Подписка на CRM» или отправьте боту <code>/subscribe</code>. Выберите период и ознакомьтесь с условиями. Проверьте сумму в Telegram до оплаты и срок доступа в CRM после подтверждения.</p>
+<h2>Помощь с оплатой</h2>
+<details><summary>Stars списались, а срок не изменился</summary>
+<p>Не повторяйте оплату сразу. Проверьте срок в разделе «Подписка на CRM». Если он не изменился, отправьте боту SoloGram <code>/paysupport</code>.</p></details>
+<details><summary>Не хватает Stars</summary>
+<p>Сравните баланс со стоимостью выбранного периода. Пополните баланс нужного аккаунта и вернитесь к оплате подписки. Покупка звёзд сама по себе не активирует SoloGram.</p></details>
+<details><summary>Как перейти с месяца на год?</summary>
+<p>В разделе «Подписка на CRM» выберите «Перейти на год». При переходе ежемесячное продление отключится, оставшиеся оплаченные дни сохранятся. Год оплачивается один раз.</p></details>
+<details><summary>Как отключить автопродление?</summary>
+<p>Нажмите кнопку на экране подписки, отправьте боту <code>/cancel</code> или откройте «Настройки → Telegram Stars → Подписки» в Telegram. Доступ сохранится до конца оплаченного срока.</p></details>
+<details><summary>Не вижу купленные звёзды</summary>
+<p>Сверьте аккаунт получателя и баланс в Telegram. Если сами звёзды не зачислены, обратитесь в сервис, через который вы их купили.</p></details>
+<p><a href="guide.html#s2">Условия подписки и возвраты →</a></p>
+<script src="stars.js"></script>
+""", "price", "Тарифы SoloGram"))
 
     sitemap = ROOT / "sitemap.xml"
     base = sitemap.read_text(encoding="utf-8").split("  <!-- Examples -->")[0].split("</urlset>")[0]

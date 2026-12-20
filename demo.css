@@ -42,12 +42,37 @@
   #demo .step,#demo small{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){
- .demo-screen .success:before,.demo-screen .balance{animation:settle .34s ease-out}
- @keyframes settle{from{transform:translateY(6px);opacity:.2}}
+ .demo-screen .success:before,.demo-screen .balance{animation:settle .24s ease-out}
+ @keyframes settle{from{transform:translateY(4px);opacity:.75}}
 }
 body:has(#demo[open]){overflow:hidden}
 
-#demo .demo-share,.demo-country button{background:transparent;color:var(--blue);font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:4px 8px;border:0;text-decoration:underline;text-underline-offset:3px}
-#demo .demo-share{display:block;margin:auto}
+.demo-country button{background:transparent;color:var(--blue);font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:4px 8px;border:0;text-decoration:underline;text-underline-offset:3px}
+
 #demo .takeaway+a{display:block;font-size:15px;margin-top:8px;color:var(--blue)}
 .demo-country{font-weight:600;margin:8px 0;--blue:var(--cyan)}
+
+#demo{padding-top:0;scroll-padding-top:56px;overflow-wrap:anywhere}
+#demo .demo-toolbar{position:sticky;top:0;z-index:2;background:var(--tint);padding:4px 0}
+#demo .demo-toolbar b{margin-right:auto;white-space:nowrap;font-size:16px}
+#demo .demo-toolbar .demo-share{color:var(--blue);display:grid;place-items:center}
+#demo .demo-share.copied svg{display:none}
+#demo .demo-share.copied:after{content:"✓";font-size:20px}
+#demo .demo-screen:has(.balance){min-height:0;padding:16px;justify-content:start}
+#demo .balance{font-size:16px;font-weight:650;padding:7px 10px;border-radius:10px;margin:6px 0 10px}
+#demo .pending{background:#fff1cf;color:#84470a}
+#demo .settled{background:#d7f8e9;color:#075c43}
+[data-theme=dark] #demo .pending{background:#49351e;color:#ffe0a2}
+[data-theme=dark] #demo .settled{background:#093d38;color:#8ff0cc}
+#demo .demo-screen:has(.balance) strong{margin-top:3px}
+#demo .demo-screen:has(.balance) .start-bot{margin-top:10px}
+@media(max-height:700px),(max-width:370px){
+  #demo .demo-screen{margin:8px 0}
+  #demo .demo-screen:has(.balance){padding:12px}
+  #demo .demo-screen:has(.balance) .item-line{font-size:14px;padding-bottom:6px;margin-bottom:6px}
+  #demo .demo-screen:has(.balance) h3{margin-bottom:6px}
+  #demo .demo-toolbar b{font-size:14px}
+  #demo .demo-toolbar button{width:40px}
+  #demo .demo-toolbar{padding:0}
+  #demo progress{margin:4px 0}
+}

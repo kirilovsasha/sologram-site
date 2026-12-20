@@ -336,6 +336,83 @@ for (const engine of [chromium, webkit]) {
       console.log("PASS", engine.name(), width);
     }
     if (await page.isVisible(".sg-cookie .n")) await page.click(".sg-cookie .n");
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(base + "#case-rent");
+    await page.click("#case-rent [data-demo]");
+    await page.selectOption("#demo select","lessons");
+    await closeDemo();
+    assert.equal(new URL(page.url()).hash,"#case-lessons");
+    assert.equal(await page.getAttribute(".preview","data-demo"), "lessons");
+    assert.match(await page.innerText(".example"), /группу/);
+    await page.click("#all-cases");
+    assert.equal(await page.locator("#directions div button").count(),10);
+    await page.locator("#directions div button").nth(4).click();
+    assert.match(await page.innerText(".example"), /Залог/);
+    await page.goto(base+"for-repair.html");
+    await page.click('a[href*="#picker"]');
+    await page.waitForSelector("#picker input");
+    assert.equal(await page.locator("#picker input").first().getAttribute("value"), "start-quote");
+    for (const id of ["start-appointment","guide-payment","guide-notifications"]) await page.check('#picker [value="'+id+'"]');
+    assert.equal(await page.locator("#suggestions p").count(),3);
+    await page.locator("#suggestions a").first().click();
+    await page.waitForSelector("#query");
+    await page.goBack();
+    await page.waitForSelector("#suggestions p");
+    assert.equal(await page.locator("#suggestions p").count(),3);
+    await page.click('[aria-controls="import-start"]');
+    await page.click('#import-start a[href*="guide"]');
+    await page.waitForSelector("#query");
+    await page.goBack();
+    await page.waitForSelector("#import-start");
+    for (const [q,id] of [["команда бота","s15"],["оплата","guide-record"],["аренда","guide-rental"],
+      ["вернуть залог","guide-deposits"],["возврат денег клиенту","guide-refund"],["как перенести запись","guide-move"],
+      ["напоминания","guide-notifications"],["предоплата","guide-advance"]]) {
+      await page.fill("#faq-query",q);
+      assert.equal(await page.locator(".faq-links a").first().getAttribute("href"),"guide.html#"+id);
+    }
+    await page.locator(".faq-links a").first().click();
+    await page.waitForSelector("#query");
+    await page.goBack();
+    await page.waitForSelector(".faq-links a");
+    assert.equal(await page.inputValue("#faq-query"),"предоплата");
+    await page.goto(base+"guide.html#guide-help");
+    await page.click(".site-bar .contents");
+    const active = page.locator(".guide-drawer [aria-current]");
+    assert.equal(await active.getAttribute("href"),"#s16");
+    assert.ok(await active.evaluate(node=>node.getBoundingClientRect().bottom<=innerHeight));
+    await page.keyboard.press("Escape");
+    await page.click(".guide-find");
+    assert.ok(await page.evaluate(()=>document.activeElement.id==="query"));
+    await page.setViewportSize({width:320,height:640});
+    await page.goto(base+"country-md.html");
+    await page.click(".meeting summary");
+    for (const [date, text] of [["2026-03-29T03:30","пропускается"],["2026-10-25T03:30","дважды"],
+      ["2026-07-01T10:00","На вашем устройстве"],["2026-12-01T10:00","На вашем устройстве"]]) {
+      await page.fill(".meeting input",date);
+      assert.ok((await page.innerText(".meeting output")).includes(text),date);
+    }
+    await check("meeting");
+    await page.goto(base+"country-tj.html");
+    await page.click(".calculator summary");
+    await page.locator(".calculator input").first().fill("1 950,40 сомони");
+    await page.locator(".calculator input").last().fill("100 TJS");
+    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async url=>window.copied=url}}));
+    await page.click(".copy-sum");
+    assert.match(await page.evaluate(()=>window.copied),/850,40/);
+    await page.click(".use-sum");
+    for(let i=0;i<4;i++) await page.locator(".demo-screen button").first().click();
+    assert.match(await page.innerText("#demo .pending"), /850,40 сомони/);
+    await page.selectOption("#demo select","rent");
+    await page.click(".demo-share");
+    assert.equal(await page.evaluate(()=>window.copied),base+"for-rent.html?demo=rent&country=tj");
+    await closeDemo();
+    await page.click(".reset-sum");
+    assert.match(await page.innerText(".calculator output"), /450 сомони/);
+    await page.goto(base+"stars.html");
+    assert.equal(await page.locator(".copy-command").count(),3);
+    await page.locator("main details").evaluateAll(rows=>rows.forEach(row=>row.open=true));
+    await check("Stars help");
+    console.log("PASS", engine.name(), "return navigation, shared search, calculator and time zones");
     // Continue each country example without mixing its currency or deposit.
     for (const code of ["by","ru","kz","uz","kg","tj","am","az","md","ge"]) {
       await page.goto(base + "country-" + code + ".html");

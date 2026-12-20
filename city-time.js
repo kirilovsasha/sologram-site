@@ -1,53 +1,125 @@
-// The form is local to this page. Work with integer hundredths, including on paste.
+// Work in integer hundredths. The calculator and date stay on this page.
 (() => {
   const box = document.querySelector(".calculator");
   const [total, paid] = box.querySelectorAll("input");
+  const {unit, currency} = box.dataset;
+  const output = box.querySelector("output");
+  const copy = box.querySelector(".copy-sum");
   function minor(input) {
-    const value = input.value.trim().replace(/[\s\u00a0]/g, "");
+    let value = input.value.trim().replace(/[\s\u00a0]/g, "");
+    for (const token of [currency, unit]) {
+      if (value.toUpperCase().endsWith(token.toUpperCase())) {
+        value = value.slice(0,-token.length);
+        break;
+      }
+    }
     if (!/^\d{1,12}([,.]\d{1,2})?$/.test(value)) return null;
     const [whole, fraction = ""] = value.split(/[,.]/);
     return BigInt(whole + fraction.padEnd(2, "0"));
   }
+  function money(amount) {
+    const units = (amount / 100n).toLocaleString("ru-RU");
+    const cents = amount % 100n;
+    return units + (cents ? "," + String(cents).padStart(2, "0") : "") + " " + unit;
+  }
   function calculate() {
     const a = minor(total);
     const b = minor(paid);
-    const result = box.querySelector("output");
+    const valid = a !== null && b !== null && a > 0n && b <= a;
+    copy.textContent = "Скопировать расчёт";
+    copy.disabled = box.querySelector(".use-sum").disabled = !valid;
     if (a === null || b === null || a === 0n) {
-      result.textContent = "Введите стоимость больше нуля и предоплату от нуля. После запятой допустимы две цифры.";
+      output.textContent = "Укажите стоимость больше нуля и предоплату от нуля в " + currency + ". Допустимы две цифры после запятой.";
     } else if (b > a) {
-      result.textContent = "Предоплата больше суммы заказа. Проверьте обе суммы.";
+      output.textContent = "Предоплата больше суммы заказа. Проверьте обе суммы.";
     } else {
-      const remaining = a - b;
-      const units = (remaining / 100n).toLocaleString("ru-RU");
-      const cents = remaining % 100n;
-      const amount = units + (cents ? "," + String(cents).padStart(2, "0") : "");
-      result.textContent = remaining ? "Осталось получить " + amount + " " + box.dataset.unit : "Оплачено полностью";
+      output.textContent = a === b ? "Оплачено полностью" : "Осталось получить " + money(a-b);
+      return {total:a, paid:b, money};
     }
   }
+  box.readAmounts = calculate;
   box.addEventListener("input", calculate);
+  box.querySelector(".reset-sum").onclick = () => {
+    total.value = total.defaultValue;
+    paid.value = paid.defaultValue;
+    calculate();
+  };
+  copy.onclick = async () => {
+    const values = calculate();
+    if (!values) return;
+    const text = ["Стоимость " + money(values.total), "Предоплата " + money(values.paid), output.textContent].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = "Скопировано";
+    } catch { window.prompt("Скопируйте расчёт", text); }
+  };
   calculate();
   box.hidden = false;
 
   const panel = document.getElementById("city-time");
   const place = document.getElementById("place");
+  const meeting = panel.querySelector(".meeting");
+  const field = meeting.querySelector("input");
+  const result = meeting.querySelector("output");
   const format = timeZone => new Intl.DateTimeFormat("ru-RU", {
-    timeZone, day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZoneName:"short",
+    timeZone, day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZoneName:"short",
   });
-  const local = format(undefined);
-  let city;
+  // IANA tzdb NEWS: Moldova has used EU transitions since 2022.
+  // Some browser builds still switch at 00:00 UTC instead of 01:00 UTC.
+  function effectiveZone(zone, year) {
+    if (zone !== "Europe/Chisinau" || year < 2022) return zone;
+    const probe = new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",hourCycle:"h23"});
+    return probe.format(Date.UTC(2026,2,29,0,30)) === "03" ? "Europe/Athens" : zone;
+  }
+  const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const local = format(effectiveZone(deviceZone, new Date().getFullYear()));
+  let city, zone, clock;
   function refresh() {
     const now = new Date();
     panel.querySelector(".city").textContent = city.format(now);
     panel.querySelector(".device").textContent = local.format(now);
   }
-  function selectCity() {
-    city = format(place?.value || panel.dataset.zone);
-    if (place) document.getElementById("city-name").textContent = place.selectedOptions[0].textContent;
-    refresh();
+  function wallTime(ms) {
+    const parts = Object.fromEntries(clock.formatToParts(ms).map(part => [part.type,part.value]));
+    return Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute);
   }
+  function compare() {
+    result.textContent = "";
+    if (!field.value || !field.validity.valid) {
+      if (field.value) result.textContent = "Выберите дату с 2000 по 2100 год.";
+      return;
+    }
+    // Try both sides of any daylight saving transition, then round-trip the local minute.
+    const wall = Date.parse(field.value + "Z");
+    const year = new Date(wall).getUTCFullYear();
+    const timeZone = effectiveZone(zone, year);
+    const atMeeting = format(timeZone);
+    const onDevice = format(effectiveZone(deviceZone,year));
+    clock = new Intl.DateTimeFormat("en-GB", {timeZone, year:"numeric",month:"numeric",day:"numeric",
+      hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const day = 86400000;
+    const candidates = new Set([wall-day,wall,wall+day].map(t => wall - (wallTime(t)-t)));
+    const times = [...candidates].filter(t => wallTime(t) === wall).sort((a,b) => a-b);
+    if (!times.length) {
+      result.textContent = "При переводе часов это время пропускается. Выберите другое.";
+      return;
+    }
+    result.textContent = (times.length > 1 ? "Это время встречается дважды. Уточните смещение.\n" : "") +
+      times.map(ms => atMeeting.format(ms) + "\nНа вашем устройстве · " + onDevice.format(ms)).join("\n\n");
+  }
+  function selectCity() {
+    zone = place?.value || panel.dataset.zone;
+    city = format(effectiveZone(zone, new Date().getFullYear()));
+    if (place) document.getElementById("city-name").textContent = place.selectedOptions[0].textContent;
+    document.getElementById("meeting-city").textContent = document.getElementById("city-name").textContent;
+    refresh();
+    compare();
+  }
+  field.addEventListener("input", compare);
   place?.addEventListener("change", selectCity);
   selectCity();
   panel.hidden = false;
   setInterval(refresh, 15000);
   document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("pageshow", () => { calculate(); selectCity(); });
 })();

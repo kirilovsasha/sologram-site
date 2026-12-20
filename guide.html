@@ -138,13 +138,20 @@
     body:has(.guide-panel) > #contents:target { display:block; }
   }
   @media screen {
+    .guide-find { color:var(--accent); display:grid; place-items:center; flex:none; width:40px; height:40px; background:var(--soft); border:0; border-radius:50%; cursor:pointer; }
+    .chapter-links { margin:8px 0 16px; }
+    .chapter-links summary,.chapter-links a { color:var(--accent); cursor:pointer; padding:8px 0; }
+    .chapter-links a { display:block; }
+    .guide-drawer form { z-index:1; }
+    section :is(h3,p,li,.note,.warn):target,section:target>h2,tr:target td { background:var(--soft); box-shadow:inset 3px 0 var(--accent); padding-inline-start:10px; }
+    section :is(h3,p,li,.note,.warn):target, section:target>h2 { border-radius:6px; }
     .guide-back,.guide-next { display:block; padding:10px 0; font-size:15px; }
     .guide-next { border-top:1px solid var(--line); margin-top:16px; }
     .site-bar a.contents { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .site-bar .home,.site-bar .site-btn { flex-shrink:0; }
     #lookup { scroll-margin-top:84px; }
   }
-  @media print { .guide-back,.guide-next,.copy-guide,.guide-drawer,.guide-start,.guide-resume,.guide-panel,.guide-shot,#reading { display:none; } }
+  @media print { .chapter-links,.guide-find,.guide-back,.guide-next,.copy-guide,.guide-drawer,.guide-start,.guide-resume,.guide-panel,.guide-shot,#reading { display:none; } }
   @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--line); }
@@ -163,6 +170,7 @@
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
+  @media screen and (max-width:460px) { .site-bar .site-btn span { display:none; } }
   @media screen and (max-width:370px) {
     .site-bar { gap:4px; padding-inline:8px; }
     .site-bar .site-btn, .site-bar a.contents { font-size:12px; }
@@ -176,7 +184,7 @@
 </style>
 </head>
 <body>
-<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><svg class="sg-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100"><defs><linearGradient id="sg-sky" x1=".1" y1="0" x2=".82" y2="1"><stop stop-color="#1459D5"/><stop offset=".54" stop-color="#082A86"/><stop offset="1" stop-color="#061B50"/></linearGradient><linearGradient id="sg-ribbon" gradientUnits="userSpaceOnUse" x1="49" y1="35" x2="56" y2="84"><stop stop-color="#FFF"/><stop offset=".55" stop-color="#90EDFF"/><stop offset="1" stop-color="#37ADFF"/></linearGradient><linearGradient id="sg-wing" x1=".9" y1="0" x2=".5" y2="1"><stop stop-color="#EDFFFF"/><stop offset=".65" stop-color="#53DAFF"/><stop offset="1" stop-color="#148AFF"/></linearGradient></defs><rect width="100" height="100" fill="url(#sg-sky)"/><g transform="translate(4 4) scale(.92)"><path fill="url(#sg-ribbon)" d="M46 22.56 43 23C30 25 21 33.5 21 44c0 9 7 14 18 14h12c5 0 7 2 7 5.5 0 4-4 6.5-10 6.5H29L16 83h31c16 0 27-9 27-22 0-10-8-16-20-16H42c-4 0-6-1-6-4s3-5 8-6l5-1Z"/><g class="sg-plane"><path fill="#FFF" d="M84 17 43 23 40 30 44 35 49 34Z"/><path fill="#0B67DB" d="M84 17 49 34 54 40 62 37Z"/><path fill="url(#sg-wing)" d="M84 17 54 35 71 44Z"/></g></g></svg>SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>
+<div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную"><svg class="sg-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100"><defs><linearGradient id="sg-sky" x1=".1" y1="0" x2=".82" y2="1"><stop stop-color="#1459D5"/><stop offset=".54" stop-color="#082A86"/><stop offset="1" stop-color="#061B50"/></linearGradient><linearGradient id="sg-ribbon" gradientUnits="userSpaceOnUse" x1="49" y1="35" x2="56" y2="84"><stop stop-color="#FFF"/><stop offset=".55" stop-color="#90EDFF"/><stop offset="1" stop-color="#37ADFF"/></linearGradient><linearGradient id="sg-wing" x1=".9" y1="0" x2=".5" y2="1"><stop stop-color="#EDFFFF"/><stop offset=".65" stop-color="#53DAFF"/><stop offset="1" stop-color="#148AFF"/></linearGradient></defs><rect width="100" height="100" fill="url(#sg-sky)"/><g transform="translate(4 4) scale(.92)"><path fill="url(#sg-ribbon)" d="M46 22.56 43 23C30 25 21 33.5 21 44c0 9 7 14 18 14h12c5 0 7 2 7 5.5 0 4-4 6.5-10 6.5H29L16 83h31c16 0 27-9 27-22 0-10-8-16-20-16H42c-4 0-6-1-6-4s3-5 8-6l5-1Z"/><g class="sg-plane"><path fill="#FFF" d="M84 17 43 23 40 30 44 35 49 34Z"/><path fill="#0B67DB" d="M84 17 49 34 54 40 62 37Z"/><path fill="url(#sg-wing)" d="M84 17 54 35 71 44Z"/></g></g></svg>SoloGram</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="https://t.me/sologram_crm_bot?start=site" aria-label="Открыть в Telegram" data-goal="open_bot" rel="noopener">Открыть<span> в Telegram</span></a></div>
 
 <h1>Руководство SoloGram</h1>
 <p class="sub">Как вести переписку, записи, заказы, оплаты и чеки в Telegram.</p>
@@ -313,7 +321,7 @@
     <tr><td>Ссылка для сообщений</td><td>Клиент открывает ссылку, нажимает <span class="ui">Старт</span> и пишет боту — сообщение попадает в CRM, вам приходит уведомление. Ответы из CRM уходят через бота с подписью вашего бизнеса. Если ссылка попала не туда, нажмите <span class="ui">Управление ссылкой → Сменить ссылку</span>: старые ссылки для сообщений, онлайн-записи и записи на отдельные услуги перестанут работать. Замените их и QR-коды там, где вы их разместили. При включённой онлайн-записи нажмите <span class="ui">Проверить новые ссылки для записи</span>. Текущие переписки сохранятся.</td></tr>
     <tr><td>Ссылка для записи</td><td>Сразу открывает в боте выбор услуги и времени (если включена онлайн-запись, раздел 7). Удобно для профиля, визитки, сторис. Перед отправкой нажмите <span class="ui">Проверить ссылку для записи</span> и выберите услугу, чтобы увидеть ближайшее время для нового клиента. Если онлайн-запись выключена, включите её переключателем над результатом проверки. Если не хватает рабочих часов или услуг, из результата можно открыть нужную настройку. После возврата проверка повторится. Для отдельной услуги нажмите <span class="ui">Поделиться ссылкой на услугу</span>. Клиент сразу увидит доступные дни по ней. При смене ссылки бизнеса старые ссылки на его услуги тоже перестают работать.</td></tr>
     <tr><td>Telegram Business<br>(нужен Premium)</td><td>Клиенты пишут вам в личку, переписка попадает в CRM, ответы уходят от вашего имени. Подключение: Telegram → Настройки → Telegram Business → Чат-боты → добавьте бота CRM, выберите чаты и включите право отвечать. В CRM статус станет «Подключено».</td></tr>
-    <tr><td>Вручную</td><td>Кто позвонил или пришёл сам: <span class="ui">Добавить клиента</span> во вкладке «Клиенты», <span class="ui">+ Новая заявка</span> в «Заявках» (с возможной суммой в любой валюте бизнеса — она видна в заявке, подставится в сделку из неё, а у открытой заявки исправляется в чате кнопкой <span class="ui">Изменить сумму</span>) или прямо при записи в окне «Кого записать?».</td></tr>
+    <tr id="guide-manual"><td>Вручную</td><td>Кто позвонил или пришёл сам: <span class="ui">Добавить клиента</span> во вкладке «Клиенты», <span class="ui">+ Новая заявка</span> в «Заявках» (с возможной суммой в любой валюте бизнеса — она видна в заявке, подставится в сделку из неё, а у открытой заявки исправляется в чате кнопкой <span class="ui">Изменить сумму</span>) или прямо при записи в окне «Кого записать?».</td></tr>
     <tr id="guide-import"><td>Импорт</td><td>Загрузите CSV через <span class="ui">Ещё → Настройки → Импорт и выгрузка</span>. В разделе «Формат CSV и пример файла» есть образец. Пока база пустая, доступно и <span class="ui">Клиенты → Импортировать из файла</span>. CRM сравнивает полные номера с учётом кода страны и Telegram-имена. Для клиентов из другой страны укажите телефон с международным кодом. Импортированные считаются постоянными клиентами. В блоке «Пропущенные строки» можно посмотреть номера строк исходного файла и причину совпадения. Если совпадение найдено в CRM, можно открыть карточку клиента. Полный отчёт доступен в CSV. Кнопка «Скачать строки для исправления» сохраняет исходные ячейки строк с ошибками, их номера и причины. Исправьте ошибки в скачанном файле и загрузите его снова.</td></tr>
   </table>
   <p>Личный чат, попавший в CRM по ошибке, можно убрать: в чате — <span class="ui">⋯ → Исключить чат из CRM</span>. Сообщения такого клиента перестают сохраняться, напоминания и чеки ему не уходят. Передумали — в карточке клиента <span class="ui">Вернуть чат</span>.</p>
@@ -399,7 +407,7 @@
   <table>
     <tr><th>Что</th><th>Как работает</th></tr>
     <tr><td>Напоминание клиенту</td><td>За сутки или накануне в 20:00, не ночью по поясу клиента; можно второе. В записи видно, дойдёт ли напоминание. Если у клиента есть телефон, но Telegram сейчас недоступен, нажмите <span class="ui">Напомнить мне позвонить</span>. При записи на занятия можно продать абонемент прямо из формы.</td></tr>
-    <tr><td>Перенос и отмена</td><td>В карточке записи видно, ждёт ли подтверждение или перенос отправки, принял ли его Telegram и произошла ли ошибка. При ошибке можно открыть чат или скопировать новое время и адрес. Сбои по записям в ближайшие сутки видны на «Сегодня». После отмены в карточке видно, сколько получили, вернули и сколько осталось к решению. Там же можно отметить ручной возврат или оставить деньги.</td></tr>
+    <tr id="guide-move"><td>Перенос и отмена</td><td>В карточке записи видно, ждёт ли подтверждение или перенос отправки, принял ли его Telegram и произошла ли ошибка. При ошибке можно открыть чат или скопировать новое время и адрес. Сбои по записям в ближайшие сутки видны на «Сегодня». После отмены в карточке видно, сколько получили, вернули и сколько осталось к решению. Там же можно отметить ручной возврат или оставить деньги.</td></tr>
     <tr><td>Новая ссылка или адрес выезда</td><td>Измените данные в карточке активной записи и нажмите <span class="ui">Предпросмотр сообщения клиенту</span>. Проверьте текст и нажмите <span class="ui">Сохранить и сообщить клиенту</span>. Если бот не может написать, скопируйте сообщение для отправки вручную и сохраните изменение.</td></tr>
     <tr><td>Предоплата</td><td><span class="ui">Отметить предоплату</span> до визита; остаток — после.</td></tr>
     <tr><td>Серии</td><td>Повтор каждую неделю или раз в 2–4 недели, от 2 до 52 раз. В карточке будущего визита выберите <span class="ui">Ещё действия → Перенести эту и следующие</span> и проверьте расписание. CRM покажет новые даты и визиты, которые останутся на месте, например из-за занятого времени или предоплаты. Если сообщения о записи включены, клиент получит одно сообщение с новыми датами.</td></tr>
@@ -492,10 +500,10 @@
   <p>Если трек-номер появился после передачи посылки, сохраните его в «Выдаче и доставке» и нажмите <span class="ui">Отправить трек клиенту</span>. Проверьте текст, отправьте его в Telegram или скопируйте.</p>
   <p>Когда CRM подтверждает отправку текущего трек-номера в Telegram, рядом с номером видны дата и время. При замене номера статус обновляется.</p>
   <p>Если закрыть Mini App во время ввода оплаты, сумма, способ и дата останутся в черновике этого заказа на том же устройстве. Оплата отмечается после подтверждения.</p>
-  <p>CRM не принимает деньги — вы отмечаете полученную оплату: <span class="ui">Наличными</span>, <span class="ui">Картой / QR</span> или <span class="ui">Переводом</span>, дату можно поставить задним числом. Оплата закрывает заявку как «Успешно», а если ваш статус требует чек — создаёт напоминание о чеке.</p>
+  <p id="guide-record">CRM не принимает деньги — вы отмечаете полученную оплату: <span class="ui">Наличными</span>, <span class="ui">Картой / QR</span> или <span class="ui">Переводом</span>, дату можно поставить задним числом. Оплата закрывает заявку как «Успешно», а если ваш статус требует чек — создаёт напоминание о чеке.</p>
   <table>
     <tr><th>Возможность</th><th>Подробности</th></tr>
-    <tr><td>Предоплата и этапы</td><td>Несколько оплат по заказу, на каждую — свой чек; переплата не принимается, сумма сверх остатка — чаевые.</td></tr>
+    <tr id="guide-advance"><td>Предоплата и этапы</td><td>Несколько оплат по заказу, на каждую — свой чек; переплата не принимается, сумма сверх остатка — чаевые.</td></tr>
     <tr><td>Сроки</td><td>Добавьте срок готовности («Подготовить к» для продаж и ремонта), сдачи или оплаты в «Ещё действия» карточки заказа. О сроке готовности или сдачи бот напомнит вам за сутки. Просроченный остаток оплаты виден в долгах. Клиенту можно отправить <span class="ui">Напомнить об оплате</span> или поставить галочку «напомнить накануне» (в 10:00 по времени клиента, если его пояс указан). Если заполнено «Как клиенту оплатить» (<span class="ui">Ещё → Настройки → Реквизиты</span>), бот добавит этот текст в напоминание.</td></tr>
     <tr><td>График оплаты</td><td>В заказе выберите <span class="ui">Ещё действия → + График оплаты</span>. Задайте разные даты и суммы, вместе равные итогу заказа. График заменяет общий срок оплаты. Платежи закрывают этапы по порядку. При изменении итога остаток распределяется по тем же датам, последний этап включает оставшуюся сумму. На <span class="ui">Сегодня</span> появятся неоплаченные этапы со сроком сегодня или раньше. В заказе отдельно видны ближайший неоплаченный этап и весь остаток. Откройте нужный этап из «Сегодня» или нажмите <span class="ui">Напомнить об этапе</span> у ближайшего этапа. При настройке графика можно включить автонапоминания клиенту. Бот напомнит накануне утром и сверит актуальный остаток перед отправкой. Если график изменился в другой вкладке, загрузите актуальную версию и проверьте свои правки.</td></tr>
     <tr><td>Платёжный календарь</td><td>Откройте <span class="ui">Заказы → Финансовые разделы → Платёжный календарь</span> и выберите 7 или 30 дней. На каждую дату показаны ожидаемые оплаты и залоги к возврату по валютам. Нажмите на дату, чтобы открыть список операций и перейти в заказ. Уже просроченные этапы и залоги остаются в своих очередях.</td></tr>
@@ -586,7 +594,7 @@
     <tr><td>Быстрые ответы</td><td>Шаблоны сообщений для чатов.</td></tr>
     <tr><td>Уведомления</td><td>Раскройте группу владельца, визитов или автоответа. В поиске настроек можно ввести «автоответ», «сводка», «ссылка на отзывы», «Повторная запись», «Визиты без отметки» или «Нехватка техники» и открыть нужную группу. Параметры зависят от включённых разделов и каталога. Переключатели сохраняются сразу. Для текста автоответа и ссылки на отзывы нажмите соответствующую кнопку сохранения. Что присылает бот вам и клиентам, тихие часы, автоответ, ежедневная сводка, итоги месяца. В блоке «Сообщения клиенту о визите» собраны сообщения о записи, переносе и отмене, напоминания и запрос оценки. Чтобы добавить публичную ссылку, заполните «Ссылка на отзывы о вас» и нажмите «Сохранить ссылку». Напоминания о визите учитывают часовой пояс клиента, когда он указан, иначе используют пояс бизнеса. Напоминание за сутки перенесётся на вечер, если выпадает на ночь. Вечерняя отметка визитов доступна при включённых записях, предупреждение о нехватке техники — при наличии техники в прокате.</td></tr>
     <tr><td>Подписка на CRM</td><td>Статус, оплата, продление, год, приглашение коллег.</td></tr>
-    <tr><td>Импорт и выгрузка</td><td>Клиенты из CSV; клиенты, оплаты и расходы в CSV (файл присылает бот).</td></tr>
+    <tr id="guide-export"><td>Импорт и выгрузка</td><td>Клиенты из CSV; клиенты, оплаты и расходы в CSV (файл присылает бот).</td></tr>
     <tr><td>Поддержка</td><td>Написать в поддержку — работает и в режиме просмотра.</td></tr>
   </table>
   <h3 id="guide-notifications">Уведомления от бота</h3>
@@ -667,21 +675,54 @@
     return {text, title, id:target.id, key:normalize(text), heading:node.matches("h2,h3")};
   });
   document.getElementById("lookup").hidden = false;
-  // Match everyday language first, then keep the full-text results available.
-  const topics = [
-    [/отмен.*подпис|отключ.*подпис|(?:отключ|отмен|убра).*продлен|автопродлен|списан|cancel/, "guide-cancel-renewal", "Как отключить автопродление подписки"],
-    [/возврат(?!.*(?:заказ|клиент|залог|техник))|вернуть.*(?:stars|звезд)/, "guide-stars-refund", "Возврат Stars за подписку"],
-    [/возврат|вернуть.*деньг/, "guide-refund", "Возврат оплаты клиенту"],
-    [/эксел|эксэл|excel|импорт|перен(?:ос|ес).*баз|загруз.*клиент|csv/, "guide-import", "Перенос базы из Excel через CSV"],
-    [/самозапис|онлайн[ -]?запис|запис.*сам/, "s7", "Как включить самостоятельную запись клиентов"],
-    [/цен[ауы]|стоимост|сколько стоит|тариф|карт[ауы]$|stars|звезд|пробн/, "s2", "Стоимость подписки в Stars и пробный период"],
-    [/аванс|предоплат/, "guide-payment", "Предоплата и остаток по заказу"],
-    [/сотрудник|команд[ауой]?$|общий доступ/, "guide-access", "Кто видит данные и есть ли доступ для сотрудников"],
-    [/налог|чеки?$|нпд/, "s10", "Чеки и налоги"],
-    [/расход/, "guide-expenses", "Как учесть расходы"],
-    [/абонемент/, "start-lessons", "Занятия по абонементу"],
-    [/залог/, "guide-deposits", "Как вернуть залог"],
-  ];
+  // Shared search start
+  function findGuideTopics(text) {
+    const query = text.toLowerCase().replaceAll("ё","е").replace(/[?!.]+$/, "").trim();
+    const topics = [
+      [/залог/, "guide-deposits", "Как вернуть залог"],
+      [/возврат.*(?:оборуд|комплект|техник)|вернуть.*(?:оборуд|комплект|техник)/, "guide-return", "Как вернуть оборудование"],
+      [/возврат.*(?:клиент|заказ|денег)|вернуть.*(?:клиент|деньг)|отмен.*оплат/, "guide-refund", "Возврат оплаты клиенту"],
+      [/возврат|вернуть|refund|paysupport/, "guide-stars-refund", "Возврат Stars за подписку · /paysupport"],
+      [/отмен.*подпис|отключ.*подпис|(?:отключ|отмен|убра).*продлен|автопродлен|отпис|cancel/, "guide-cancel-renewal", "Как отключить автопродление · /cancel"],
+      [/удал.*(?:аккаунт|данн|баз)|закрыть аккаунт/, "guide-delete-account", "Как удалить аккаунт и данные"],
+      [/команд.*бот|бот.*команд|^команды$/, "s15", "Команды бота"],
+      [/сотрудник|команд|общий доступ|совместн|team/, "guide-access", "Доступ к CRM есть только у владельца"],
+      [/свободн.*(?:врем|окн)|^время$|расписани|календар/, "s6", "Календарь и свободные окна"],
+      [/групп/, "guide-group", "Групповые занятия и перенос группы"],
+      [/перен(?:ос|ес).*?(?:запис|визит|встреч)|отмен.*(?:запис|визит|встреч)|^перенос$/, "guide-move", "Перенос и отмена записи"],
+      [/не приш|неявк|пропуст.*визит/, "guide-checkout", "Как отметить, что клиент не пришёл"],
+      [/напом.*без (?:телег|telegram)/, "guide-reminder", "Как напомнить о визите без Telegram"],
+      [/напом|уведомлен/, "guide-notifications", "Напоминания и уведомления"],
+      [/без (?:телег|telegram)|вручную|без бот/, "guide-manual", "Как добавить клиента без Telegram"],
+      [/эксел|эксэл|excel|импорт|перен(?:ос|ес).*?(?:баз|клиент|таблиц)|загруз.*клиент|^csv$/, "guide-import", "Перенос базы из Excel через CSV"],
+      [/выгруз|экспорт|export|забрать данн/, "guide-export", "Выгрузка клиентов, оплат и расходов"],
+      [/стран|переезд|часов.*пояс/, "guide-change-business", "Смена страны или часового пояса"],
+      [/самозапис|онлайн[ -]?запис|запис.*сам|записаться|booking/, "s7", "Как включить самостоятельную запись клиентов"],
+      [/записа.*клиент|^запис[ьи]$/, "start-appointment", "Записать клиента вручную"],
+      [/прокат|аренд|брон/, "guide-rental", "Аренда, прокат и бронирование"],
+      [/сертификат/, "guide-certificates", "Подарочные сертификаты"],
+      [/достав|выдач|самовывоз/, "guide-handover", "Выдача и доставка"],
+      [/аванс|предоплат|остаток|частичн.*оплат|deposit/, "guide-advance", "Предоплата и остаток по заказу"],
+      [/оплат.*(?:заказ|клиент)|принима.*(?:оплат|деньг)|^оплат[ау]$|^qr$/, "guide-record", "Как отметить оплату клиента"],
+      [/цен[ауы]|стоимост|сколько стоит|тариф|карт[ауы]$|stars|старс|звезд|пробн|подписк|price|как оплатить|списан/, "s2", "Стоимость подписки в Stars и пробный период"],
+      [/премиум|premium|business|подключ.*бот|нужен.*бот|перепис/, "s3", "Бот и Telegram Business · когда нужен Premium"],
+      [/налог|чеки?$|нпд|tax/, "s10", "Чеки и налоги"],
+      [/расход/, "guide-expenses", "Как учесть расходы"],
+      [/абонемент/, "start-lessons", "Занятия по абонементу"],
+      [/смет|скидк/, "start-quote", "Согласование сметы и скидки"],
+      [/^клиент[ыау]?$/, "s11", "Карточка и история клиента"],
+      [/заказ/, "start-order", "Как принять заказ"],
+      [/поддерж|помощь/, "guide-help", "Связаться с поддержкой"],
+    ];
+    const hit = topics.find(([pattern]) => pattern.test(query));
+    if (/^(возврат|refund)$/.test(query)) return topics.filter(([,id]) =>
+      ["guide-stars-refund","guide-refund","guide-deposits"].includes(id)).reverse();
+    if (hit && hit[1] === "guide-record" && /^оплат[ау]$/.test(query)) {
+      return [hit, topics.find(([,id]) => id === "s2")];
+    }
+    return hit ? [hit] : [];
+  }
+  // Shared search end
   const back = document.createElement("a");
   back.href = "#matches";
   back.className = "guide-back";
@@ -696,8 +737,10 @@
     if (!link) return;
     const target = document.getElementById(link.hash.slice(1));
     const section = target.closest("section");
-    const block = target.closest("table,ul,ol") || target;
-    (block === section ? section.querySelector("h2") : block).after(back);
+    if (target.matches("tr")) target.lastElementChild.append(back);
+    else if (target.matches("li")) target.append(back);
+    else (target === section ? section.querySelector("h2") : target).after(back);
+    if (location.hash === link.hash) target.scrollIntoView();
   });
   function search() {
     back.remove();
@@ -708,7 +751,7 @@
     const words = query.split(/\s+/);
     const hits = entries.filter(row => words.every(word => row.key.includes(word)))
       .sort((a,b) => Number(b.heading) - Number(a.heading));
-    const aliases = topics.filter(([pattern]) => pattern.test(query));
+    const aliases = findGuideTopics(query);
     for (const [,id,label] of aliases.reverse()) {
       const target = document.getElementById(id);
       const section = target.closest("section");
@@ -776,10 +819,24 @@
     open.addEventListener("click", event => {
       event.preventDefault();
       drawer.showModal();
+      const current = drawer.querySelector("[aria-current]");
+      drawer.scrollTop = current ? current.offsetTop - (drawer.clientHeight - current.offsetHeight) / 2 : 0;
     });
     drawer.onclick = event => {
       if (event.target.closest("a") || event.target === drawer) drawer.close();
     };
+  }
+  if (open) {
+    const lookup = document.createElement("button");
+    lookup.className = "guide-find";
+    lookup.setAttribute("aria-label", "Поиск по руководству");
+    lookup.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>';
+    lookup.onclick = () => {
+      input.focus({preventScroll:true});
+      input.select();
+      document.getElementById("lookup").scrollIntoView();
+    };
+    open.after(lookup);
   }
   const progress = document.createElement("div");
   progress.id = "reading";
@@ -795,6 +852,19 @@
     ["s1","Вернуться к быстрому старту"],
   ];
   chapters.forEach((section, index) => {
+    const headings = section.querySelectorAll("h3");
+    if (headings.length >= 3) {
+      const details = document.createElement("details");
+      details.className = "chapter-links";
+      details.innerHTML = "<summary>В этой главе</summary>";
+      for (const heading of headings) {
+        const jump = document.createElement("a");
+        jump.href = "#" + heading.id;
+        jump.textContent = heading.textContent;
+        details.append(jump);
+      }
+      section.querySelector("h2").after(details);
+    }
     const [id, label] = next[index];
     const link = document.createElement("a");
     link.className = "guide-next";

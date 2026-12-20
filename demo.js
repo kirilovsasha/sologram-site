@@ -1,12 +1,12 @@
-// Standalone examples. No network, customer input or CRM writes.
+// Standalone examples. Calculator amounts stay in page memory. No CRM writes.
 (() => {
   document.body.insertAdjacentHTML("beforeend", `<dialog id="demo" aria-label="Демонстрация SoloGram">
-<div class="demo-toolbar"><button class="demo-back" aria-label="Предыдущий шаг">←</button><b>Демо SoloGram</b><button class="demo-close" aria-label="Закрыть демо">×</button></div>
+<div class="demo-toolbar"><button class="demo-back" aria-label="Предыдущий шаг">←</button><b>Демо SoloGram</b><button class="demo-share" aria-label="Скопировать ссылку на демо" title="Скопировать ссылку на демо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg></button><button class="demo-close" aria-label="Закрыть демо">×</button></div>
 <select aria-label="Вид бизнеса"></select>
 <progress max="5" aria-label="Шаг демонстрации"></progress>
 <div class="step"></div><div class="demo-screen" aria-live="polite"></div>
-<small>Учебный пример. В CRM ничего не записывается.</small>
-<button class="demo-share">Скопировать ссылку на демо</button>
+<small class="example-note">Учебный пример. В CRM ничего не записывается.</small>
+<small role="status" class="share-note"></small>
 </dialog>`);
   const panel = document.getElementById("demo");
   if (!panel.showModal) return;
@@ -63,7 +63,8 @@
       else localStorage.removeItem(key);
     } catch { /* Optional, including in private browsing. */ }
   }
-  const code = params.get("country") || (params.has("demo") ? null : load("sg_country"));
+  const calculator = document.querySelector(".calculator");
+  const code = calculator?.dataset.code || params.get("country") || (params.has("demo") ? null : load("sg_country"));
   let country = Object.hasOwn(countries, code) ? countries[code] : null;
   let last = load("sg_demo");
   if (country && params.has("country")) {
@@ -128,7 +129,7 @@
     freelance:"Фриланс", photo:"Фотография", cakes:"Кондитеры", consulting:"Консультации", custom:"Другое",
   };
   for (const [key,label] of Object.entries(names)) picker.add(new Option(label, key));
-  let step, choice, paid, current;
+  let step, choice, paid, current, custom, changed;
   // A local illustrative week, independent of any workspace calendar.
   function showWeek(week) {
     const friday = new Date();
@@ -165,17 +166,25 @@
     const key = picker.value;
     current = key;
     const c = example(key);
-    share.textContent = "Скопировать ссылку на демо";
+    const own = custom && custom.key === key;
+    panel.classList.toggle("personal", Boolean(own));
+    panel.classList.toggle("ym-hide-content", Boolean(own));
+    panel.querySelector(".share-note").textContent = "";
+    panel.querySelector(".example-note").textContent = own ?
+      "Ваш расчёт останется на устройстве. Ссылка откроет учебные суммы." :
+      "Учебный пример. В CRM ничего не записывается.";
     panel.querySelector(".demo-toolbar b").textContent = country ? "Демо · " + country.currency : "Демо SoloGram";
-    const total = c.amounts?.[choice] || c.amount;
-    const [digits, unit] = total.split(/ (?=[^0-9 ]+$)/);
-    const price = Number(digits.replace(/\s/g, ""));
-    const money = value => value.toLocaleString("ru-RU") + " " + unit;
+    if (own && c.amounts) c.options = c.options.map(option => option.split(" · ")[0]);
+    const preset = c.amounts?.[choice] || c.amount;
+    const [digits, unit] = preset.split(/ (?=[^0-9 ]+$)/);
+    const price = own ? custom.total : Number(digits.replace(/\s/g, ""));
+    const money = own ? custom.money : value => value.toLocaleString("ru-RU") + " " + unit;
+    const total = own ? money(price) : preset;
     screen.replaceChildren();
     progress.value = n + 1;
     panel.querySelector(".demo-back").disabled = n === 0;
     panel.querySelector(".step").textContent = (n + 1) + " из 5 · " + labels[n];
-    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : paid < price ? "Предоплата отмечена" : c.summary);
+    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : !paid ? "Ожидаем оплату" : paid < price ? "Предоплата отмечена" : c.summary);
     heading.tabIndex = -1;
     if (n === 0) {
       heading.className = "demo-client";
@@ -193,28 +202,30 @@
       c.options.forEach((text, i) => add("button", text, () => { choice = i; show(2); }));
     } else if (n === 2) {
       add("p", c.options[choice]);
-      if (key === "sales") add("p", "2 набора × " + money(price / 2)).className = "item-line";
+      if (key === "sales" && !own) add("p", "2 набора × " + money(price / 2)).className = "item-line";
       if (key === "rent") add("p", "2 камеры · 1 штатив · залог " + (c.deposit || "100 ₾") + " отдельно").className = "item-line";
-      if (key === "freelance" && choice) add("p", "Логотип " + c.amount + " + визитки " + money(price - parseInt(c.amount.replace(/\s/g, ""),10))).className = "item-line";
+      if (!own && key === "freelance" && choice) add("p", "Логотип " + c.amount + " + визитки " + money(price - parseInt(c.amount.replace(/\s/g, ""),10))).className = "item-line";
       add("strong", "Итого " + total);
       add("button", c.confirm, () => show(3));
     } else if (n === 3) {
       add("p", "Отметьте сумму, которую получили от клиента. В демо деньги не списываются.");
       const record = value => { paid = value; show(4); };
-      if (c.partial) {
+      if (own && custom.paid < price) {
+        add("button", custom.paid ? "Предоплата " + money(custom.paid) : "Пока без оплаты", () => record(custom.paid));
+      } else if (!own && c.partial) {
         const part = country ? ((!choice || !c.amounts) && c.advance || Math.floor(price / 2)) :
           key === "sales" ? 20000 : key === "cakes" ? 200000 : price / 2;
         add("button", "Предоплата " + money(part), () => record(part));
       }
       add("button", "Получено " + total, () => record(price));
     } else {
-      heading.className = "success";
+      heading.className = paid === price ? "success" : "outstanding";
       add("p", c.item + " · " + (c.choices || c.options)[choice]).className = "item-line";
       add("div", "Стоимость " + total);
       add("strong", "Поступило " + money(paid));
       const balance = add("p", paid === price ? "Оплачено полностью" : "Осталось получить " + money(price - paid));
-      balance.className = "balance";
-      const lesson = paid !== price ? "Вы отметили предоплату. Остаток будет виден в заказе." :
+      balance.className = "balance " + (paid === price ? "settled" : "pending");
+      const lesson = !paid ? "Оплату можно отметить позже, когда деньги поступят." : paid !== price ? "Вы отметили предоплату. Остаток будет виден в заказе." :
         c.calendar ? "Вы выбрали время и отметили оплату визита." :
         key === "rent" ? "В поступления вошла только аренда. Залог учтён отдельно." :
         key === "lessons" ? "Вы добавили ученика и отметили оплату занятия." :
@@ -239,6 +250,7 @@
     if (panel.open) heading.focus({preventScroll:true});
   }
   function start(key, direct = false) {
+    changed = false;
     picker.value = key;
     if (!direct) {
       history.pushState({sgDemo:key}, "", location.href);
@@ -255,27 +267,44 @@
       start(key);
     };
   });
+  if (calculator) {
+    const use = calculator.querySelector(".use-sum");
+    use.hidden = false;
+    use.onclick = () => {
+      const values = calculator.readAmounts();
+      if (!values) return;
+      custom = {...values, key:country.primary};
+      start(country.primary);
+    };
+  }
   const share = panel.querySelector(".demo-share");
   share.onclick = async () => {
-    const url = new URL(location.href);
+    const url = new URL("for-" + picker.value + ".html", location.href);
     url.search = "";
     url.hash = "";
     url.searchParams.set("demo", picker.value);
     if (country) url.searchParams.set("country", code);
     try {
       await navigator.clipboard.writeText(url.href);
-      share.textContent = "Ссылка скопирована";
+      panel.querySelector(".share-note").textContent = "Ссылка скопирована";
+      share.classList.add("copied");
+      setTimeout(() => share.classList.remove("copied"), 1600);
     } catch { window.prompt("Ссылка на демо", url.href); }
   };
   picker.onchange = () => {
     leave();
+    changed = true;
     window.sgJourney.select(picker.value);
     save("sg_case", picker.value);
     if (history.state?.sgDemo) history.replaceState({sgDemo:picker.value}, "", location.href);
-    window.dispatchEvent(new CustomEvent("sg-demo", {detail:picker.value}));
     show(0);
   };
   panel.querySelector(".demo-back").onclick = () => show(step - 1);
+  function finish() {
+    panel.close();
+    custom = null;
+    if (changed) window.dispatchEvent(new CustomEvent("sg-demo", {detail:picker.value}));
+  }
   function closeDemo() {
     // Let popstate finish the traversal before releasing focus to the page.
     if (history.state?.sgDemo) {
@@ -287,7 +316,7 @@
       url.searchParams.delete("demo");
       history.replaceState(history.state, "", url);
     }
-    panel.close();
+    finish();
   }
   panel.querySelector(".demo-close").onclick = closeDemo;
   panel.addEventListener("cancel", event => {
@@ -295,7 +324,7 @@
     closeDemo();
   });
   window.addEventListener("popstate", () => {
-    if (panel.open && !history.state?.sgDemo) panel.close();
+    if (panel.open && !history.state?.sgDemo) finish();
     else if (!panel.open && Object.hasOwn(cases, history.state?.sgDemo)) start(history.state.sgDemo, true);
   });
   const initial = history.state?.sgDemo || params.get("demo");

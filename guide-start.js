@@ -1,11 +1,4 @@
 (() => {
-  // A result inside a long table should not require scrolling past the other rows.
-  document.getElementById("matches").addEventListener("click", event => {
-    const link = event.target.closest("a");
-    const back = document.querySelector(".guide-back");
-    const row = link && document.getElementById(link.hash.slice(1));
-    if (back && row?.matches("tr")) row.lastElementChild.append(back);
-  });
   let key;
   try { key = localStorage.getItem("sg_case"); } catch { return; }
   const start = document.querySelector(".guide-start");

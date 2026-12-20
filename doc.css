@@ -93,3 +93,22 @@ header .theme-toggle{margin-right:auto}
   .currency-title img{width:32px;height:32px}
   .doc .currency-title h2{font-size:19px}
 }
+
+.meeting{width:100%;min-width:0}
+.meeting input{display:block;width:100%;min-width:0;min-height:46px;color:var(--sky);background:var(--ink);border:1px solid #829bb6;padding:8px;border-radius:12px;font:400 16px/1.4 var(--body);margin:8px 0 12px}
+.meeting output{display:block;font-weight:600;white-space:pre-line;margin-bottom:12px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:8px}
+.calc-actions button,.copy-command{border:0;background:transparent;color:var(--cyan);font:600 15px/1.3 var(--body);cursor:pointer;padding:7px 0;min-height:42px}
+.calc-actions button:disabled{opacity:.55;cursor:default}
+.calc-actions .use-sum{color:white;background:#095ed8;border-radius:12px;padding:10px 12px}
+.copy-command{background:var(--panel);border-radius:10px;padding-inline:9px}
+.calc-actions button:focus-visible,.copy-command:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.card:has(.calculator),.card:has(.meeting){overflow-wrap:anywhere}
+.doc details[open] summary{color:var(--sky)}
+.doc details p{margin:0 0 15px}
+.doc a{text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+ .doc summary,.doc button{transition:color .18s,background-color .18s}
+ .doc details[open] p{animation:doc-reveal .2s ease-out}
+ @keyframes doc-reveal{from{opacity:.55;transform:translateY(3px)}}
+}
