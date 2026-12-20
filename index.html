@@ -193,6 +193,7 @@
 <script src="examples.js" defer></script>
 <script src="demo.js" defer></script>
 <link rel="stylesheet" href="viewer.css"><script defer src="viewer.js"></script>
+<script src="guide-topics.js" defer></script>
 <script src="landing.js" defer></script>
 <noscript><style>#menu,.sticky-cta{display:none}header{position:static}header .row{flex-wrap:wrap;height:auto;padding:12px 0}nav{display:flex;order:3;flex-wrap:wrap;gap:12px}.slide,.story{margin:28px 0}</style></noscript></head>
 <body id="top">
@@ -235,7 +236,7 @@
 </div></div></section>
 <section id="who"><div class="wrap">
 <h2>SoloGram для вашего дела</h2>
-<p class="subtitle">Выберите направление. Демо за пять шагов без регистрации.</p>
+<p class="subtitle"><span class="demo-hint">5 шагов без регистрации.</span> <button id="all-cases" hidden>Все направления</button></p>
 <div id="case-selection" hidden><span></span><button>Сбросить выбор</button></div>
 <!-- cases -->
 <div class="choices" hidden>
@@ -418,6 +419,7 @@
 <label><input type="checkbox" value="start-lessons">Вести абонементы</label>
 <label><input type="checkbox" value="start-quote">Составлять сметы</label>
 <label><input type="checkbox" value="guide-expenses">Учитывать расходы</label>
+<label><input type="checkbox" value="guide-notifications">Напоминать о визитах</label>
 <label><input type="checkbox" value="s10">Помнить о чеках</label>
 </fieldset>
 <div role="status" id="suggestions"></div>

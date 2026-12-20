@@ -56,7 +56,7 @@ function switcher(selector) {
         rememberCase(key);
         journey?.select(key);
       }
-      personalize(remember || key === savedCase() || location.hash === "#case-" + key || country ? key : null);
+      personalize(remember || key === savedCase() || key === linkedCase || location.hash === "#case-" + key || country ? key : null);
     }
     if (controls)
       controls.querySelector("span").textContent =
@@ -111,13 +111,14 @@ function switcher(selector) {
     preferences.querySelector("button").onclick = () => {
       rememberCase(null);
       country = null;
+      linkedCase = null;
       journey?.clearPreferences();
       if (location.hash.startsWith("#case-")) history.replaceState(null, "", "#who");
       select(0);
       buttons[0].focus({preventScroll:true});
     };
   }
-  const initial = savedCase() || country?.primary;
+  const initial = (Object.hasOwn(profiles, linkedCase) && linkedCase) || savedCase() || country?.primary;
   const saved = selector === "#who" ? buttons.findIndex(b => b.getAttribute("aria-controls") === "case-" + initial) : -1;
   if (!revealCase()) select(Math.max(saved, 0));
   const prefix = selector === "#who" ? "case-" : "slide-";
@@ -202,8 +203,9 @@ function markSection() {
   if (scrollY < 2 * innerHeight || menu.getAttribute("aria-expanded") === "true" || scrollY > lastScroll) backTop.hidden = true;
   else if (scrollY < lastScroll) {
     backTop.hidden = true;
-    const under = document.elementsFromPoint(innerWidth - 35, innerHeight - 35);
-    backTop.hidden = under.some(el => el.closest("button,a,summary,label,input,select,p,h2,h3,li,dt,dd,span,article"));
+    const x = innerWidth - 35, y = innerHeight - 35;
+    backTop.hidden = [-20,0,20].some(dx => [-20,0,20].some(dy =>
+      document.elementFromPoint(x+dx,y+dy)?.closest("button,a,summary,label,input,select,p,h2,h3,li,dt,dd,span,article,details,table")));
   }
   lastScroll = scrollY;
   const edge = find("header").offsetHeight + 40;
@@ -221,25 +223,17 @@ const searchBox = find("#faq-search");
 const query = find("#faq-query");
 const questions = Array.from(document.querySelectorAll("#faq details"));
 const normalize = text => text.toLowerCase().replaceAll("ё", "е");
-// Route common questions to the shortest relevant answer, including outside the FAQ.
-const topics = [
-  [/отключ.*продлен|отмен.*подпис|отключ.*подпис|автопродлен|отпис|cancel/, "guide.html#guide-cancel-renewal", "Отключить продление · /cancel"],
-  [/возврат|вернуть|refund|paysupport/, "guide.html#guide-stars-refund", "Возврат Stars · /paysupport"],
-  [/возврат|вернуть.*деньг|refund/, "guide.html#guide-refund", "Как вернуть деньги клиенту"],
-  [/стоимост|сколько стоит|цен[ауы]|тариф|подписк|price|карт[ауы]?$|пробн/, "#price", "Тарифы · 7 дней без карты, затем от 400 ★ за 30 дней"],
-  [/звезд|stars?|старс|оплат.*подпис/, "stars.html", "Telegram Stars · покупка и оплата подписки"],
-  [/самозапис|онлайн[ -]?запис|запис.*сам|booking/, "guide.html#s7", "Настроить онлайн-запись в боте", 2],
-  [/эксел|эксэл|excel|csv|импорт|перен(?:ос|ес).*баз|загруз.*клиент/, "guide.html#guide-import", "Перенести базу из Excel через CSV", 4],
-  [/сотрудник|команд|совместн|общий доступ|team/, "guide.html#guide-access", "Доступ к CRM есть только у владельца", 6],
-  [/налог|чеки?$|нпд|tax/, "guide.html#s10", "Чеки и налоги · настроить напоминания", 8],
-  [/аванс|предоплат|остаток|частичн|deposit/, "guide.html#guide-payment", "Учесть предоплату и остаток по заказу", 7],
-  [/выгруз|экспорт|export/, "guide.html#s14", "Выгрузка и хранение данных", 4],
-  [/премиум|premium|business/, "guide.html#s3", "Работа с обычным Telegram и Premium", 0],
-  [/залог/, "guide.html#guide-deposits", "Залоги к возврату"],
-  [/расход/, "guide.html#guide-expenses", "Добавить расходы к заказу"],
-  [/абонемент/, "guide.html#start-lessons", "Занятия по абонементу"],
-  [/смет/, "guide.html#start-quote", "Согласование сметы в Telegram"],
-];
+function answers(phrase) {
+  if (/рассроч|по частям/.test(phrase)) return [["guide.html#guide-advance","Как учесть несколько платежей по заказу"]];
+  if (/зарплат/.test(phrase)) return [["guide.html#guide-access","Кто может работать в CRM · доступ только для владельца"]];
+  const links = findGuideTopics(phrase).map(([,id,label]) => ["guide.html#" + id, label]);
+  if (links.some(([url]) => url.endsWith("#s2"))) {
+    links.push(["stars.html", "Как оплатить подписку и проверить списание"]);
+    if (/цен|сколько|тариф|карт|стоим|пробн|price/.test(phrase))
+      links.unshift(["#price","Тарифы · 7 дней без карты, затем от 400 ★ за 30 дней"]);
+  }
+  return links;
+}
 const related = document.createElement("div");
 related.className = "faq-links";
 questions[0].before(related);
@@ -261,20 +255,20 @@ function highlight(row, words) {
 function searchFaq() {
   const phrase = normalize(query.value.trim()).replace(/[?!.]+$/, "");
   const words = phrase.split(/\s+/).filter(Boolean);
-  const matches = topics.filter(([pattern]) => pattern.test(phrase));
+  const matches = answers(phrase);
   related.replaceChildren();
   let count = 0;
-  for (const [index,row] of questions.entries()) {
+  for (const row of questions) {
     row.querySelectorAll("mark").forEach(mark => mark.replaceWith(mark.textContent));
     row.normalize();
     const text = normalize(row.textContent);
-    row.hidden = !words.every(word => text.includes(word)) && !matches.some(item => item[3] === index);
+    row.hidden = !words.every(word => text.includes(word));
     if (!row.hidden) {
       count++;
       if (phrase) highlight(row, words.filter(word => word.length > 2));
     }
   }
-  for (const [,url,label] of matches) {
+  for (const [url,label] of matches) {
     const link = document.createElement("a");
     link.href = url;
     link.textContent = label + " →";
@@ -284,6 +278,12 @@ function searchFaq() {
   const total = count + matches.length;
   searchBox.querySelector("[role=status]").textContent = !phrase ? "" :
     total ? "Результатов — " + total : "Попробуйте другой запрос";
+  if (!total) {
+    const more = document.createElement("a");
+    more.href = "guide.html#lookup";
+    more.textContent = "Поискать в руководстве →";
+    related.append(more);
+  }
   if (!total) for (const term of ["Цена","Импорт","Самозапись"]) {
     const retry = document.createElement("button");
     retry.textContent = term;
@@ -306,17 +306,46 @@ const tasks = {
   "start-lessons":["Абонементы","После третьего занятия из четырёх останется одно. До следующей встречи предложите продление."],
   "start-quote":["Сметы","Отправьте PDF. Клиент просит правки — обновите позиции и отправьте новую версию на согласование."],
   "guide-expenses":["Расходы","Получили 100, на материалы ушло 30. Добавьте расход к заказу, чтобы увидеть разницу в 70."],
+  "guide-notifications":["Напоминания","Проверьте уведомления о визите и время отправки."],
   s10:["Чеки","После оплаты оформите чек в своём налоговом сервисе. Отметьте его в CRM, чтобы убрать напоминание."],
 };
 function recommend() {
   suggestions.replaceChildren();
   const selected = picker.querySelectorAll("input:checked");
   picker.querySelector("button").hidden = !selected.length;
+  const steps = {
+    s11:"Добавьте клиента или перенесите базу",
+    "start-appointment":"Добавьте услугу и настройте расписание",
+    "start-order":"Добавьте товары и укажите цены",
+    "start-rental":"Добавьте объекты и задайте тарифы",
+    "start-lessons":"Укажите число занятий и срок абонемента",
+    "start-quote":"Согласуйте смету с клиентом",
+    "guide-payment":"Проверьте поступление и отметьте предоплату",
+    "guide-expenses":"Запишите расходы по заказу",
+    s10:"Настройте напоминания о чеках",
+    "guide-notifications":"Проверьте уведомления о визитах",
+  };
+  if (selected.length > 1) {
+    let order = 0;
+    const values = new Set(Array.from(selected, box => box.value));
+    for (const [id,label] of Object.entries(steps)) {
+      if (!values.has(id)) continue;
+      const row = document.createElement("p");
+      const link = document.createElement("a");
+      const booking = values.has("start-appointment") && id === "guide-payment";
+      const anchor = booking ? "s7" : id === "guide-payment" ? "guide-advance" : id;
+      link.href = "guide.html#" + anchor;
+      link.textContent = (booking ? "Задайте условия предоплаты для записи" : label) + " →";
+      row.append(++order + ". ", link);
+      suggestions.append(row);
+    }
+    return;
+  }
   for (const {value} of selected) {
     const [label, text] = tasks[value];
     const row = document.createElement("p");
     const guide = document.createElement("a");
-    guide.href = "guide.html#" + value;
+    guide.href = "guide.html#" + (value === "guide-payment" ? "guide-advance" : value);
     guide.textContent = label + " →";
     row.append(guide, " ", text);
     suggestions.append(row);
@@ -345,6 +374,7 @@ const options = Array.from(picker.querySelectorAll("label"));
 let selectedCase;
 function personalize(key) {
   selectedCase = key;
+  conversation(key || "beauty");
   const [slide, message, action, result, task] = profiles[key || "beauty"];
   const active = find("#case-" + (key || "beauty"));
   const label = active.querySelector(".eyebrow").textContent;
@@ -377,9 +407,18 @@ function personalize(key) {
   sampleTick = frame = 0;
   renderFrame();
 }
+let linkedCase = new URLSearchParams(location.search).get("business");
+if (Object.hasOwn(profiles, linkedCase)) {
+  rememberCase(linkedCase);
+  journey?.select(linkedCase);
+  const url = new URL(location.href);
+  url.searchParams.delete("business");
+  history.replaceState(history.state, "", url);
+}
 const selectScreen = switcher("#screens");
 const selectBusiness = switcher("#who");
 window.addEventListener("sg-demo", event => {
+  linkedCase = event.detail;
   rememberCase(event.detail);
   selectBusiness(event.detail);
 });
@@ -409,7 +448,12 @@ if (!motion.matches && "IntersectionObserver" in window) {
       appear.unobserve(target);
     }
   });
-  document.querySelectorAll("main section:not(.hero) h2, main .phone img[loading=lazy]").forEach(node => appear.observe(node));
+  document.querySelectorAll("main section:not(.hero) h2").forEach(node => appear.observe(node));
+  document.querySelectorAll("main img[loading=lazy]").forEach(img => {
+    img.addEventListener("load", () => {
+      if (!motion.matches) img.animate([{opacity:.55},{opacity:1}],220);
+    });
+  });
 }
 
 const startModes = find("#start-modes");
@@ -423,3 +467,89 @@ for (const button of startModes.querySelectorAll("button")) {
   };
 }
 startModes.querySelector("button").click();
+
+// Keep transient choices with this history entry, outside links and analytics.
+function snapshot() {
+  const ui = {
+    query:query.value, picker:picker.open,
+    tasks:Array.from(picker.querySelectorAll("input:checked"), box => box.value),
+    mode:startModes.querySelector("[aria-pressed=true]").getAttribute("aria-controls"),
+    expanded:questions.map(row => row.open),
+  };
+  history.replaceState({...history.state, ui}, "");
+}
+function restore() {
+  const ui = history.state?.ui;
+  if (!ui) return;
+  query.value = ui.query;
+  searchFaq();
+  questions.forEach((row,i) => { row.open = ui.expanded[i]; });
+  picker.open = ui.picker;
+  picker.querySelectorAll("input").forEach(box => { box.checked = ui.tasks.includes(box.value); });
+  recommend();
+  startModes.querySelector('[aria-controls="' + ui.mode + '"]').onclick();
+}
+document.addEventListener("click", event => {
+  if (event.target.closest('a[href]') && !event.target.closest("dialog")) snapshot();
+},true);
+window.addEventListener("pagehide", snapshot);
+window.addEventListener("pageshow", () => {
+  restore();
+  // Browsers may restore form fields after pageshow.
+  setTimeout(restore,0);
+});
+window.addEventListener("popstate", () => {
+  if (!document.querySelector("dialog[open]")) restore();
+});
+
+const allCases = find("#all-cases");
+const chooser = document.createElement("dialog");
+if (chooser.showModal) {
+  chooser.id = "directions";
+  chooser.setAttribute("aria-label","Все направления");
+  chooser.innerHTML = '<form method="dialog"><strong>Все направления</strong><button aria-label="Закрыть">×</button></form><div></div>';
+  for (const original of document.querySelectorAll("#who .choices button")) {
+    const button = original.cloneNode(true);
+    button.removeAttribute("aria-controls");
+    button.onclick = () => {
+      chooser.close();
+      original.click();
+      original.focus({preventScroll:true});
+    };
+    chooser.querySelector("div").append(button);
+  }
+  document.body.append(chooser);
+  allCases.hidden = false;
+  allCases.onclick = () => {
+    Array.from(chooser.querySelectorAll("div button")).forEach((button,i) =>
+      button.setAttribute("aria-pressed",document.querySelectorAll("#who .choices button")[i].getAttribute("aria-pressed")));
+    chooser.showModal();
+  };
+  chooser.onclick = event => { if (event.target === chooser) chooser.close(); };
+}
+
+function conversation(key) {
+  const chats = {
+    beauty:["Студия «Лето»","Можно на стрижку в пятницу?","Есть время в 15:00 и 16:30.","В 15:00, спасибо!","Записали на пятницу, 15:00."],
+    lessons:["Акварель","Можно в группу на 14:00?","Осталось одно место.","Запишите меня.","Готово, до встречи на занятии!"],
+    repair:["Мастерская","Что с камерой?","Нужна замена разъёма. Отправляю смету.","Согласовано.","Сообщу, когда можно забрать."],
+    sales:["Керамика","Отложите два набора.","Оба в наличии. Самовывоз?","Да, заберу к 16:00.","Заказ готов к выдаче."],
+    rent:["Прокат","Две камеры и штатив на вечер?","Свободны с 18 до 20. Залог отдельно.","Беру комплект.","Бронь подтверждена. Вернуть до 20:00."],
+    freelance:["Дизайн","Сколько стоит логотип?","Отправляю смету в PDF.","Добавим визитки?","Да, пришлю новую версию."],
+    photo:["Фотостудия","Можно семейную съёмку?","Свободна пятница в 10:00.","А когда будут фото?","Через неделю пришлю ссылку."],
+    cakes:["Кондитерская","Торт к субботе на 2 кг?","Да. Какую начинку хотите?","Шоколад. Заберу в 17.","Заказ принят, до субботы!"],
+    consulting:["Консультации","Обсудим проект онлайн?","В пятницу, 10:00 по вашему времени?","Подходит!","Встреча подтверждена. Пришлю ссылку."],
+    custom:["Ателье","Можно заказать шторы?","Да. Пришлите размеры окна.","Ширина 2 м, высота 2,5 м.","Спасибо! Подготовлю расчёт."],
+  };
+  const [title,...lines] = chats[key];
+  find(".example strong").textContent = title;
+  find(".example strong").dataset.initial = title[0];
+  document.querySelectorAll(".example p").forEach((node,i) => { node.textContent = lines[i]; });
+  const image = find(".pair .phone");
+  const source = find("#case-" + key + " .phone");
+  image.href = key === "beauty" ? "img/app/chat.jpg" : source.getAttribute("href");
+  image.querySelector("img").src = image.getAttribute("href").replace(".jpg",".webp");
+  const alt = key === "beauty" ? "Переписка с клиентом" : source.querySelector("img").alt;
+  image.querySelector("img").alt = alt;
+  image.setAttribute("aria-label","Увеличить · " + alt);
+}
