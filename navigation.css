@@ -13,7 +13,8 @@ body:has(.sg-cookie) #back-top,body:has(dialog[open]) #back-top{display:none}
 #back-top{display:grid;place-items:center;position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + var(--safe-bottom));border:1px solid var(--line);border-radius:50%;width:44px;height:44px;box-shadow:0 4px 16px #0b315426;background:var(--surface);text-decoration:none;font-size:23px}
 #case-selection{display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;min-height:44px;color:var(--muted)}
 #case-selection button,#picker button{padding:0 4px;color:var(--blue);min-height:40px;text-decoration:underline;text-underline-offset:3px}
-#who #case-selection[hidden]{display:flex!important;visibility:hidden}
+#who #case-selection[hidden]{display:none!important}
+#who .choices{margin-top:14px}
 #who .subtitle{margin-bottom:0}
 #day{touch-action:pan-y pinch-zoom}
 .try+.related{font-size:15px;margin-top:12px;text-underline-offset:3px}
@@ -27,14 +28,6 @@ body:has(.sg-cookie) #back-top,body:has(dialog[open]) #back-top{display:none}
 #suggestions p{border-top:1px solid var(--line);padding-top:12px;max-width:none;margin-bottom:0;font-size:16px}
 #suggestions a:first-child{font-weight:600}
 #picker button{margin-top:8px}
-#viewer{padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0}
-#viewer[open]{display:flex;flex-direction:column}
-#viewer form{display:flex;gap:24px;align-items:center;justify-content:center;padding-top:var(--safe-top)}
-#viewer button{width:auto;min-width:110px}
-.pan{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;flex:1;min-height:0;padding-bottom:var(--safe-bottom)}
-#viewer img{display:block;width:auto;height:100%;max-width:100%;max-height:none;object-fit:contain;cursor:zoom-in}
-#viewer.large img{height:auto;max-width:none;width:max(100%,min(780px,175vw));object-fit:initial;cursor:zoom-out}
-@media(min-width:801px){#viewer.large img{width:max(780px,60vw)}}
 @media(max-width:1090px){
   nav.open{max-height:calc(95dvh - 76px - var(--safe-top));border-radius:0 0 22px 22px;padding-bottom:calc(10px + var(--safe-bottom))}
   nav.open a{min-height:44px;border-bottom:1px solid var(--line)}
@@ -69,4 +62,63 @@ body:has(.sg-cookie) #back-top,body:has(dialog[open]) #back-top{display:none}
   body,header,.light,.story,.doc,.card,.choices button{transition:background-color .2s,color .2s}
   button:active:not(:disabled),.cta:active,.preview:active{transform:scale(.97)}
   nav.open{animation:appear .18s ease-out}
+}
+
+/* Keep the path to the next task visible at compact widths. */
+#start-modes{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--tint);width:fit-content;max-width:100%}
+#start-modes button{min-height:44px;border-radius:12px;padding:6px 15px;font-size:16px;font-weight:600}
+#start-modes button[aria-pressed=true]{background:#095ed8;color:#fff}
+#how li>div{min-width:0}
+#how li a{display:inline-block;padding:6px 0}
+#case-selection{flex-wrap:wrap;row-gap:0}
+#case-selection button{min-height:44px}
+.client summary:after,.client details[open] summary:after{background:#ffffff24;color:white}
+.client details{margin-block:14px}
+.client details[open]{padding-bottom:12px}
+#faq .faq-links a,#faq .faq-links button{color:var(--blue);padding:10px 0;min-height:44px;display:block;font-weight:600;font-size:16px}
+#faq .faq-links button{display:inline-block;margin-right:12px}
+#faq mark{background:#ffdf86;color:#122247;border-radius:3px}
+#faq-search [role=status]{font-size:15px;margin-top:5px}
+.bubble{max-width:96%}
+.bubble i{flex:none}
+@media(max-width:800px){
+  #screens .choices{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:5px 2px 9px}
+  #screens .choices button{flex:none;min-height:46px;padding-inline:14px;font-size:15px}
+  .choices.more-right{mask-image:linear-gradient(to left,transparent,#000 22px)}
+  .choices.more-left{mask-image:linear-gradient(to right,transparent,#000 22px)}
+  .choices.more-left.more-right{mask-image:linear-gradient(to right,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+  .choices:focus-within:has(:focus-visible){mask-image:none}
+  #who .story .phone{background:none;box-shadow:none;padding:0;width:100%;margin:0;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:12px;font-size:16px}
+  #who .story .phone img{width:42px;height:53px;object-fit:cover;object-position:top;border-radius:9px;border:1px solid var(--line)}
+  #who .story .phone:after{content:"Увеличить экран CRM ↗"}
+  #screens .phone{width:min(54%,185px)}
+  #features .grid{gap:7px}
+  #features .grid article{padding:10px 14px;gap:0 12px;align-items:center;border-radius:16px}
+  #features .grid article p{display:none}
+  #features .grid article a{display:flex;align-items:center;min-height:44px}
+  #features .grid svg{grid-row:1}
+  #features h3{margin:0;font-size:17px}
+  #how li{margin:12px 0;gap:12px}
+  #price .grid{margin:18px 0}
+  #price article{font-size:16px;padding:14px 18px}
+  #price article h3{font-size:18px}
+  #price strong{font-size:26px;margin:2px 0}
+  #price article b{margin:6px 0}
+  #price .star{width:30px;height:30px}
+  #faq-search{margin:0}
+  #faq .help{margin-top:8px}
+  #faq summary{font-size:17px}
+}
+
+@media(max-width:800px){
+  main section:not(.hero,.compare){padding-block:32px}
+  .versus>div:not(:first-child){padding-block:10px}
+  #who .fine,#screens .fine{margin-top:12px}
+  #features #picker{margin-bottom:16px}
+  .story .related{text-wrap:pretty}
+  .story .try{margin-top:16px}
+  #screens .subtitle{margin-bottom:20px}
+}
+@media(max-width:359px){
+  .pair>div:first-child .phone{width:148px}
 }

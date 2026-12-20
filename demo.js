@@ -5,7 +5,8 @@
 <select aria-label="Вид бизнеса"></select>
 <progress max="5" aria-label="Шаг демонстрации"></progress>
 <div class="step"></div><div class="demo-screen" aria-live="polite"></div>
-<small>Учебный пример. Данные не сохраняются.</small>
+<small>Учебный пример. В CRM ничего не записывается.</small>
+<button class="demo-share">Скопировать ссылку на демо</button>
 </dialog>`);
   const panel = document.getElementById("demo");
   if (!panel.showModal) return;
@@ -53,6 +54,74 @@
     consulting: service("Хочу обсудить проект в пятницу. Есть время?", "Консультация", "850 лей"),
     custom: order("Можно заказать пошив штор?", "Пошив штор", "180 Br"),
   };
+  const {countries, guides} = window.sgExamples;
+  const params = new URLSearchParams(location.search);
+  const load = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  function save(key, value) {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch { /* Optional, including in private browsing. */ }
+  }
+  const code = params.get("country") || (params.has("demo") ? null : load("sg_country"));
+  let country = Object.hasOwn(countries, code) ? countries[code] : null;
+  let last = load("sg_demo");
+  if (country && params.has("country")) {
+    save("sg_country", code);
+    save("sg_case", Object.hasOwn(cases,params.get("demo")) ? params.get("demo") : country.primary);
+    last = null;
+    save("sg_demo", null);
+  }
+  function example(key) {
+    const base = cases[key];
+    if (!country) return base;
+    const value = country.prices[key];
+    const format = n => n.toLocaleString("ru-RU") + " " + country.unit;
+    const result = {...base, amount:format(value), partial:true};
+    if (country.primary === key) result.advance = country.paid;
+    if (base.amounts) {
+      const second = key === "repair" ? Math.round(value / 4) :
+        key === "rent" ? value * 3 / 2 : Math.round(value * 6 / 5);
+      result.amounts = [result.amount, format(second)];
+      result.options = base.options.map((text,i) => text.split(" · ")[0] + " · " + result.amounts[i]);
+    }
+    if (key === "rent") {
+      result.deposit = format(Math.round(value * 5 / 12));
+      result.next = "Комплект выдан. Залог " + result.deposit + " учтён отдельно";
+    }
+    return result;
+  }
+  const notice = document.createElement("div");
+  notice.className = "demo-country";
+  const reset = document.createElement("button");
+  reset.textContent = "Сбросить";
+  const intro = document.querySelector(".business-intro");
+  if (intro && country) {
+    const key = intro.querySelector("[data-demo]").dataset.demo;
+    const c = example(key);
+    notice.append("Пример · " + country.name + " · " + c.amount + " ", reset);
+    intro.before(notice);
+    if (key === "sales" || key === "freelance") {
+      notice.previousElementSibling.textContent = key === "sales" ?
+        "Два набора керамики стоят " + c.amount + ". Отметьте предоплату и проверьте остаток при выдаче." :
+        "Отправьте смету на логотип за " + c.amount + ". Клиент сможет согласовать сумму или запросить изменения.";
+    }
+  }
+  function clearPreferences() {
+    country = null;
+    last = null;
+    for (const key of ["sg_country","sg_case","sg_demo"]) save(key, null);
+    const url = new URL(location.href);
+    url.searchParams.delete("country");
+    url.searchParams.delete("demo");
+    history.replaceState(history.state, "", url);
+  }
+  reset.onclick = () => { clearPreferences(); location.reload(); };
+  window.sgJourney = {
+    example, clearPreferences, country, guides,
+    preferred: () => Object.hasOwn(cases, last) ? last : null,
+    select(key) { last = key; save("sg_demo", key); },
+  };
   const labels = ["Переписка", "Выбор", "Подтверждение", "Оплата", "Сводка"];
   const names = {
     beauty:"Красота", lessons:"Обучение", repair:"Ремонт", sales:"Продажи", rent:"Аренда",
@@ -95,16 +164,18 @@
     if (!step) { choice = 0; paid = 0; }
     const key = picker.value;
     current = key;
-    const c = cases[key];
+    const c = example(key);
+    share.textContent = "Скопировать ссылку на демо";
+    panel.querySelector(".demo-toolbar b").textContent = country ? "Демо · " + country.currency : "Демо SoloGram";
     const total = c.amounts?.[choice] || c.amount;
     const [digits, unit] = total.split(/ (?=[^0-9 ]+$)/);
-    const price = Number(digits.replaceAll(" ", ""));
+    const price = Number(digits.replace(/\s/g, ""));
     const money = value => value.toLocaleString("ru-RU") + " " + unit;
     screen.replaceChildren();
     progress.value = n + 1;
     panel.querySelector(".demo-back").disabled = n === 0;
     panel.querySelector(".step").textContent = (n + 1) + " из 5 · " + labels[n];
-    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : c.summary);
+    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : paid < price ? "Предоплата отмечена" : c.summary);
     heading.tabIndex = -1;
     if (n === 0) {
       heading.className = "demo-client";
@@ -122,16 +193,17 @@
       c.options.forEach((text, i) => add("button", text, () => { choice = i; show(2); }));
     } else if (n === 2) {
       add("p", c.options[choice]);
-      if (key === "sales") add("p", "2 набора × 24 600 ₸").className = "item-line";
-      if (key === "rent") add("p", "2 камеры · 1 штатив · залог 100 ₾ отдельно").className = "item-line";
-      if (key === "freelance" && choice) add("p", "Логотип 35 000 ₽ + визитки 7 000 ₽").className = "item-line";
+      if (key === "sales") add("p", "2 набора × " + money(price / 2)).className = "item-line";
+      if (key === "rent") add("p", "2 камеры · 1 штатив · залог " + (c.deposit || "100 ₾") + " отдельно").className = "item-line";
+      if (key === "freelance" && choice) add("p", "Логотип " + c.amount + " + визитки " + money(price - parseInt(c.amount.replace(/\s/g, ""),10))).className = "item-line";
       add("strong", "Итого " + total);
       add("button", c.confirm, () => show(3));
     } else if (n === 3) {
       add("p", "Отметьте сумму, которую получили от клиента. В демо деньги не списываются.");
       const record = value => { paid = value; show(4); };
       if (c.partial) {
-        const part = key === "sales" ? 20000 : key === "cakes" ? 200000 : price / 2;
+        const part = country ? ((!choice || !c.amounts) && c.advance || Math.floor(price / 2)) :
+          key === "sales" ? 20000 : key === "cakes" ? 200000 : price / 2;
         add("button", "Предоплата " + money(part), () => record(part));
       }
       add("button", "Получено " + total, () => record(price));
@@ -148,6 +220,7 @@
         key === "lessons" ? "Вы добавили ученика и отметили оплату занятия." :
         "Вы согласовали заказ и отметили оплату. В CRM он сохранится в истории клиента.";
       add("p", lesson).className = "takeaway";
+      add("a", "Как повторить в CRM →").href = "guide.html#" + guides[key];
       const launch = add("a", "Начать в Telegram");
       launch.href = "https://t.me/sologram_crm_bot?start=site";
       launch.dataset.goal = "open_bot";
@@ -155,7 +228,7 @@
       add("button", "Пройти ещё раз", () => show(0));
       add("button", "Другой сценарий", () => {
         picker.selectedIndex = (picker.selectedIndex + 1) % picker.length;
-        show(0);
+        picker.onchange();
         picker.focus();
       });
       window.sgGoal?.("demo_complete", { example:key });
@@ -165,18 +238,66 @@
     panel.scrollTop = 0;
     if (panel.open) heading.focus({preventScroll:true});
   }
+  function start(key, direct = false) {
+    picker.value = key;
+    if (!direct) {
+      history.pushState({sgDemo:key}, "", location.href);
+    }
+    show(0);
+    panel.showModal();
+  }
   document.querySelectorAll("[data-demo]").forEach(link => {
     link.onclick = event => {
       const key = link.dataset.demo;
       if (!Object.hasOwn(cases,key)) return;
       if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
-      picker.value = key;
-      show(0);
-      panel.showModal();
+      start(key);
     };
   });
-  picker.onchange = () => { leave(); show(0); };
+  const share = panel.querySelector(".demo-share");
+  share.onclick = async () => {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("demo", picker.value);
+    if (country) url.searchParams.set("country", code);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      share.textContent = "Ссылка скопирована";
+    } catch { window.prompt("Ссылка на демо", url.href); }
+  };
+  picker.onchange = () => {
+    leave();
+    window.sgJourney.select(picker.value);
+    save("sg_case", picker.value);
+    if (history.state?.sgDemo) history.replaceState({sgDemo:picker.value}, "", location.href);
+    window.dispatchEvent(new CustomEvent("sg-demo", {detail:picker.value}));
+    show(0);
+  };
   panel.querySelector(".demo-back").onclick = () => show(step - 1);
-  panel.querySelector(".demo-close").onclick = () => panel.close();
+  function closeDemo() {
+    // Let popstate finish the traversal before releasing focus to the page.
+    if (history.state?.sgDemo) {
+      history.back();
+      return;
+    }
+    const url = new URL(location.href);
+    if (url.searchParams.has("demo")) {
+      url.searchParams.delete("demo");
+      history.replaceState(history.state, "", url);
+    }
+    panel.close();
+  }
+  panel.querySelector(".demo-close").onclick = closeDemo;
+  panel.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeDemo();
+  });
+  window.addEventListener("popstate", () => {
+    if (panel.open && !history.state?.sgDemo) panel.close();
+    else if (!panel.open && Object.hasOwn(cases, history.state?.sgDemo)) start(history.state.sgDemo, true);
+  });
+  const initial = history.state?.sgDemo || params.get("demo");
+  if (Object.hasOwn(cases, initial)) start(initial, true);
 })();

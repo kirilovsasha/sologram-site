@@ -9,12 +9,15 @@ import sys
 from pathlib import Path
 
 from brand import header_logo
+from build_pages import CASES
 
 
 BOT = "https://t.me/sologram_crm_bot?start=site"
 
 HEAD = """<title>Руководство пользователя SoloGram — CRM в Telegram</title>
 <meta name="description" content="Как работать в SoloGram: записи, онлайн-запись в боте, чаты с клиентами, заказы и оплаты, чеки и налоги, подписка и настройки.">
+<link rel="stylesheet" href="viewer.css"><script defer src="viewer.js"></script>
+<script defer src="guide-start.js"></script>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fonts/type.css">
@@ -43,6 +46,14 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar a.contents { color:inherit; padding:12px 0; font-size:11pt; }
   @media screen and (max-width:520px) {
     .site-bar { gap:8px; }
+    /* Each guide table is a list of labels and explanations. */
+    section table, section tbody, section td { display:block; }
+    section tr { display:block; border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+    section tr:has(th) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    section td { border:0; padding:10px 12px; }
+    section td:first-child { font-weight:650; background:var(--soft); border-radius:12px 12px 0 0; }
+    section tr:target { border-color:var(--accent); }
+    .site-bar a.contents { font-weight:600; }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
@@ -61,7 +72,8 @@ STYLE = """  @media screen { html { scroll-padding-block-start: 4.5rem; } }
 BAR = f"""<body>
 <div class="site-bar"><a class="home" href="/" aria-label="SoloGram, на главную">{header_logo(32)}</a><a class="contents" href="#contents">Разделы</a><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Открыть в Telegram</a></div>"""
 
-END = f"""<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
+END = f"""<dialog id="viewer" aria-label="Экран SoloGram"><form method="dialog"><button>Закрыть ×</button><button type="button" class="zoom" aria-pressed="false">Увеличить</button></form><div class="pan"><img alt=""></div></dialog>
+<div class="site-end"><a class="site-btn" href="{BOT}" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
 <p class="site-links"><a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></p>
 <script src="/consent.js"></script>
 </body>"""
@@ -82,6 +94,11 @@ def main() -> None:
     out = replace_once(out, "</body>", END)
     out = replace_once(out, '<input id="query"', '<input id="query" class="ym-disable-keys"')
     out = replace_once(out, "<h1>Telegram CRM</h1>", "<h1>Руководство SoloGram</h1>")
+    prefix, start = out.split('<details class="guide-start"', 1)
+    start, suffix = start.split("</details>", 1)
+    for key, _, _, _, _, anchor, *_ in CASES:
+        start = replace_once(start, f'<li><a href="#{anchor}">', f'<li data-case="{key}"><a href="#{anchor}">')
+    out = prefix + '<details class="guide-start"' + start + "</details>" + suffix
     for anchor, image, label in [
         ("start-appointment", "calendar", "Свободные окна в календаре"),
         ("start-order", "order", "Заказ и предоплата"),

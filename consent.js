@@ -34,15 +34,14 @@
   }
 
   var css =
-    ".sg-cookie{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}" +
-    ".sg-cookie>div{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 14px;border-radius:16px;" +
+    ".sg-cookie{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}" +
+    ".sg-cookie>div{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 12px;border-radius:16px;" +
     "background:#0b2263;color:#e9f4ff;box-shadow:0 20px 50px -10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(140,200,255,.25);" +
     "font:14px/1.4 Onest,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}" +
-    ".sg-cookie p{margin:0;flex:1 1 300px;color:#c9d8f0}.sg-cookie a{color:#39d7ff}" +
+    ".sg-cookie p{margin:0;flex:1 1 260px;color:#e3efff}.sg-cookie a{color:#39d7ff}" +
     ".sg-cookie .b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 1 auto}" +
     ".sg-cookie button{min-height:44px;padding:0 18px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer}" +
-    ".sg-cookie .y{background:linear-gradient(100deg,#46e3ff,#5aa8ff);color:#02123d}" +
-    ".sg-cookie .n{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(140,200,255,.35)}" +
+    ".sg-cookie .y,.sg-cookie .n{background:#173666;color:white;box-shadow:inset 0 0 0 1px #89bceb}" +
     ".sg-cookie button:focus-visible{outline:2px solid #39d7ff;outline-offset:2px}" +
     "html{scroll-padding-bottom:var(--cookie-space,0px)}body.sg-cookie-open:after{content:'';display:block;height:var(--cookie-space,0px)}" +
     "body.sg-cookie-open .sticky-cta{display:none!important}" +
@@ -62,7 +61,7 @@
     box.setAttribute("aria-label", "Согласие на cookies");
     box.innerHTML =
       '<div><p>Разрешить cookies Яндекс Метрики? ' +
-      '<a href="/privacy.html">Политика конфиденциальности</a></p>' +
+      '<a href="/privacy.html">Подробнее</a></p>' +
       '<div class="b"><button type="button" class="n">Отказаться</button><button type="button" class="y">Принять</button></div></div>';
     function close(value) {
       allowed = value === "yes";

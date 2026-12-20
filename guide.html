@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Руководство пользователя SoloGram — CRM в Telegram</title>
 <meta name="description" content="Как работать в SoloGram: записи, онлайн-запись в боте, чаты с клиентами, заказы и оплаты, чеки и налоги, подписка и настройки.">
+<link rel="stylesheet" href="viewer.css"><script defer src="viewer.js"></script>
+<script defer src="guide-start.js"></script>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/fonts/type.css">
@@ -135,7 +137,14 @@
     body:has(.guide-panel) > #contents { display:none; }
     body:has(.guide-panel) > #contents:target { display:block; }
   }
-  @media print { .copy-guide,.guide-drawer,.guide-start,.guide-resume,.guide-panel,.guide-shot,#reading { display:none; } }
+  @media screen {
+    .guide-back,.guide-next { display:block; padding:10px 0; font-size:15px; }
+    .guide-next { border-top:1px solid var(--line); margin-top:16px; }
+    .site-bar a.contents { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .site-bar .home,.site-bar .site-btn { flex-shrink:0; }
+    #lookup { scroll-margin-top:84px; }
+  }
+  @media print { .guide-back,.guide-next,.copy-guide,.guide-drawer,.guide-start,.guide-resume,.guide-panel,.guide-shot,#reading { display:none; } }
   @media screen { html { scroll-padding-block-start: 4.5rem; } }
   .site-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
     gap: 12px; margin: 0 -16px 4pt; padding: 10px 16px; background: var(--surface); color: var(--text); border-bottom: 1px solid var(--line); }
@@ -143,6 +152,14 @@
   .site-bar a.contents { color:inherit; padding:12px 0; font-size:11pt; }
   @media screen and (max-width:520px) {
     .site-bar { gap:8px; }
+    /* Each guide table is a list of labels and explanations. */
+    section table, section tbody, section td { display:block; }
+    section tr { display:block; border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+    section tr:has(th) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    section td { border:0; padding:10px 12px; }
+    section td:first-child { font-weight:650; background:var(--soft); border-radius:12px 12px 0 0; }
+    section tr:target { border-color:var(--accent); }
+    .site-bar a.contents { font-weight:600; }
     .site-bar a.home { font-size:0; gap:0; }
     .site-bar .site-btn { padding:10px; }
   }
@@ -180,19 +197,19 @@
   <a href="#s7">Настроить онлайн-запись</a>
   <a href="#guide-import">Перенести клиентов из CSV</a>
 </nav>
-<details class="guide-start">
+<details class="guide-start" id="guide-start">
   <summary>С чего начать в вашем деле</summary>
   <ul>
-    <li><a href="#start-appointment">Красота и уход</a> — укажите длительность услуги и найдите окно в расписании.</li>
-    <li><a href="#start-lessons">Обучение</a> — добавьте ученика, затем запланируйте занятия по абонементу.</li>
-    <li><a href="#guide-quote">Ремонт</a> — примите вещь и согласуйте цену после диагностики.</li>
-    <li><a href="#start-order">Продажи</a> — оформите товары и отметьте полученную предоплату.</li>
-    <li><a href="#start-rental">Прокат</a> — добавьте объект и проверьте занятость на нужные даты.</li>
-    <li><a href="#start-quote">Фриланс</a> — составьте смету и отправьте её клиенту.</li>
-    <li><a href="#s6">Фотография</a> — забронируйте время съёмки и поставьте задачу передать фотографии.</li>
-    <li><a href="#guide-handover">Кондитерские изделия</a> — сохраните детали заказа и время выдачи.</li>
-    <li><a href="#s7">Консультации</a> — настройте свободное время для онлайн-записи.</li>
-    <li><a href="#s13">Другое направление</a> — оставьте нужные разделы в меню.</li>
+    <li data-case="beauty"><a href="#start-appointment">Красота и уход</a> — укажите длительность услуги и найдите окно в расписании.</li>
+    <li data-case="lessons"><a href="#start-lessons">Обучение</a> — добавьте ученика, затем запланируйте занятия по абонементу.</li>
+    <li data-case="repair"><a href="#guide-quote">Ремонт</a> — примите вещь и согласуйте цену после диагностики.</li>
+    <li data-case="sales"><a href="#start-order">Продажи</a> — оформите товары и отметьте полученную предоплату.</li>
+    <li data-case="rent"><a href="#start-rental">Прокат</a> — добавьте объект и проверьте занятость на нужные даты.</li>
+    <li data-case="freelance"><a href="#start-quote">Фриланс</a> — составьте смету и отправьте её клиенту.</li>
+    <li data-case="photo"><a href="#s6">Фотография</a> — забронируйте время съёмки и поставьте задачу передать фотографии.</li>
+    <li data-case="cakes"><a href="#guide-handover">Кондитерские изделия</a> — сохраните детали заказа и время выдачи.</li>
+    <li data-case="consulting"><a href="#s7">Консультации</a> — настройте свободное время для онлайн-записи.</li>
+    <li data-case="custom"><a href="#s13">Другое направление</a> — оставьте нужные разделы в меню.</li>
   </ul>
 </details>
 <ul class="toc" id="contents">
@@ -284,7 +301,7 @@
   </table>
   <h3 id="guide-invite">Пригласите коллегу</h3>
   <p>На экране подписки — ваша ссылка для коллег. Когда приглашённый впервые оплатит подписку, вы оба получите +30 дней (не больше 12 раз за год). Если оплату коллеги вернут, дни снимаются.</p>
-  <div class="note"><b>Возврат Stars</b>Через <code>/paysupport</code>: Stars возвращаются на баланс, оплаченный ими период отменяется. Случайная вторая подписка при действующей возвращается автоматически. Поддержка Telegram покупки в ботах не рассматривает.</div>
+  <div id="guide-stars-refund" class="note"><b>Возврат Stars</b>Через <code>/paysupport</code>: Stars возвращаются на баланс, оплаченный ими период отменяется. Случайная вторая подписка при действующей возвращается автоматически. Поддержка Telegram покупки в ботах не рассматривает.</div>
 </section>
 
 <!-- ============ 3 ============ -->
@@ -586,7 +603,7 @@
 <section id="s14">
   <h2><span class="num">14</span>Данные и удаление</h2>
   <ul>
-    <li>Вход — через аккаунт Telegram, без паролей. Данные бизнеса видите только вы: сотрудников и общего доступа нет.</li>
+    <li id="guide-access">Вход — через аккаунт Telegram, без паролей. Данные бизнеса видите только вы: сотрудников и общего доступа нет.</li>
     <li>Файлы клиентов не копируются — остаются в Telegram и открываются оттуда.</li>
     <li>CRM не хранит данные банковских карт и пароли от государственных сервисов.</li>
     <li>За законность внесения данных клиентов отвечаете вы: при необходимости получите их согласие.</li>
@@ -645,12 +662,45 @@
     const section = node.closest("section");
     const title = section.querySelector("h2").textContent.replace(/^[0-9]+/, "");
     const text = node.innerText.trim().replace(/\s+/g, " ");
-    const target = node.closest("[id]:not(section)") || node;
-    if (!target.id) target.id = "guide-hit-" + i;
+    const target = node.matches("h2") ? section : node.closest("[id]:not(section)") || node;
+    if (!node.id) node.id = "guide-hit-" + i;
     return {text, title, id:target.id, key:normalize(text), heading:node.matches("h2,h3")};
   });
   document.getElementById("lookup").hidden = false;
+  // Match everyday language first, then keep the full-text results available.
+  const topics = [
+    [/отмен.*подпис|отключ.*подпис|(?:отключ|отмен|убра).*продлен|автопродлен|списан|cancel/, "guide-cancel-renewal", "Как отключить автопродление подписки"],
+    [/возврат(?!.*(?:заказ|клиент|залог|техник))|вернуть.*(?:stars|звезд)/, "guide-stars-refund", "Возврат Stars за подписку"],
+    [/возврат|вернуть.*деньг/, "guide-refund", "Возврат оплаты клиенту"],
+    [/эксел|эксэл|excel|импорт|перен(?:ос|ес).*баз|загруз.*клиент|csv/, "guide-import", "Перенос базы из Excel через CSV"],
+    [/самозапис|онлайн[ -]?запис|запис.*сам/, "s7", "Как включить самостоятельную запись клиентов"],
+    [/цен[ауы]|стоимост|сколько стоит|тариф|карт[ауы]$|stars|звезд|пробн/, "s2", "Стоимость подписки в Stars и пробный период"],
+    [/аванс|предоплат/, "guide-payment", "Предоплата и остаток по заказу"],
+    [/сотрудник|команд[ауой]?$|общий доступ/, "guide-access", "Кто видит данные и есть ли доступ для сотрудников"],
+    [/налог|чеки?$|нпд/, "s10", "Чеки и налоги"],
+    [/расход/, "guide-expenses", "Как учесть расходы"],
+    [/абонемент/, "start-lessons", "Занятия по абонементу"],
+    [/залог/, "guide-deposits", "Как вернуть залог"],
+  ];
+  const back = document.createElement("a");
+  back.href = "#matches";
+  back.className = "guide-back";
+  back.textContent = "← К результатам поиска";
+  back.onclick = event => {
+    event.preventDefault();
+    input.focus({preventScroll:true});
+    document.getElementById("lookup").scrollIntoView();
+  };
+  results.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    const target = document.getElementById(link.hash.slice(1));
+    const section = target.closest("section");
+    const block = target.closest("table,ul,ol") || target;
+    (block === section ? section.querySelector("h2") : block).after(back);
+  });
   function search() {
+    back.remove();
     results.replaceChildren();
     const query = normalize(input.value.trim());
     status.textContent = "";
@@ -658,11 +708,28 @@
     const words = query.split(/\s+/);
     const hits = entries.filter(row => words.every(word => row.key.includes(word)))
       .sort((a,b) => Number(b.heading) - Number(a.heading));
-    status.textContent = hits.length ? "Совпадений — " + hits.length + (hits.length > 10 ? ". Показаны первые 10, уточните запрос." : "") : "Ничего не найдено. Попробуйте другое слово.";
-    for (const row of hits.slice(0,10)) {
+    const aliases = topics.filter(([pattern]) => pattern.test(query));
+    for (const [,id,label] of aliases.reverse()) {
+      const target = document.getElementById(id);
+      const section = target.closest("section");
+      const heading = section.querySelector("h2").textContent.replace(/^[0-9]+/, "");
+      hits.unshift({id, title:heading, text:label, key:normalize(label), topic:true});
+    }
+    const unique = Array.from(new Set(hits.map(hit => hit.id)));
+    status.textContent = unique.length ? "Результатов — " + unique.length + (unique.length > 10 ? ". Показаны первые 10, уточните запрос." : "") : "Попробуйте «импорт», «предоплата» или «подписка».";
+    for (const id of unique.slice(0,10)) {
+      const row = hits.find(hit => hit.id === id);
       const link = document.createElement("a");
       link.href = "#" + row.id;
       const excerpt = document.createElement("small");
+      if (row.topic) {
+        const label = document.createElement("mark");
+        label.textContent = row.text;
+        excerpt.append(label);
+        link.append(row.title, excerpt);
+        results.append(link);
+        continue;
+      }
       const start = Math.max(0, row.key.indexOf(words[0]) - 40);
       excerpt.textContent = (start ? "…" : "") + row.text.slice(start,start+135) + (row.text.length > start+135 ? "…" : "");
       const sample = excerpt.textContent;
@@ -719,6 +786,32 @@
   document.body.append(progress);
   const chapters = Array.from(document.querySelectorAll("section[id]"));
   const anchors = Array.from(document.querySelectorAll("section h2, section h3"));
+  const next = [
+    ["s3","Подключить переписку"], ["guide-help","Получить помощь"], ["guide-chat","Ответить клиенту"],
+    ["guide-leads","Обработать заявку"], ["guide-appointment","Записать клиента"], ["s7","Включить онлайн-запись"],
+    ["guide-checkout","Отметить итог визита"], ["start-quote","Согласовать смету"], ["s10","Отметить чек"],
+    ["guide-summary","Проверить сводку"], ["guide-tasks","Запланировать звонок"], ["guide-notifications","Настроить уведомления"],
+    ["s14","Проверить доступ к данным"], ["guide-help","Связаться с поддержкой"], ["s16","Частые вопросы"],
+    ["s1","Вернуться к быстрому старту"],
+  ];
+  chapters.forEach((section, index) => {
+    const [id, label] = next[index];
+    const link = document.createElement("a");
+    link.className = "guide-next";
+    link.href = "#" + id;
+    link.textContent = label + " →";
+    section.append(link);
+  });
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    const details = target?.closest("details");
+    if (details && !details.open) {
+      details.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
   const key = "sg_reading";
   let active;
   function refresh() {
@@ -727,6 +820,11 @@
     const current = chapters.filter(section => section.getBoundingClientRect().top <= 160).pop();
     if (active === current) return;
     active = current;
+    if (open) {
+      const chapter = current?.querySelector("h2").textContent.replace(/^[0-9]+/, "");
+      open.textContent = chapter || "Разделы";
+      open.setAttribute("aria-label", chapter ? "Разделы · " + chapter : "Разделы");
+    }
     for (const link of document.querySelectorAll(".toc a")) {
       if (current && link.hash === "#" + current.id) {
         link.setAttribute("aria-current","location");
@@ -782,6 +880,7 @@
   refresh();
 })();
 </script>
+<dialog id="viewer" aria-label="Экран SoloGram"><form method="dialog"><button>Закрыть ×</button><button type="button" class="zoom" aria-pressed="false">Увеличить</button></form><div class="pan"><img alt=""></div></dialog>
 <div class="site-end"><a class="site-btn" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot" rel="noopener">Попробовать бесплатно</a></div>
 <p class="site-links"><a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></p>
 <script src="/consent.js"></script>

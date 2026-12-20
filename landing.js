@@ -48,20 +48,28 @@ function switcher(selector) {
     }
     if (buttons.some(button => "#" + button.getAttribute("aria-controls") === location.hash) &&
         location.hash !== "#" + active.getAttribute("aria-controls")) {
-      history.replaceState(null, "", "#" + active.getAttribute("aria-controls"));
+      history.replaceState(history.state, "", "#" + active.getAttribute("aria-controls"));
     }
     if (selector === "#who") {
       const key = buttons[current].getAttribute("aria-controls").slice(5);
-      find(".preview").dataset.demo = key;
-      if (remember) rememberCase(key);
-      preferences.hidden = savedCase() !== key;
-      preferences.querySelector("span").textContent = "Ваш выбор · " + buttons[current].textContent;
+      if (remember) {
+        rememberCase(key);
+        journey?.select(key);
+      }
+      personalize(remember || key === savedCase() || location.hash === "#case-" + key || country ? key : null);
     }
     if (controls)
       controls.querySelector("span").textContent =
         buttons[current].textContent + " · " + (current + 1) + " / " + buttons.length;
   }
   strip.hidden = false;
+  function fade() {
+    strip.classList.toggle("more-right", strip.scrollWidth - strip.clientWidth - strip.scrollLeft > 3);
+    strip.classList.toggle("more-left", strip.scrollLeft > 3);
+  }
+  strip.addEventListener("scroll",fade,{passive:true});
+  window.addEventListener("resize",fade);
+  requestAnimationFrame(fade);
   buttons.forEach((button, i) => {
     button.onclick = () => {
       select(i, true);
@@ -102,42 +110,21 @@ function switcher(selector) {
   if (selector === "#who") {
     preferences.querySelector("button").onclick = () => {
       rememberCase(null);
+      country = null;
+      journey?.clearPreferences();
+      if (location.hash.startsWith("#case-")) history.replaceState(null, "", "#who");
       select(0);
       buttons[0].focus({preventScroll:true});
     };
   }
-  const saved = selector === "#who" ? buttons.findIndex(b => b.getAttribute("aria-controls") === "case-" + savedCase()) : -1;
+  const initial = savedCase() || country?.primary;
+  const saved = selector === "#who" ? buttons.findIndex(b => b.getAttribute("aria-controls") === "case-" + initial) : -1;
   if (!revealCase()) select(Math.max(saved, 0));
+  const prefix = selector === "#who" ? "case-" : "slide-";
+  return key => select(buttons.findIndex(b => b.getAttribute("aria-controls") === prefix + key));
 }
-switcher("#who");
-switcher("#screens");
-
-const dialog = find("#viewer");
-const zoom = dialog.querySelector(".zoom");
-function resizeImage(large) {
-  zoom.setAttribute("aria-pressed", String(large));
-  zoom.textContent = large ? "Уместить" : "Увеличить";
-  dialog.classList.toggle("large", large);
-  dialog.querySelector(".pan").scrollTo(0,0);
-}
-zoom.onclick = () => resizeImage(!dialog.classList.contains("large"));
-dialog.querySelector("img").onclick = zoom.onclick;
-document.querySelectorAll(".phone").forEach((link) => {
-  link.onclick = (event) => {
-    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    const image = dialog.querySelector("img");
-    image.src = link.href;
-    image.alt = link.querySelector("img").alt;
-    dialog.showModal();
-    resizeImage(false);
-  };
-});
-dialog.onclick = (event) => {
-  if (event.target === dialog) dialog.close();
-};
-
-const frames = [
+let frames;
+const defaultFrames = [
   ["Новое сообщение", "Можно записаться на пятницу?", "А"],
   ["Заявка в CRM", "Анна ждёт ответа", "А"],
   ["Время выбрано", "Пятница · 15:00", "◷"],
@@ -190,8 +177,11 @@ motion.addEventListener("change", () => {
 playback();
 setInterval(() => {
   if (paused || document.querySelector("dialog[open]") || document.hidden || find(".hero").getBoundingClientRect().bottom < 0) return;
-  nextSample();
+  if (!selectedCase) nextSample();
   frame = (frame + 1) % frames.length;
+  renderFrame();
+}, 3000);
+function renderFrame() {
   const [title, description, icon] = frames[frame];
   find("#stage").textContent = title;
   find("#event").textContent = description;
@@ -199,8 +189,9 @@ setInterval(() => {
   const bubble = find(".bubble");
   bubble.dataset.step = frame;
   if (!motion.matches) bubble.animate([{opacity:.55,transform:"translateY(5px)"},{opacity:1,transform:"none"}],250);
-}, 3000);
+}
 
+let lastScroll = 0;
 const backTop = find("#back-top");
 
 // Keep the active section in sync when following links or scrolling back.
@@ -208,7 +199,13 @@ const sections = Array.from(document.querySelectorAll('nav a[href^="#"]'), link 
   link, section:find(link.hash),
 }));
 function markSection() {
-  backTop.hidden = scrollY < 2 * innerHeight || menu.getAttribute("aria-expanded") === "true";
+  if (scrollY < 2 * innerHeight || menu.getAttribute("aria-expanded") === "true" || scrollY > lastScroll) backTop.hidden = true;
+  else if (scrollY < lastScroll) {
+    backTop.hidden = true;
+    const under = document.elementsFromPoint(innerWidth - 35, innerHeight - 35);
+    backTop.hidden = under.some(el => el.closest("button,a,summary,label,input,select,p,h2,h3,li,dt,dd,span,article"));
+  }
+  lastScroll = scrollY;
   const edge = find("header").offsetHeight + 40;
   for (const {link, section} of sections) {
     const rect = section.getBoundingClientRect();
@@ -224,16 +221,75 @@ const searchBox = find("#faq-search");
 const query = find("#faq-query");
 const questions = Array.from(document.querySelectorAll("#faq details"));
 const normalize = text => text.toLowerCase().replaceAll("ё", "е");
-function searchFaq() {
-  const words = normalize(query.value.trim()).split(/\s+/);
-  let count = 0;
-  for (const row of questions) {
-    const text = normalize(row.textContent);
-    row.hidden = !words.every(word => text.includes(word));
-    if (!row.hidden) count++;
+// Route common questions to the shortest relevant answer, including outside the FAQ.
+const topics = [
+  [/отключ.*продлен|отмен.*подпис|отключ.*подпис|автопродлен|отпис|cancel/, "guide.html#guide-cancel-renewal", "Отключить продление · /cancel"],
+  [/возврат|вернуть|refund|paysupport/, "guide.html#guide-stars-refund", "Возврат Stars · /paysupport"],
+  [/возврат|вернуть.*деньг|refund/, "guide.html#guide-refund", "Как вернуть деньги клиенту"],
+  [/стоимост|сколько стоит|цен[ауы]|тариф|подписк|price|карт[ауы]?$|пробн/, "#price", "Тарифы · 7 дней без карты, затем от 400 ★ за 30 дней"],
+  [/звезд|stars?|старс|оплат.*подпис/, "stars.html", "Telegram Stars · покупка и оплата подписки"],
+  [/самозапис|онлайн[ -]?запис|запис.*сам|booking/, "guide.html#s7", "Настроить онлайн-запись в боте", 2],
+  [/эксел|эксэл|excel|csv|импорт|перен(?:ос|ес).*баз|загруз.*клиент/, "guide.html#guide-import", "Перенести базу из Excel через CSV", 4],
+  [/сотрудник|команд|совместн|общий доступ|team/, "guide.html#guide-access", "Доступ к CRM есть только у владельца", 6],
+  [/налог|чеки?$|нпд|tax/, "guide.html#s10", "Чеки и налоги · настроить напоминания", 8],
+  [/аванс|предоплат|остаток|частичн|deposit/, "guide.html#guide-payment", "Учесть предоплату и остаток по заказу", 7],
+  [/выгруз|экспорт|export/, "guide.html#s14", "Выгрузка и хранение данных", 4],
+  [/премиум|premium|business/, "guide.html#s3", "Работа с обычным Telegram и Premium", 0],
+  [/залог/, "guide.html#guide-deposits", "Залоги к возврату"],
+  [/расход/, "guide.html#guide-expenses", "Добавить расходы к заказу"],
+  [/абонемент/, "guide.html#start-lessons", "Занятия по абонементу"],
+  [/смет/, "guide.html#start-quote", "Согласование сметы в Telegram"],
+];
+const related = document.createElement("div");
+related.className = "faq-links";
+questions[0].before(related);
+function highlight(row, words) {
+  const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = normalize(node.data);
+    const word = words.find(part => text.includes(part));
+    if (!word) continue;
+    const match = node.splitText(text.indexOf(word));
+    match.splitText(word.length);
+    const mark = document.createElement("mark");
+    match.before(mark);
+    mark.append(match);
   }
-  searchBox.querySelector("[role=status]").textContent = !query.value.trim() ? "" :
-    count ? "Найдено вопросов — " + count : "Совпадений нет. Попробуйте другое слово или откройте руководство.";
+}
+function searchFaq() {
+  const phrase = normalize(query.value.trim()).replace(/[?!.]+$/, "");
+  const words = phrase.split(/\s+/).filter(Boolean);
+  const matches = topics.filter(([pattern]) => pattern.test(phrase));
+  related.replaceChildren();
+  let count = 0;
+  for (const [index,row] of questions.entries()) {
+    row.querySelectorAll("mark").forEach(mark => mark.replaceWith(mark.textContent));
+    row.normalize();
+    const text = normalize(row.textContent);
+    row.hidden = !words.every(word => text.includes(word)) && !matches.some(item => item[3] === index);
+    if (!row.hidden) {
+      count++;
+      if (phrase) highlight(row, words.filter(word => word.length > 2));
+    }
+  }
+  for (const [,url,label] of matches) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label + " →";
+    highlight(link, words.filter(word => word.length > 2));
+    related.append(link);
+  }
+  const total = count + matches.length;
+  searchBox.querySelector("[role=status]").textContent = !phrase ? "" :
+    total ? "Результатов — " + total : "Попробуйте другой запрос";
+  if (!total) for (const term of ["Цена","Импорт","Самозапись"]) {
+    const retry = document.createElement("button");
+    retry.textContent = term;
+    retry.onclick = () => { query.value = term; searchFaq(); query.focus(); };
+    related.append(retry);
+  }
 }
 query.oninput = searchFaq;
 searchBox.hidden = false;
@@ -242,34 +298,92 @@ searchFaq();
 const picker = find("#picker");
 const suggestions = find("#suggestions");
 const tasks = {
-  s11:["Клиенты","Начните с карточки или импортируйте базу из CSV.","cakes"],
-  "start-appointment":["Записи","Добавьте услугу с длительностью и задайте часы работы.","beauty"],
-  "start-order":["Заказы","Внесите товар, цену и количество.","sales"],
-  "guide-payment":["Оплаты","Сохраните сумму, которую уже получили. Остаток появится в заказе.","sales"],
-  "start-rental":["Аренда","Добавьте объект, количество и тариф до первой брони.","rent"],
-  "start-lessons":["Абонементы","Укажите число занятий и проверьте даты повторений.","lessons"],
-  "start-quote":["Сметы","Разделите работу на позиции и отправьте PDF.","freelance"],
-  "guide-expenses":["Расходы","Выберите категорию и внесите сумму для сводки.","custom"],
-  s10:["Чеки","Укажите свой режим и включите напоминания, если они нужны.","custom"],
+  s11:["Клиенты","Откройте карточку Анны. Перед повторным заказом проверьте прошлые покупки и заметки."],
+  "start-appointment":["Записи","Между визитами свободно 50 минут. Выберите услугу на 45 минут и подтвердите время клиенту."],
+  "start-order":["Заказы","Внесите два набора керамики и согласуйте время самовывоза. После передачи отметьте выдачу."],
+  "guide-payment":["Предоплата","Из 100 получено 40. Отметьте только 40, при выдаче останется получить 60."],
+  "start-rental":["Аренда","При выдаче запишите залог отдельно от аренды. После возврата комплекта отметьте возврат залога."],
+  "start-lessons":["Абонементы","После третьего занятия из четырёх останется одно. До следующей встречи предложите продление."],
+  "start-quote":["Сметы","Отправьте PDF. Клиент просит правки — обновите позиции и отправьте новую версию на согласование."],
+  "guide-expenses":["Расходы","Получили 100, на материалы ушло 30. Добавьте расход к заказу, чтобы увидеть разницу в 70."],
+  s10:["Чеки","После оплаты оформите чек в своём налоговом сервисе. Отметьте его в CRM, чтобы убрать напоминание."],
 };
 function recommend() {
   suggestions.replaceChildren();
   const selected = picker.querySelectorAll("input:checked");
   picker.querySelector("button").hidden = !selected.length;
   for (const {value} of selected) {
-    const [label, text, key] = tasks[value];
+    const [label, text] = tasks[value];
     const row = document.createElement("p");
     const guide = document.createElement("a");
     guide.href = "guide.html#" + value;
-    guide.textContent = label;
-    const example = document.createElement("a");
-    example.href = "#case-" + key;
-    example.textContent = "Пример →";
-    example.setAttribute("aria-label", "Пример для раздела «" + label + "»");
-    row.append(guide, " · " + text + " ", example);
+    guide.textContent = label + " →";
+    row.append(guide, " ", text);
     suggestions.append(row);
   }
 }
+
+const journey = window.sgJourney;
+let country = journey?.country;
+const profiles = {
+  beauty:["calendar","Есть время на стрижку?","Пятница · 10:00","Визит завершён","start-appointment"],
+  lessons:["visits","Есть место на акварель?","Группа · 14:00","Ученик пришёл","start-lessons"],
+  repair:["order","Камера не включается","Смета согласована","Ремонт оплачен","start-quote"],
+  sales:["order","Отложите два набора","Самовывоз · 16:00","Заказ оплачен","start-order"],
+  rent:["rental","Нужны камеры и штатив","Бронь · 18:00–20:00","Прокат оплачен","start-rental"],
+  freelance:["order","Нужна смета на логотип","Смета отправлена","Проект оплачен","start-quote"],
+  photo:["visits","Когда можно на съёмку?","Пятница · 10:00","Съёмка завершена","start-appointment"],
+  cakes:["customer","Можно торт к субботе?","Выдача · суббота","Заказ оплачен","start-order"],
+  consulting:["chat","Когда можно созвониться?","Пятница · 10:00","Встреча проведена","start-appointment"],
+  custom:["home","Можно заказать шторы?","Заказ оформлен","Заказ оплачен","s11"],
+};
+const original = new Map(["sales","freelance"].map(key => {
+  const node = find("#case-" + key + " p");
+  return [node,node.textContent];
+}));
+const options = Array.from(picker.querySelectorAll("label"));
+let selectedCase;
+function personalize(key) {
+  selectedCase = key;
+  const [slide, message, action, result, task] = profiles[key || "beauty"];
+  const active = find("#case-" + (key || "beauty"));
+  const label = active.querySelector(".eyebrow").textContent;
+  preferences.hidden = !key && !country;
+  preferences.querySelector("span").textContent = [country?.name,label].filter(Boolean).join(" · ");
+  if (!location.hash.startsWith("#slide-")) selectScreen(key ? slide : "home");
+  for (const option of options) picker.querySelector("fieldset").append(option);
+  if (key) picker.querySelector("legend").after(picker.querySelector('[value="' + task + '"]').parentElement);
+  const first = find("#first-guide");
+  first.href = key ? active.querySelector("[data-demo]").getAttribute("href") : "guide.html#s1";
+  first.textContent = key ? "Первые шаги · " + label + " →" : "Быстрый старт →";
+  find(".preview").dataset.demo = location.hash === "#case-" + key ? key : journey?.preferred() || key || "beauty";
+  if (key && journey) {
+    const data = journey.example(key);
+    frames = [ ["Новое сообщение",message,"А"], defaultFrames[1], ["В работе",action,"◷"],
+      ["Оплата отмечена",result,"✓"] ];
+    find("#receipts").textContent = data.amount;
+    sample.querySelector("small").textContent = "Пример · " + label;
+  } else {
+    frames = defaultFrames;
+    find("#receipts").textContent = samples[0][0];
+    sample.querySelector("small").textContent = "Пример · " + samples[0][1];
+  }
+  for (const [node, text] of original) node.textContent = text;
+  if (country) {
+    const sale = journey.example("sales");
+    find("#case-sales p").textContent = "Два набора керамики стоят " + sale.amount + ". Отметьте предоплату и проверьте остаток при выдаче.";
+    find("#case-freelance p").textContent = "Смета на логотип за " + journey.example("freelance").amount + ". Под PDF клиент сможет согласовать сумму или запросить изменения.";
+  }
+  sampleTick = frame = 0;
+  renderFrame();
+}
+const selectScreen = switcher("#screens");
+const selectBusiness = switcher("#who");
+window.addEventListener("sg-demo", event => {
+  rememberCase(event.detail);
+  selectBusiness(event.detail);
+});
+
 function expandPicker() {
   if (location.hash === "#picker") {
     picker.open = true;
@@ -295,5 +409,17 @@ if (!motion.matches && "IntersectionObserver" in window) {
       appear.unobserve(target);
     }
   });
-  document.querySelectorAll("main section:not(.hero) h2").forEach(node => appear.observe(node));
+  document.querySelectorAll("main section:not(.hero) h2, main .phone img[loading=lazy]").forEach(node => appear.observe(node));
 }
+
+const startModes = find("#start-modes");
+startModes.hidden = false;
+for (const button of startModes.querySelectorAll("button")) {
+  button.onclick = () => {
+    for (const mode of startModes.querySelectorAll("button")) {
+      mode.setAttribute("aria-pressed", String(mode === button));
+      document.getElementById(mode.getAttribute("aria-controls")).hidden = mode !== button;
+    }
+  };
+}
+startModes.querySelector("button").click();

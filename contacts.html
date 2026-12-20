@@ -25,7 +25,9 @@
 <p>Вопросы о работе CRM, настройке, оплате подписки и данных — пишите в поддержку в Telegram.</p>
 <div class="card">
   <a class="big" href="https://t.me/AuthMatrix" rel="noopener">Поддержка SoloGram</a>
-  <p>Поможем с настройкой CRM и подпиской. Наш аккаунт в Telegram — @AuthMatrix.</p>
+  <label hidden>Тема обращения <select id="topic" aria-describedby="support-hint"></select></label>
+  <p id="support-hint" role="status">Поможем с настройкой CRM и подпиской.</p>
+  <p>Текст для @AuthMatrix можно изменить в Telegram перед отправкой.</p>
   <a class="btn" href="https://t.me/AuthMatrix" rel="noopener">Написать в Telegram</a>
 </div>
 <h2>Если вы уже пользуетесь SoloGram</h2>
@@ -41,6 +43,7 @@
   <span>© 2026 SoloGram</span>
   <span><a href="/">Главная</a> · <a href="/guide.html">Руководство</a> · <a href="/contacts.html">Контакты</a> · <a href="/privacy.html">Политика конфиденциальности</a> · <a href="#" onclick="return window.sgCookieSettings && window.sgCookieSettings()">Настройки cookies</a></span>
 </div></footer>
+<script src="support.js"></script>
 <script src="/consent.js"></script>
 </body>
 </html>

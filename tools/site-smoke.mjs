@@ -48,6 +48,10 @@ for (const engine of [chromium, webkit]) {
     page.setDefaultTimeout(4000);
     page.setDefaultNavigationTimeout(15000);
     await page.route("https://**", (route) => route.abort());
+    const closeDemo = async () => {
+      await page.click(".demo-close");
+      await page.locator("#demo").waitFor({state:"hidden"});
+    };
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     const check = async (label) => {
@@ -55,7 +59,7 @@ for (const engine of [chromium, webkit]) {
         [...document.querySelectorAll("body *")]
           .filter(
             (e) =>
-              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".flight,dialog,#who .choices button"),
+              e.getBoundingClientRect().right > innerWidth + 1 && e.clientWidth && !e.closest(".flight,dialog,.choices button"),
           )
           .map((e) => e.tagName + "." + e.className),
       );
@@ -103,6 +107,7 @@ for (const engine of [chromium, webkit]) {
         await check("cookie");
         await page.locator(".sg-cookie .n").click();
       }
+      if (await page.isVisible("#case-selection")) await page.click("#case-selection button");
       await check("home " + width);
       await page.click(".preview");
       assert.ok(await page.isVisible("#demo"));
@@ -110,7 +115,7 @@ for (const engine of [chromium, webkit]) {
         const color = getComputedStyle(node).color;
         return color === getComputedStyle(document.querySelector(".hero p")).color;
       }));
-      await page.click(".demo-close");
+      await closeDemo();
       await page.evaluate(() => { location.hash = "screens"; });
       assert.equal(new URL(page.url()).hash, "#screens");
       assert.ok(await page.locator("#screens h2").evaluate((h) => h.getBoundingClientRect().top >= document.querySelector("header").offsetHeight - 1));
@@ -202,7 +207,7 @@ for (const engine of [chromium, webkit]) {
               assert.equal(await page.getAttribute("#demo .start-bot","href"),"https://t.me/sologram_crm_bot?start=site");
               await actions.first().click();
               assert.equal(await page.locator("#demo progress").getAttribute("value"), "1");
-              await page.click(".demo-close");
+              await closeDemo();
             }
             await shot.click();
             await page.locator("dialog[open] img").evaluate((img) => img.decode());
@@ -254,7 +259,7 @@ for (const engine of [chromium, webkit]) {
         await page.click(".preview");
         assert.ok(await page.locator(".demo-screen .incoming").evaluate(node =>
           getComputedStyle(node).color === getComputedStyle(document.querySelector(".hero p")).color));
-        await page.click(".demo-close");
+        await closeDemo();
         const pages = await page.locator('a[href^="country-"], .try a[href^="for-"], a[href="stars.html"], footer a[href="updates.html"]').evaluateAll(links => links.map(a=>a.href));
         assert.equal(new Set(pages).size,22);
         if (width === 320) {
@@ -281,7 +286,7 @@ for (const engine of [chromium, webkit]) {
             if (url.includes("for-")) {
               await page.click("[data-demo]");
               assert.equal(await page.inputValue("#demo select"),url.split("for-")[1].split(".")[0]);
-              await page.click(".demo-close");
+              await closeDemo();
               assert.equal(await page.locator("main details").count(),2);
             }
             await check(url);
@@ -330,6 +335,73 @@ for (const engine of [chromium, webkit]) {
       }
       console.log("PASS", engine.name(), width);
     }
+    if (await page.isVisible(".sg-cookie .n")) await page.click(".sg-cookie .n");
+    // Continue each country example without mixing its currency or deposit.
+    for (const code of ["by","ru","kz","uz","kg","tj","am","az","md","ge"]) {
+      await page.goto(base + "country-" + code + ".html");
+      const [price,paid,balance] = await page.locator(".card dl dd").allTextContents();
+      await page.click('[href*="?country="]');
+      await page.locator("#demo").waitFor({state:"attached"});
+      const start = page.locator("[data-demo]");
+      await start.click();
+      await page.locator("#demo[open]").waitFor();
+      const actions = page.locator(".demo-screen button");
+      for (let i=0; i<4; i++) await actions.first().click();
+      const summary = await page.innerText(".demo-screen");
+      const clean = text => text.replace(/\s/g," ");
+      for (const amount of [price,paid,balance]) assert.ok(clean(summary).includes(clean(amount)), code + summary);
+      assert.match(summary,/Предоплата отмечена/);
+      await page.click(".demo-back");
+      await actions.last().click();
+      assert.match(await page.innerText(".demo-screen"),/Оплачено полностью/);
+      await page.goBack();
+      assert.ok(!await page.isVisible("#demo"));
+    }
+    await page.goto(base);
+    assert.ok(await page.isVisible("#case-rent"));
+    await page.click("#case-selection button");
+    await page.click('[aria-controls="case-rent"]');
+    assert.ok(await page.isVisible("#slide-rental"));
+    assert.equal(await page.getAttribute("#first-guide","href"),"guide.html#start-rental");
+    await page.click(".preview");
+    await page.selectOption("#demo select","cakes");
+    await closeDemo();
+    await page.reload();
+    await page.click(".preview");
+    assert.equal(await page.inputValue("#demo select"),"cakes");
+    await closeDemo();
+    await page.goto(base + "guide.html");
+    assert.equal(await page.getAttribute(".guide-start li:first-child","data-case"),"cakes");
+    await page.goto(base + "?demo=repair&country=tj");
+    assert.equal(await page.inputValue("#demo select"), "repair");
+    await closeDemo();
+    await page.goto(base);
+    await page.click("#case-selection button");
+    await page.click('[aria-controls="import-start"]');
+    assert.ok(await page.isVisible("#import-start a[download]"));
+    for (const term of ["цена","стоимость","сколько стоит","карта","без карты","самозапись","отменить подписку","отключить продление","эксель","перенос базы","возврат","предоплата","аванс","сотрудники","команда","налоги","Stars"]) {
+      await page.fill("#faq-query",term);
+      assert.ok(await page.locator(".faq-links a").count(),term);
+    }
+    await page.goto(base + "guide.html");
+    for (const [q,hash] of [["эксель","guide-import"],["как отменить подписку","guide-cancel-renewal"],["возврат","guide-stars-refund"]]) {
+      await page.fill("#query",q);
+      await page.press("#query","Enter");
+      assert.equal(new URL(page.url()).hash,"#" + hash);
+      await page.click(".guide-back");
+      assert.equal(await page.inputValue("#query"),q);
+    }
+    await page.locator(".guide-shot summary").first().click();
+    await page.locator(".guide-shot a").first().click();
+    await page.click("#viewer .zoom");
+    assert.ok(await page.isVisible("#viewer.large"));
+    await page.click("#viewer button");
+    await page.goto(base + "contacts.html");
+    await page.selectOption("#topic","2");
+    assert.match(await page.innerText("#support-hint"),/paysupport/);
+    assert.match(await page.getAttribute(".card .btn","href"),/^https:\/\/t.me\/AuthMatrix\?text=/);
+    await check("task journeys");
+    console.log("PASS", engine.name(), "task journeys");
     await page.setViewportSize({width:320,height:680});
     await page.goto(base);
     await page.click('[aria-controls="case-sales"]');
@@ -347,12 +419,12 @@ for (const engine of [chromium, webkit]) {
       window.ym = (...args) => window.events.push(args[2]);
     });
     await page.click(".preview");
-    await page.click(".demo-close");
+    await closeDemo();
     assert.deepEqual(await page.evaluate(()=>window.events),[]);
     await page.click("#cookies");
     await page.click(".sg-cookie .y");
     await page.click(".preview");
-    await page.click(".demo-close");
+    await closeDemo();
     await page.waitForFunction(() => window.events.includes("demo_exit"));
     const goals = await page.evaluate(()=>window.events);
     assert.ok(goals.includes("demo_start") && goals.includes("demo_step") && goals.includes("demo_exit"));
@@ -363,7 +435,7 @@ for (const engine of [chromium, webkit]) {
     await page.click(".preview");
     await page.locator(".demo-screen button").first().click();
     assert.match(await page.textContent(".week b"), /1 января 2027/);
-    await page.click(".demo-close");
+    await closeDemo();
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(base);

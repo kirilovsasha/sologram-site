@@ -190,7 +190,9 @@
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="navigation.css">
 <link rel="stylesheet" href="demo.css">
+<script src="examples.js" defer></script>
 <script src="demo.js" defer></script>
+<link rel="stylesheet" href="viewer.css"><script defer src="viewer.js"></script>
 <script src="landing.js" defer></script>
 <noscript><style>#menu,.sticky-cta{display:none}header{position:static}header .row{flex-wrap:wrap;height:auto;padding:12px 0}nav{display:flex;order:3;flex-wrap:wrap;gap:12px}.slide,.story{margin:28px 0}</style></noscript></head>
 <body id="top">
@@ -233,7 +235,7 @@
 </div></div></section>
 <section id="who"><div class="wrap">
 <h2>SoloGram для вашего дела</h2>
-<p class="subtitle">Выберите направление и пройдите демо за пять шагов. Регистрация не нужна.</p>
+<p class="subtitle">Выберите направление. Демо за пять шагов без регистрации.</p>
 <div id="case-selection" hidden><span></span><button>Сбросить выбор</button></div>
 <!-- cases -->
 <div class="choices" hidden>
@@ -373,7 +375,7 @@
 </div></div></section>
 <section id="screens" class="light"><div class="wrap">
 <h2>Как устроен SoloGram</h2>
-<p class="subtitle">Переключайтесь между разделами. Любой снимок можно увеличить.</p>
+<p class="subtitle">Нажмите на экран, чтобы увеличить.</p>
 <div class="choices" hidden><button aria-controls="slide-home">Главная</button><button aria-controls="slide-chats">Переписка</button><button aria-controls="slide-chat">Диалог</button><button aria-controls="slide-calendar">Календарь</button><button aria-controls="slide-visits">Записи</button><button aria-controls="slide-customer">Клиенты</button><button aria-controls="slide-order">Заказы</button><button aria-controls="slide-rental">Аренда</button><button aria-controls="slide-summary">Сводка</button></div>
 <div class="gallery"><article class="slide split" id="slide-home"><a class="phone" href="img/app/home.jpg" aria-label="Увеличить экран — Главная — Что осталось сделать сегодня"><img width="390" height="810" src="img/app/home.webp" alt="Главная — Что осталось сделать сегодня" loading="lazy"></a><div><div class="eyebrow">Главная</div><h3>Что осталось сделать сегодня</h3><p>Мария придёт в 11:00. Ниже видны прошлые записи, где ещё нужно отметить посещение или полученную оплату.</p>
 <a href="guide.html#s4">Как устроена «Главная» →</a></div></article>
@@ -397,10 +399,10 @@
 </div><p class="fine">На экранах показаны вымышленные данные разных бизнесов.</p>
 </div></section>
 <section class="client"><div class="wrap split"><div><h2>Клиенту достаточно Telegram</h2>
-<p>Анна пишет вам в Telegram. Вы предлагаете свободное время из CRM, а Анна отвечает в привычном чате. Ей не нужно регистрироваться в SoloGram.</p>
-<h3>Через бота</h3><p>Дайте клиенту ссылку на ваш бизнес. Можно включить самостоятельный выбор услуги и времени.</p>
-<h3>Через Telegram Business</h3><p>С Premium можно подключить выбранные личные чаты. Если часть клиентов уже пишет боту, оба канала можно оставить включёнными.</p>
-<a href="guide.html#s3">Как подключить переписку →</a><p>Клиента без Telegram можно записать вручную. Напомните ему о встрече сами по телефону.</p></div>
+<p>Клиент общается в привычном чате без регистрации в SoloGram. Для бота достаточно обычного Telegram.</p>
+<details><summary>Как подключить переписку?</summary><p>Дайте клиентам ссылку на бизнес в боте. Можно включить самостоятельную запись. С Premium можно также подключить выбранные личные чаты через Telegram Business.</p>
+<a href="guide.html#s3">Подключить переписку →</a></details>
+<p>Без Telegram клиента можно записать вручную. Напомните о встрече сами по телефону.</p></div>
 <div class="pair"><div><b>Вы в CRM</b><a class="phone" href="img/app/chat.jpg" aria-label="Увеличить экран — Сообщение Анны в CRM"><img width="390" height="810" src="img/app/chat.webp" alt="Сообщение Анны в CRM" loading="lazy"></a></div>
 <div><b>Клиент в Telegram</b><div class="example"><strong>Студия «Лето»</strong><small>Пример диалога</small><p>Здравствуйте! Можно записаться на стрижку в пятницу?</p><p>Свободно в 15:00 и 16:30. Когда удобнее?</p><p>В 15:00, спасибо!</p><p>Записали вас на пятницу, 15:00.</p></div></div></div>
 </div></section>
@@ -428,12 +430,20 @@
 <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg><h3><a href="guide.html#s10">Чеки и налоги ↗</a></h3><p>Настройте напоминания. Чеки вы выставляете сами в своём налоговом сервисе.</p></article>
 <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9m6 11V4m6 16v-7m5 7H2"/></svg><h3><a href="guide.html#s12">Итоги работы ↗</a></h3><p>Сравните доход по услугам, расходы и средний чек за разные периоды.</p></article>
 </div></div></section>
-<section id="how"><div class="wrap split"><div><h2>Как начать работу</h2><ol>
-<li>На телефоне и компьютере используйте один аккаунт Telegram. Откройте бота и нажмите «Старт», затем «Открыть CRM».</li>
-<li>Укажите название бизнеса, вид деятельности и страну. Проверьте часовой пояс и настройки работы.</li>
-<li>Добавьте первую запись, заказ или бронь. Если уже есть база клиентов, перенесите её из CSV.</li></ol><a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Открыть в Telegram</a></div>
-<div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><h3>Ваши данные под вашим контролем</h3><p>Войти в CRM может только владелец через свой аккаунт Telegram. Для пробного периода карта не нужна.</p><p>Выгружайте клиентов, оплаты и расходы в CSV. После окончания подписки история доступна для просмотра. Удаление аккаунта можно отменить в течение 7 дней.</p>
-<a href="guide.html#s14">Выгрузка и удаление данных</a> · <a href="privacy.html">Конфиденциальность</a></div></div></section>
+<section id="how"><div class="wrap split"><div><h2>Как начать работу</h2>
+<div id="start-modes" role="group" aria-label="Начало работы" hidden>
+<button aria-controls="new-start">С нуля</button><button aria-controls="import-start">Есть клиенты</button></div>
+<ol id="new-start">
+<li>Откройте бота в Telegram. Нажмите «Старт», затем «Открыть CRM».</li>
+<li>Выберите направление и страну. Проверьте часовой пояс бизнеса.</li>
+<li><div>Добавьте запись, заказ или бронь.<br><a id="first-guide" href="guide.html#s1">Быстрый старт →</a></div></li></ol>
+<ol id="import-start">
+<li><div>Сохраните таблицу клиентов как CSV. Сверьте заголовки и удалите пример из файла.<br><a href="customers.csv" download>Скачать образец CSV</a></div></li>
+<li>После настройки бизнеса откройте «Ещё → Настройки → Импорт и выгрузка».</li>
+<li><div>Загрузите файл и проверьте строки перед импортом.<br><a href="guide.html#guide-import">Как перенести клиентов →</a></div></li></ol>
+<a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot">Открыть в Telegram</a></div>
+<div class="trust"><h3>Кто видит данные?</h3><p>Доступ есть только у владельца через его Telegram. Общего входа для сотрудников нет.</p><p>Клиентов, оплаты и расходы можно выгрузить в CSV. После окончания доступа история останется для просмотра.</p>
+<a href="guide.html#s14">Данные и удаление аккаунта</a> · <a href="privacy.html">Конфиденциальность</a></div></div></section>
 <section id="countries" aria-labelledby="countries-title">
   <div class="wrap">
     <div>
@@ -458,23 +468,21 @@
   </div>
 </section>
 <section id="price" class="light"><div class="wrap"><h2>Сколько стоит SoloGram?</h2>
-<p>Все функции входят в подписку. Заказы клиенты оплачивают вам привычным способом. Звёзды Telegram нужны только для оплаты SoloGram.</p>
+<p>Все функции включены. Stars нужны только для подписки. Клиенты платят напрямую вам.</p>
 <div class="grid">
-<article class="trial"><h3>Пробный период</h3><strong>7 дней</strong>Бесплатно, без карты и автоматических списаний.</article>
-<article><h3>На 30 дней</h3><strong>400 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>С автопродлением. Дата следующего списания видна в подписках Telegram. Продление можно отключить.</article>
-<article><h3>На 365 дней</h3><strong>4 000 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>Один платёж без продления.<b>Экономия 800 ★</b>12 платежей по 400&nbsp;★ обойдутся в 4&nbsp;800&nbsp;★.</article>
+<article class="trial"><h3>Пробный период</h3><strong>7 дней</strong>Без карты и списаний. Затем ещё 2 дня на оплату с полным доступом.</article>
+<article><h3>На 30 дней</h3><strong>400 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>С автопродлением. Дата списания видна в Telegram.</article>
+<article><h3>На 365 дней</h3><strong>4 000 <img class="star" src="img/star.svg" alt="Stars" width="42" height="42"></strong>Один платёж без продления.<b>Экономия 800 ★</b>По сравнению с 12 платежами по 400&nbsp;★.</article>
 </div>
-<div class="pay-steps"><h3>Как оформить подписку</h3>
-<ol><li>Проверьте баланс звёзд в Telegram.</li><li>Выберите срок в SoloGram.</li><li>Подтвердите оплату в Telegram.</li></ol>
-<a href="stars.html">Как купить звёзды и проверить оплату →</a></div>
-<details><summary>Где купить Stars и сколько они стоят?</summary><p>Stars — звёзды Telegram для оплаты цифровых услуг. Купить их можно в самом Telegram. Звёзды также предлагают сторонние площадки цифровых товаров. Перед покупкой проверьте продавца, аккаунт получателя и итоговую сумму. Цена в вашей валюте может отличаться в зависимости от региона, местных налогов, комиссии и курса конвертации. SoloGram не продаёт звёзды. <a href="https://telegram.org/tos/stars">Условия Telegram Stars</a>.</p></details>
-<details><summary>Как отключить продление или получить помощь?</summary><p>В боте отправьте /cancel или откройте «Настройки → Telegram Stars → Подписки» в Telegram. Доступ сохранится до конца оплаченного периода. По вопросам оплаты подписки и возврата отправьте /paysupport.</p></details>
-<p><b>Данные сохранятся.</b> Без продления вы сможете просматривать историю, а сообщения клиентов продолжат поступать. <a href="guide.html#s2">Подробнее о режиме просмотра</a></p>
+<details><summary>Как узнать цену Stars в своей валюте?</summary><p>В Telegram откройте покупку звёзд и проверьте итоговую стоимость до подтверждения. Цена зависит от региона и способа покупки. Выберите срок в SoloGram и подтвердите оплату в Telegram.</p>
+<a href="stars.html">Как купить звёзды и проверить оплату →</a></details>
+<details><summary>Как отключить продление или вернуть Stars?</summary><p>Отправьте боту /cancel или откройте «Настройки → Telegram Stars → Подписки». При отключении продления доступ сохранится до конца оплаченного срока. Для возврата напишите /paysupport.</p></details>
+<p>Без подписки история останется доступна для просмотра. <a href="guide.html#guide-unpaid">Что будет с данными →</a></p>
 <a class="cta" href="https://t.me/sologram_crm_bot?start=site" data-goal="open_bot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3q2-1 1.6 1.5l-3.3 16q-.3 1.7-2 1L11 17q-1-.8 0-1.6l7-7q.5-.6-.3-.3L8 14.5q-.7.4-1.6.1L2 13q-2-.9 0-2"/></svg>Попробовать бесплатно</a></div></section>
 <section id="faq"><div class="wrap"><aside><h2>Частые вопросы</h2>
-<div id="faq-search" hidden><label for="faq-query">Поиск по вопросам и ответам</label>
-<input id="faq-query" class="ym-disable-keys" type="search" autocomplete="off" placeholder="Например, оплата или CSV">
-<div role="status"></div></div><div class="help"><p>Не нашли ответ? Расскажите, чем занимаетесь. Поможем разобраться, подойдёт ли вам SoloGram.</p><a class="support" href="contacts.html">Написать в поддержку</a><a href="guide.html">Руководство →</a></div></aside><div>
+<div id="faq-search" hidden><label for="faq-query">Поиск по ответам, тарифам и руководству</label>
+<input id="faq-query" class="ym-disable-keys" type="search" autocomplete="off" placeholder="Например, цена или самозапись" maxlength="96">
+<div role="status"></div></div><div class="help"><p>Остались вопросы?</p><a class="support" href="https://t.me/AuthMatrix" rel="noopener">Написать в поддержку</a><a href="contacts.html">Выбрать тему →</a></div></aside><div>
 <details><summary>Нужен ли Telegram Premium?</summary><p>Для работы через бота достаточно обычного аккаунта Telegram. Premium нужен для подключения Telegram Business, если вы хотите отвечать из CRM в личных чатах.</p></details>
 <details><summary>Что нужно установить мне и клиенту?</summary><p>Достаточно Telegram на телефоне или компьютере. Откройте бота и нажмите «Открыть CRM». Клиент пишет по вашей ссылке. Ему не нужна учётная запись в SoloGram.</p></details>
 <details><summary>Можно работать без онлайн-записи?</summary><p>Да. Вносите визиты вручную, принимайте заказы или ведите аренду. Самостоятельную запись клиентов можно включить позже.</p></details>
