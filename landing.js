@@ -222,6 +222,13 @@ markSection();
 const searchBox = find("#faq-search");
 const query = find("#faq-query");
 const questions = Array.from(document.querySelectorAll("#faq details"));
+// Keep all highlighted fragments in one flex item beside the disclosure icon.
+for (const row of questions) {
+  const title = row.querySelector("summary");
+  const label = document.createElement("span");
+  label.append(...title.childNodes);
+  title.append(label);
+}
 const normalize = text => text.toLowerCase().replaceAll("ё", "е");
 function answers(phrase) {
   if (/рассроч|по частям/.test(phrase)) return [["guide.html#guide-advance","Как учесть несколько платежей по заказу"]];
@@ -282,6 +289,12 @@ function searchFaq() {
     const more = document.createElement("a");
     more.href = "guide.html#lookup";
     more.textContent = "Поискать в руководстве →";
+    more.onclick = event => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+      try {
+        sessionStorage.setItem("sg_lookup", JSON.stringify({text:query.value.trim(), at:Date.now()}));
+      } catch { /* The guide also works with storage disabled. */ }
+    };
     related.append(more);
   }
   if (!total) for (const term of ["Цена","Импорт","Самозапись"]) {
@@ -313,6 +326,19 @@ function recommend() {
   suggestions.replaceChildren();
   const selected = picker.querySelectorAll("input:checked");
   picker.querySelector("button").hidden = !selected.length;
+  const legend = picker.querySelector("legend");
+  legend.textContent = "Отметьте свои задачи";
+  if (selected.length) {
+    const jump = document.createElement("a");
+    jump.href = "#suggestions";
+    jump.textContent = "Выбрано " + selected.length + " · К шагам ↓";
+    jump.onclick = event => {
+      event.preventDefault();
+      suggestions.scrollIntoView({block:"start"});
+      suggestions.querySelector("a")?.focus({preventScroll:true});
+    };
+    legend.replaceChildren(jump);
+  }
   const steps = {
     s11:"Добавьте клиента или перенесите базу",
     "start-appointment":"Добавьте услугу и настройте расписание",

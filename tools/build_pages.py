@@ -161,7 +161,7 @@ def page(slug, title, description, body, back, label):
 {body}
 </main>
 <footer><div class="wrap">
-<a href="guide.html">Руководство</a><a href="updates.html">Что нового</a><a href="contacts.html">Поддержка</a>
+<a href="guide.html">Руководство</a><a href="updates.html">Что нового</a><a href="contacts.html{'?topic=stars' if path == 'stars.html' else ''}">Поддержка</a>
 <a href="privacy.html">Конфиденциальность</a>
 <a href="#" onclick="return window.sgCookieSettings &amp;&amp; window.sgCookieSettings()">Настройки cookies</a>
 </div></footer>
@@ -283,7 +283,7 @@ def build():
 <div class="calc-actions">
 <button type="button" class="use-sum" hidden>Демо с моими суммами</button>
 <button type="button" class="copy-sum">Скопировать расчёт</button>
-<button type="button" class="reset-sum">Сбросить</button>
+<button type="button" class="reset-sum">Вернуть пример</button>
 </div><small>Расчёт на этом устройстве. Заказ в CRM не создаётся.</small>
 </details>
 <a href="for-{case}.html?country={code}">Открыть учебный пример в {currency} →</a></div>
@@ -317,7 +317,7 @@ def build():
 <p>В SoloGram откройте «Ещё → Настройки → Подписка на CRM» или отправьте боту <code>/subscribe</code>. Выберите период и ознакомьтесь с условиями. Проверьте сумму в Telegram до оплаты и срок доступа в CRM после подтверждения.</p>
 <h2>Помощь с оплатой</h2>
 <details><summary>Stars списались, а срок не изменился</summary>
-<p>Не повторяйте оплату сразу. Проверьте срок в разделе «Подписка на CRM». Если он не изменился, отправьте боту SoloGram <code>/paysupport</code>.</p></details>
+<p>Не повторяйте оплату сразу. Проверьте срок в разделе «Подписка на CRM». Если он не изменился, отправьте боту SoloGram <code>/paysupport</code>. <a href="contacts.html?topic=debit">Помощь со списанием →</a></p></details>
 <details><summary>Не хватает Stars</summary>
 <p>Сравните баланс со стоимостью выбранного периода. Пополните баланс нужного аккаунта и вернитесь к оплате подписки. Покупка звёзд сама по себе не активирует SoloGram.</p></details>
 <details><summary>Как перейти с месяца на год?</summary>
@@ -325,7 +325,7 @@ def build():
 <details><summary>Как отключить автопродление?</summary>
 <p>Нажмите кнопку на экране подписки, отправьте боту <code>/cancel</code> или откройте «Настройки → Telegram Stars → Подписки» в Telegram. Доступ сохранится до конца оплаченного срока.</p></details>
 <details><summary>Не вижу купленные звёзды</summary>
-<p>Сверьте аккаунт получателя и баланс в Telegram. Если сами звёзды не зачислены, обратитесь в сервис, через который вы их купили.</p></details>
+<p>Сверьте аккаунт получателя и баланс в Telegram. Если сами звёзды не зачислены, обратитесь в сервис, через который вы их купили. <a href="contacts.html?topic=credit">Что проверить перед обращением →</a></p></details>
 <p><a href="guide.html#s2">Условия подписки и возвраты →</a></p>
 <script src="stars.js"></script>
 """, "price", "Тарифы SoloGram"))
