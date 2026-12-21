@@ -144,6 +144,7 @@ body:has(.sg-cookie) #back-top,body:has(dialog[open]) #back-top{display:none}
 }
 #who .related,#screens .slide a:not(.phone),#first-guide,.faq-links a,#suggestions a{text-wrap:pretty}
 #suggestions p{line-height:1.5}
+.csv-fields{font-size:.92em;font-weight:600;white-space:normal}
 #suggestions a{font-weight:600}
 [data-theme=dark] .fine,[data-theme=dark] #case-selection,[data-theme=dark] #picker legend{color:#c6d9f4}
 @media(prefers-reduced-motion:no-preference){

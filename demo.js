@@ -69,20 +69,18 @@
     (restored ? restored.country : params.has("demo") ? null : load("sg_country"));
   let country = Object.hasOwn(countries, code) ? countries[code] : null;
   let last = load("sg_demo");
+  const preferred = restored?.calculation || load("sg_case");
+  const calculation = Object.hasOwn(cases, preferred) ? preferred : country?.primary;
   const shared = Object.hasOwn(cases, params.get("demo"));
-  if (country && params.has("country") && !shared && !restored) {
-    save("sg_country", code);
-    save("sg_case", country.primary);
-    last = null;
-    save("sg_demo", null);
-  }
+  // A country supplies currency and prices, never a new business preference.
+  if (country && params.has("country") && !shared && !restored) save("sg_country", code);
   function example(key) {
     const base = cases[key];
     if (!country) return base;
     const value = country.prices[key];
     const format = n => n.toLocaleString("ru-RU") + " " + country.unit;
     const result = {...base, amount:format(value), partial:true};
-    if (country.primary === key) result.advance = country.paid;
+    result.advance = country.primary === key ? country.paid : Math.floor(value / 2);
     if (base.amounts) {
       const second = key === "repair" ? Math.round(value / 4) :
         key === "rent" ? value * 3 / 2 : Math.round(value * 6 / 5);
@@ -94,6 +92,10 @@
       result.next = "Комплект выдан. Залог " + result.deposit + " учтён отдельно";
     }
     return result;
+  }
+  if (calculator && calculation !== country.primary) {
+    const selected = example(calculation);
+    calculator.setExample(calculation, selected.item, country.prices[calculation], selected.advance);
   }
   const notice = document.createElement("div");
   notice.className = "demo-country";
@@ -145,7 +147,10 @@
   }
   function keepProgress() {
     const progress = {key:current, country:country ? code : null, step, choice, paid:String(paid), changed};
-    if (custom) progress.amounts = [String(custom.total), String(custom.paid)];
+    if (custom) {
+      progress.calculation = custom.key;
+      progress.amounts = [String(custom.total), String(custom.paid)];
+    }
     history.replaceState({...history.state, progress}, "");
   }
   function leave() {
@@ -161,6 +166,18 @@
     screen.append(node);
     return node;
   }
+  const instructions = {
+    beauty:["start-appointment","Как записать клиента"],
+    lessons:["guide-group","Как добавить участника в группу"],
+    repair:["guide-quote","Как согласовать смету ремонта"],
+    sales:["start-order","Как оформить заказ с товарами"],
+    rent:["guide-return","Как оформить прокат комплекта"],
+    freelance:["start-quote","Как отправить смету"],
+    photo:["guide-appointment","Как записать на съёмку"],
+    cakes:["guide-handover","Как оформить выдачу или доставку"],
+    consulting:["start-appointment","Как записать на консультацию"],
+    custom:["start-order","Как оформить заказ"],
+  };
   function show(n, restoring = false) {
     step = n;
     if (!step) { choice = 0; paid = 0; }
@@ -168,6 +185,7 @@
     current = key;
     const c = example(key);
     const own = custom && custom.key === key;
+    const deposit = (own ? "Залог в примере — " : "Залог ") + (c.deposit || "100 ₾");
     panel.classList.toggle("personal", Boolean(own));
     panel.classList.toggle("ym-hide-content", Boolean(own));
     panel.querySelector(".share-note").textContent = "";
@@ -185,7 +203,7 @@
     progress.value = n + 1;
     panel.querySelector(".demo-back").disabled = n === 0;
     panel.querySelector(".step").textContent = (n + 1) + " из 5 · " + labels[n];
-    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? c.next : !paid ? "Ожидаем оплату" : paid < price ? "Предоплата отмечена" : c.summary);
+    const heading = add("h3", n === 0 ? "Анна" : n === 1 ? c.question : n === 2 ? c.item : n === 3 ? (key === "rent" && own ? "Комплект выдан. " + deposit : c.next) : !paid ? "Ожидаем оплату" : paid < price ? "Предоплата отмечена" : c.summary);
     heading.tabIndex = -1;
     if (n === 0) {
       heading.className = "demo-client";
@@ -203,7 +221,7 @@
       const selected = c.options[choice];
       add("p", c.amounts ? selected.split(" · ")[0] : selected);
       if (key === "sales" && !own) add("p", "2 набора × " + money(price / 2)).className = "item-line";
-      if (key === "rent") add("p", "2 камеры · 1 штатив · залог " + (c.deposit || "100 ₾") + " отдельно").className = "item-line";
+      if (key === "rent") add("p", "2 камеры · 1 штатив · " + deposit + " отдельно").className = "item-line";
       if (!own && key === "freelance" && choice) add("p", "Логотип " + c.amount + " + визитки " + money(price - parseInt(c.amount.replace(/\s/g, ""),10))).className = "item-line";
       add("strong", "Итого " + total);
       add("button", c.confirm, () => show(3));
@@ -227,13 +245,14 @@
       add("strong", "Поступило " + money(paid));
       const balance = add("p", paid === price ? "Оплачено полностью" : "Осталось получить " + money(price - paid));
       balance.className = "balance " + (paid === price ? "settled" : "pending");
-      const lesson = key === "rent" ? "Залог " + (c.deposit || "100 ₾") + " отдельно. Примите комплект и отметьте возврат залога." :
+      const lesson = key === "rent" ? deposit + (own ? ". В стоимость аренды не входит." : " отдельно. Примите комплект и отметьте возврат залога.") :
         !paid ? "Оплату можно отметить позже, когда деньги поступят." : paid !== price ? "Вы отметили предоплату. Остаток будет виден в заказе." :
         c.calendar ? "Вы выбрали время и отметили оплату визита." :
         key === "lessons" ? "Вы добавили ученика и отметили оплату занятия." :
         "Вы согласовали заказ и отметили оплату. В CRM он сохранится в истории клиента.";
       add("p", lesson).className = "takeaway";
-      add("a", "Как повторить в CRM →").href = "guide.html#" + guides[key];
+      const [anchor, label] = instructions[key];
+      add("a", label + " →").href = "guide.html#" + anchor;
       const launch = add("a", "Начать в Telegram");
       launch.href = "https://t.me/sologram_crm_bot?start=site";
       launch.dataset.goal = "open_bot";
@@ -267,7 +286,7 @@
       changed = saved.changed;
       if (saved.amounts && calculator) {
         const values = calculator.restoreAmounts(...saved.amounts);
-        custom = {...values, key:country.primary};
+        custom = {...values, key:calculation};
       }
       paid = custom?.key === saved.key ? BigInt(saved.paid) : Number(saved.paid);
       show(saved.step, true);
@@ -290,8 +309,8 @@
     use.onclick = () => {
       const values = calculator.readAmounts();
       if (!values) return;
-      custom = {...values, key:country.primary};
-      start(country.primary);
+      custom = {...values, key:calculation};
+      start(calculation);
     };
   }
   const share = panel.querySelector(".demo-share");

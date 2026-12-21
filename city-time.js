@@ -22,21 +22,44 @@
     const cents = amount % 100n;
     return units + (cents ? "," + String(cents).padStart(2, "0") : "") + "\u00a0" + unit;
   }
+  function explain(input, message) {
+    const error = document.getElementById(input.getAttribute("aria-describedby"));
+    error.hidden = !message;
+    error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+  }
   function calculate() {
     const a = minor(total);
     const b = minor(paid);
     const valid = a !== null && b !== null && a > 0n && b <= a;
     copy.textContent = "Скопировать расчёт";
     copy.disabled = box.querySelector(".use-sum").disabled = !valid;
-    if (a === null || b === null || a === 0n) {
-      output.textContent = "Укажите стоимость больше нуля и предоплату от нуля в " + currency + ". Допустимы две цифры после запятой.";
-    } else if (b > a) {
-      output.textContent = "Предоплата больше суммы заказа. Проверьте обе суммы.";
-    } else {
-      output.textContent = a === b ? "Оплачено полностью" : "Осталось получить " + money(a-b);
-      return {total:a, paid:b, money};
-    }
+    explain(total, a === null ? "Введите сумму в " + currency + ", до двух цифр после запятой." :
+      a === 0n ? "Сумма заказа должна быть больше нуля." : "");
+    explain(paid, !paid.value.trim() ? "Введите сумму или выберите «Без предоплаты»." :
+      b === null ? "Укажите предоплату от нуля, до двух цифр после запятой." :
+      a !== null && a > 0n && b > a ? "Предоплата больше суммы заказа." : "");
+    output.hidden = !valid;
+    output.textContent = "";
+    if (!valid) return;
+    output.textContent = a === b ? "Оплачено полностью" : "Осталось получить " + money(a-b);
+    return {total:a, paid:b, money};
   }
+  box.querySelector(".no-advance").onclick = () => {
+    paid.value = "0";
+    calculate();
+  };
+  box.setExample = (key, name, amount, advance) => {
+    const card = box.closest(".card");
+    const title = card.querySelector(".currency-title h2");
+    title.textContent = name + " · " + document.getElementById("city-name").textContent;
+    const amounts = [amount, advance, amount - advance];
+    card.querySelectorAll("dl dd").forEach((dd, i) => { dd.textContent = money(BigInt(amounts[i]) * 100n); });
+    total.defaultValue = String(amount);
+    paid.defaultValue = String(advance);
+    card.querySelector("a").href = "for-" + key + ".html?country=" + box.dataset.code;
+    calculate();
+  };
   box.readAmounts = calculate;
   box.restoreAmounts = (amount, advance) => {
     total.value = money(BigInt(amount));
@@ -87,8 +110,8 @@
     panel.querySelector(".city").textContent = city.format(now);
     panel.querySelector(".device").textContent = local.format(now);
   }
-  function wallTime(ms) {
-    const parts = Object.fromEntries(clock.formatToParts(ms).map(part => [part.type,part.value]));
+  function wallTime(ms, formatter = clock) {
+    const parts = Object.fromEntries(formatter.formatToParts(ms).map(part => [part.type,part.value]));
     return Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute);
   }
   function compare() {
@@ -102,9 +125,12 @@
     const year = new Date(wall).getUTCFullYear();
     const timeZone = effectiveZone(zone, year);
     const atMeeting = new Intl.DateTimeFormat("ru-RU", {timeZone, day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit", timeZoneName:"longOffset"});
-    const onDevice = format(effectiveZone(deviceZone,year));
-    clock = new Intl.DateTimeFormat("en-GB", {timeZone, year:"numeric",month:"numeric",day:"numeric",
-      hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const device = effectiveZone(deviceZone,year);
+    const onDevice = format(device);
+    const makeClock = zone => new Intl.DateTimeFormat("en-GB", {timeZone:zone, year:"numeric",month:"numeric",
+      day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    clock = makeClock(timeZone);
+    const deviceClock = makeClock(device);
     const day = 86400000;
     const candidates = new Set([wall-day,wall,wall+day].map(t => wall - (wallTime(t)-t)));
     const times = [...candidates].filter(t => wallTime(t) === wall).sort((a,b) => a-b);
@@ -118,8 +144,11 @@
       const row = document.createElement("span");
       row.className = "moment";
       const when = name + " · " + atMeeting.format(ms);
-      const device = document.createElement("small");
-      device.textContent = "На вашем устройстве · " + onDevice.format(ms);
+      const localTime = document.createElement("small");
+      const here = wallTime(ms, deviceClock);
+      const shift = Math.floor(here / day) - Math.floor(wall / day);
+      const note = shift === 1 ? "На день позже" : shift === -1 ? "На день раньше" : "На вашем устройстве";
+      localTime.textContent = here === wall ? "У вас то же время" : note + " · " + onDevice.format(ms);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "copy-command";
@@ -133,7 +162,7 @@
           setTimeout(() => { button.textContent = "Скопировать время"; }, 1800);
         } catch { window.prompt("Скопируйте время встречи", message); }
       };
-      row.append(when, device, button);
+      row.append(when, localTime, button);
       result.append(row);
     }
   }

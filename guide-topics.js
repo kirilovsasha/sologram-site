@@ -4,15 +4,28 @@ function findGuideTopics(text) {
     const topics = [
       [null, "guide-delete-customer", "Удалить данные одного клиента"],
       [null, "guide-delete-account", "Удалить весь аккаунт владельца"],
+      [/объедин.*(?:клиент|карточк)|дубл.*клиент/, "guide-merge", "Объединить карточки одного клиента"],
+      [/(?:добав|созда|загруз|внес).*(?:услуг|товар)|(?:измен|помен|установ|задать|исправ).*(?:цен|стоимост)|цен.*(?:товар|услуг)|каталог/, "guide-catalog", "Добавить услугу или товар, изменить цену"],
+      [/выходн|отпуск|график работы|рабоч.*час/, "guide-hours", "Рабочие часы, выходные и отпуск"],
+      [/офлайн|без интернет|нет кнопки|открыть crm|запустить crm/, "guide-open", "Вход в CRM через Telegram и подключение к интернету"],
+      [/перейти на год|годов.*подпис|переход на год/, "guide-year", "Перейти на годовую подписку"],
+      [/обновить валют|(?:помен|измен|добав|смен).*валют/, "guide-profile", "Валюты бизнеса"],
+      [/доход|прибыл|выручк|аналитик|сводк/, "guide-summary", "Посмотреть доход в сводке"],
+      [/напом.*(?:долг|оплат)|долг.*напом/, "guide-due", "Напомнить об оплате заказа"],
+      [/повтор.*заказ/, "guide-repeat-order", "Повторить заказ"],
+      [/повтор.*(?:запис|визит)|серия.*запис/, "guide-series", "Повторять запись по расписанию"],
+      [/отключ.*(?:запис|самозапис)|нет свободн|не видит.*(?:врем|окн|мест)|что увидит клиент/, "guide-booking-link", "Онлайн-запись, доступное время и ссылка для записи"],
+      [/ссылк.*оплат|оплат.*ссылк|реквизит|выставить счет/, "guide-requisites", "Как передать клиенту реквизиты для оплаты"],
+      [null, "guide-message-link", "Поделиться ссылкой для сообщений"],
       [/залог/, "guide-deposits", "Как вернуть залог"],
-      [/возврат.*(?:оборуд|комплект|техник)|вернуть.*(?:оборуд|комплект|техник)/, "guide-return", "Как вернуть оборудование"],
-      [/возврат.*(?:клиент|заказ|денег)|вернуть.*(?:клиент|деньг)|отмен.*оплат/, "guide-refund", "Возврат оплаты клиенту"],
-      [/возврат|вернуть|refund|paysupport/, "guide-stars-refund", "Возврат Stars за подписку · /paysupport"],
+      [null, "guide-return", "Как вернуть оборудование"],
+      [/отмен.*заказ|отмен.*оплат(?!.*подпис)|удал.*заказ/, "guide-refund", "Отмена заказа или возврат оплаты клиенту"],
+      [null, "guide-stars-refund", "Возврат Stars за подписку · /paysupport"],
       [/отмен.*подпис|отключ.*подпис|(?:отключ|отмен|убра).*продлен|автопродлен|отпис|cancel/, "guide-cancel-renewal", "Как отключить автопродление · /cancel"],
       [/команд.*бот|бот.*команд|^команды$/, "s15", "Команды бота"],
       [/сотрудник|команд|общий доступ|совместн|team/, "guide-access", "Доступ к CRM есть только у владельца"],
       [/свободн.*(?:врем|окн)|^время$|расписани|календар/, "s6", "Календарь и свободные окна"],
-      [/групп/, "guide-group", "Групповые занятия и перенос группы"],
+      [/групп|записать на курс|записать двух клиент/, "guide-group", "Групповые занятия и перенос группы"],
       [/перен(?:ос|ес).*?(?:запис|визит|встреч)|отмен.*(?:запис|визит|встреч)|^перенос$/, "guide-move", "Перенос и отмена записи"],
       [/не приш|неявк|пропуст.*визит/, "guide-checkout", "Как отметить, что клиент не пришёл"],
       [/напом.*без (?:телег|telegram)/, "guide-reminder", "Как напомнить о визите без Telegram"],
@@ -20,7 +33,7 @@ function findGuideTopics(text) {
       [/без (?:телег|telegram)|вручную|без бот/, "guide-manual", "Как добавить клиента без Telegram"],
       [/выгруз|экспорт|export|забрать данн|скачать.*(?:таблиц|excel|csv)/, "guide-export", "Выгрузка клиентов, оплат и расходов"],
       [/эксел|эксэл|excel|импорт|перен(?:ос|ес).*?(?:баз|клиент|таблиц)|загруз.*клиент|^csv$/, "guide-import", "Перенос базы из Excel через CSV"],
-      [/стран|переезд|часов.*пояс/, "guide-change-business", "Смена страны или часового пояса"],
+      [/стран|переезд|часов.*пояс|закрыть бизнес/, "guide-change-business", "Смена страны, времени или закрытие бизнеса"],
       [/самозапис|онлайн[ -]?запис|запис.*сам|записаться|booking/, "s7", "Как включить самостоятельную запись клиентов"],
       [/записа.*клиент|^запис[ьи]$/, "start-appointment", "Записать клиента вручную"],
       [/прокат|аренд|брон/, "guide-rental", "Аренда, прокат и бронирование"],
@@ -42,18 +55,33 @@ function findGuideTopics(text) {
     const choose = (...ids) => ids.map(id => topics.find(topic => topic[1] === id));
     if (/удал(?:и|я|ен)|стереть|стира|очист|закрыть аккаунт/.test(query)) {
       if (/клиент|контакт|карточк/.test(query)) return choose("guide-delete-customer");
-      if (/аккаунт|профиль бизнеса|закрыть бизнес|все данн/.test(query)) return choose("guide-delete-account");
+      if (/бизнес/.test(query) && !/аккаунт/.test(query)) return choose("guide-change-business");
+      if (/аккаунт|все данн/.test(query)) return choose("guide-delete-account");
       if (/данн|баз/.test(query)) return choose("guide-delete-customer","guide-delete-account");
     }
-    if (/возврат|вернуть|refund|paysupport/.test(query) && /подпис|stars|старс|звезд|paysupport/.test(query))
-      return choose("guide-stars-refund");
+    if (/возврат|верну|верни|refund|paysupport/.test(query)) {
+      if (/подпис|stars|старс|звезд|paysupport/.test(query)) return choose("guide-stars-refund");
+      if (/залог/.test(query)) return choose("guide-deposits");
+      if (/оборуд|комплект|техник/.test(query)) return choose("guide-return");
+      if (/клиент|заказ|денег|деньг|оплат|аванс/.test(query)) return choose("guide-refund");
+      if (/возврат|refund/.test(query)) return choose("guide-stars-refund","guide-refund","guide-deposits");
+    }
+    if (/ссылк|позвать клиента в бот/.test(query) && !/оплат|подпис|возврат/.test(query)) {
+      if (/запис|брон/.test(query)) return choose("guide-booking-link");
+      if (/чат|сообщ|перепис/.test(query)) return choose("guide-message-link");
+      if (/клиент|бизнес|бот|отправ|подел/.test(query)) return choose("guide-message-link","guide-booking-link");
+    }
+    if (/восстановить доступ|меняю телефон|перен.*другой аккаунт/.test(query)) return choose("guide-access","guide-help");
+    if (/оплатил два раза/.test(query)) return choose("guide-help","guide-refund");
+    if (/цен|стоимост/.test(query) && /подпис|stars|старс|звезд|тариф/.test(query)) return choose("s2");
+    if (/предоплат/.test(query) && /чек/.test(query)) return choose("guide-advance","s10");
     if (/оплат.*не прош|не прош.*оплат|не могу оплатить|не получил.*оплат/.test(query)) {
       if (/клиент|заказ/.test(query)) return choose("guide-record");
       if (/подпис|stars|старс|звезд/.test(query)) return choose("guide-help");
       return choose("guide-help","guide-record");
     }
     const hit = topics.find(([pattern]) => pattern?.test(query));
-    if (/^(возврат|refund)$/.test(query)) return choose("guide-stars-refund","guide-refund","guide-deposits");
+    if (query === "вернуть") return choose("guide-stars-refund","guide-refund","guide-deposits");
     if (hit && hit[1] === "guide-record" && /^оплат[ау]$/.test(query)) {
       return choose("guide-record","s2");
     }

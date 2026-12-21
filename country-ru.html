@@ -37,8 +37,11 @@
 <dt>Осталось получить</dt><dd>6 000 ₽</dd></dl>
 <details class="calculator ym-hide-content" hidden data-code="ru" data-unit="₽" data-currency="RUB">
 <summary>Рассчитать свой остаток</summary>
-<label>Сумма заказа, RUB<input inputmode="decimal" maxlength="30" value="8500" class="ym-disable-keys"></label>
-<label>Предоплата, RUB<input inputmode="decimal" maxlength="30" value="2500" class="ym-disable-keys"></label>
+<label>Сумма заказа, RUB<input inputmode="decimal" maxlength="30" value="8500" aria-describedby="total-error" class="ym-disable-keys"></label>
+<small class="sum-error" id="total-error" aria-live="polite" hidden></small>
+<div class="paid-label"><label for="paid">Предоплата, RUB</label><button type="button" class="no-advance">Без предоплаты</button></div>
+<input id="paid" inputmode="decimal" maxlength="30" value="2500" aria-describedby="paid-error" class="ym-disable-keys">
+<small class="sum-error" id="paid-error" aria-live="polite" hidden></small>
 <output aria-live="polite"></output>
 <div class="calc-actions">
 <button type="button" class="use-sum" hidden>Демо с моими суммами</button>
