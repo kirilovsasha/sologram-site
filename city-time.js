@@ -104,13 +104,17 @@
   }
   const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const local = format(effectiveZone(deviceZone, new Date().getFullYear()));
-  let city, zone, clock;
+  const makeClock = zone => new Intl.DateTimeFormat("en-GB", {timeZone:zone, year:"numeric",month:"numeric",
+    day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const localClock = makeClock(effectiveZone(deviceZone, new Date().getFullYear()));
+  let city, cityClock, zone;
   function refresh() {
     const now = new Date();
     panel.querySelector(".city").textContent = city.format(now);
-    panel.querySelector(".device").textContent = local.format(now);
+    const same = wallTime(now, cityClock) === wallTime(now, localClock);
+    panel.querySelector(".device").textContent = same ? "У вас то же время" : local.format(now);
   }
-  function wallTime(ms, formatter = clock) {
+  function wallTime(ms, formatter) {
     const parts = Object.fromEntries(formatter.formatToParts(ms).map(part => [part.type,part.value]));
     return Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute);
   }
@@ -127,13 +131,11 @@
     const atMeeting = new Intl.DateTimeFormat("ru-RU", {timeZone, day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit", timeZoneName:"longOffset"});
     const device = effectiveZone(deviceZone,year);
     const onDevice = format(device);
-    const makeClock = zone => new Intl.DateTimeFormat("en-GB", {timeZone:zone, year:"numeric",month:"numeric",
-      day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-    clock = makeClock(timeZone);
+    const clock = makeClock(timeZone);
     const deviceClock = makeClock(device);
     const day = 86400000;
-    const candidates = new Set([wall-day,wall,wall+day].map(t => wall - (wallTime(t)-t)));
-    const times = [...candidates].filter(t => wallTime(t) === wall).sort((a,b) => a-b);
+    const candidates = new Set([wall-day,wall,wall+day].map(t => wall - (wallTime(t, clock)-t)));
+    const times = [...candidates].filter(t => wallTime(t, clock) === wall).sort((a,b) => a-b);
     if (!times.length) {
       result.textContent = "При переводе часов это время пропускается. Выберите другое.";
       return;
@@ -168,7 +170,9 @@
   }
   function selectCity() {
     zone = place?.value || panel.dataset.zone;
-    city = format(effectiveZone(zone, new Date().getFullYear()));
+    const currentZone = effectiveZone(zone, new Date().getFullYear());
+    city = format(currentZone);
+    cityClock = makeClock(currentZone);
     if (place) document.getElementById("city-name").textContent = place.selectedOptions[0].textContent;
     document.getElementById("meeting-city").textContent = document.getElementById("city-name").textContent;
     refresh();

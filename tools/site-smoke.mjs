@@ -380,6 +380,7 @@ for (const engine of [chromium, webkit]) {
       ["вернуть залог","guide-deposits"],["возврат денег клиенту","guide-refund"],["как перенести запись","guide-move"],
       ["как удалить данные клиента","guide-delete-customer"],["вернуть деньги за подписку","guide-stars-refund"],
       ["остаток по абонементу","guide-lessons-left"],["выгрузка в Excel","guide-export"],
+      ["как отключить уведомления о записи","guide-notifications"],["отключить самозапись","guide-disable-booking"],
       ["возврат предоплаты","guide-refund"],["как поменять цену","guide-catalog"],
       ["как отправить ссылку клиенту","guide-message-link"],["как настроить выходные","guide-hours"],
       ["напоминания","guide-notifications"],["предоплата","guide-advance"]]) {
@@ -423,6 +424,7 @@ for (const engine of [chromium, webkit]) {
       const clock = await browser.newPage({timezoneId});
       await clock.goto(base+"country-ru.html");
       await clock.selectOption("#place","Europe/Moscow");
+      if (timezoneId === "Europe/Moscow") assert.equal(await clock.innerText(".device"),"У вас то же время");
       await clock.click(".meeting summary");
       await clock.fill(".meeting input",date);
       assert.ok((await clock.innerText(".moment small")).includes(label), timezoneId);
