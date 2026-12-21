@@ -26,10 +26,7 @@
 #demo .demo-client small{margin-left:auto;font-size:12px;font-weight:400}
 .demo-client:before,.demo-screen .success:before{content:"А";background:linear-gradient(130deg,#8556d5,#4964df);border-radius:50%;display:inline-grid;place-items:center;width:34px;height:34px;color:white;font-size:17px}
 .demo-screen .success:before{content:"✓";background:#047a69;margin-right:8px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin:4px 0 10px}
-.week b{grid-column:1/-1;text-align:left;font-size:15px;margin-bottom:6px}
-.week span{font-size:13px;border-radius:10px;background:var(--tint);padding-block:6px}
-.week span:nth-child(6){background:#095ed8;color:white}
+#demo .demo-date{font-size:15px;margin:4px 0 10px;font-weight:600}
 #demo .item-line{font-size:15px;border-bottom:1px solid #909dad70;padding-bottom:12px}
 #demo .takeaway{font-size:14px;margin:0}
 .demo-screen .start-bot{background:#0960d8;border-radius:14px;color:#fff;text-decoration:none;text-align:center;padding:12px;margin:16px 0 4px;font-weight:650}
@@ -54,7 +51,7 @@ body:has(#demo[open]){overflow:hidden}
 
 #demo{padding-top:0;scroll-padding-top:56px;overflow-wrap:anywhere}
 #demo .demo-toolbar{position:sticky;top:0;z-index:2;background:var(--tint);padding:4px 0}
-#demo .demo-toolbar b{margin-right:auto;white-space:nowrap;font-size:16px}
+#demo .demo-toolbar b{margin-right:auto;margin-left:5px;white-space:nowrap;font-size:16px}
 #demo .demo-toolbar .demo-share{color:var(--blue);display:grid;place-items:center}
 #demo .demo-share.copied svg{display:none}
 #demo .demo-share.copied:after{content:"✓";font-size:20px}

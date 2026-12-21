@@ -203,7 +203,7 @@ for (const engine of [chromium, webkit]) {
               const result = await page.innerText(".demo-screen");
               assert.ok(result.includes("Поступило") && !result.includes("NaN"),result);
               if (key === "sales") assert.match(result.replace(/\s/g," "), /29 200 ₸/);
-              if (key === "rent") assert.ok(result.includes(width === 320 ? "240 ₾" : "360 ₾"));
+              if (key === "rent") assert.ok(result.replace(/\s/g," ").includes(width === 320 ? "240 ₾" : "360 ₾"));
               assert.equal(await page.getAttribute("#demo .start-bot","href"),"https://t.me/sologram_crm_bot?start=site");
               await actions.first().click();
               assert.equal(await page.locator("#demo progress").getAttribute("value"), "1");
@@ -354,6 +354,9 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await page.locator("#picker input").first().getAttribute("value"), "start-quote");
     for (const id of ["start-appointment","guide-payment","guide-notifications"]) await page.check('#picker [value="'+id+'"]');
     assert.equal(await page.locator("#suggestions p").count(),3);
+    assert.match(await page.innerText("#picker legend"), /Выбрано 3/);
+    await page.click("#picker legend a");
+    assert.ok(await page.locator("#suggestions a").first().evaluate(a => a === document.activeElement));
     await page.locator("#suggestions a").first().click();
     await page.waitForSelector("#query");
     await page.goBack();
@@ -366,6 +369,8 @@ for (const engine of [chromium, webkit]) {
     await page.waitForSelector("#import-start");
     for (const [q,id] of [["команда бота","s15"],["оплата","guide-record"],["аренда","guide-rental"],
       ["вернуть залог","guide-deposits"],["возврат денег клиенту","guide-refund"],["как перенести запись","guide-move"],
+      ["как удалить данные клиента","guide-delete-customer"],["вернуть деньги за подписку","guide-stars-refund"],
+      ["остаток по абонементу","guide-lessons-left"],["выгрузка в Excel","guide-export"],
       ["напоминания","guide-notifications"],["предоплата","guide-advance"]]) {
       await page.fill("#faq-query",q);
       assert.equal(await page.locator(".faq-links a").first().getAttribute("href"),"guide.html#"+id);
@@ -375,8 +380,20 @@ for (const engine of [chromium, webkit]) {
     await page.goBack();
     await page.waitForSelector(".faq-links a");
     assert.equal(await page.inputValue("#faq-query"),"предоплата");
+    await page.fill("#faq-query","Excel");
+    assert.ok(await page.isVisible("#faq summary span mark"));
+    await page.fill("#faq-query","тайная фраза 715");
+    await page.click('.faq-links [href="guide.html#lookup"]');
+    await page.waitForSelector("#query");
+    await page.waitForLoadState("domcontentloaded");
+    assert.equal(await page.inputValue("#query"),"тайная фраза 715");
+    assert.equal(page.url(),base+"guide.html#lookup");
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("sg_lookup")),null);
+    await page.fill("#query","оплата не прошла");
+    assert.deepEqual(await page.locator("#matches a").evaluateAll(links=>links.slice(0,2).map(a=>a.hash)),["#guide-help","#guide-record"]);
     await page.goto(base+"guide.html#guide-help");
     await page.click(".site-bar .contents");
+    assert.equal(await page.innerText(".site-bar .contents"), "Разделы · 16");
     const active = page.locator(".guide-drawer [aria-current]");
     assert.equal(await active.getAttribute("href"),"#s16");
     assert.ok(await active.evaluate(node=>node.getBoundingClientRect().bottom<=innerHeight));
@@ -391,27 +408,66 @@ for (const engine of [chromium, webkit]) {
       await page.fill(".meeting input",date);
       assert.ok((await page.innerText(".meeting output")).includes(text),date);
     }
+    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>window.copied=text}}));
+    await page.fill(".meeting input","2027-10-31T03:30");
+    const moments = page.locator(".moment button");
+    assert.equal(await moments.count(),2);
+    for (const [i, offset] of ["+03:00","+02:00"].entries()) {
+      await moments.nth(i).click();
+      const text = await page.evaluate(()=>window.copied);
+      assert.ok(text.includes("Кишинёв") && text.includes("2027") && text.includes(offset) && !text.includes("устройстве"), text);
+    }
     await check("meeting");
     await page.goto(base+"country-tj.html");
     await page.click(".calculator summary");
     await page.locator(".calculator input").first().fill("1 950,40 сомони");
     await page.locator(".calculator input").last().fill("100 TJS");
-    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async url=>window.copied=url}}));
+    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async url=>window.copied=url}}));
     await page.click(".copy-sum");
     assert.match(await page.evaluate(()=>window.copied),/850,40/);
     await page.click(".use-sum");
     for(let i=0;i<4;i++) await page.locator(".demo-screen button").first().click();
-    assert.match(await page.innerText("#demo .pending"), /850,40 сомони/);
+    assert.match(await page.innerText("#demo .pending"), /850,40\sсомони/);
+    await page.click('.demo-screen a[href^="guide"]');
+    await page.waitForSelector("#query");
+    await page.goBack();
+    await page.waitForSelector("#demo .pending");
+    assert.equal(await page.getAttribute("#demo progress","value"),"5");
+    assert.match(await page.innerText("#demo .pending"), /850,40\sсомони/);
+    assert.ok(!page.url().includes("950"));
+    assert.match(await page.innerText("#demo .item-line"), /Замена разъёма/);
+    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async url=>window.copied=url}}));
     await page.selectOption("#demo select","rent");
     await page.click(".demo-share");
     assert.equal(await page.evaluate(()=>window.copied),base+"for-rent.html?demo=rent&country=tj");
     await closeDemo();
+    assert.equal(await page.isVisible(".card:has(.calculator) dl"),false);
     await page.click(".reset-sum");
-    assert.match(await page.innerText(".calculator output"), /450 сомони/);
+    assert.ok(await page.isVisible(".card:has(.calculator) dl"));
+    await page.click(".calculator summary");
+    assert.match(await page.innerText(".calculator output"), /450\sсомони/);
     await page.goto(base+"stars.html");
     assert.equal(await page.locator(".copy-command").count(),3);
     await page.locator("main details").evaluateAll(rows=>rows.forEach(row=>row.open=true));
     await check("Stars help");
+    for (const [topic,expected] of [["debit",/paysupport/],["credit",/сервис покупки/],["stars",/paysupport/]]) {
+      await page.locator("main details").evaluateAll(rows=>rows.forEach(row=>row.open=true));
+      await page.click('[href="contacts.html?topic='+topic+'"]');
+      await page.waitForSelector("#topic");
+      assert.match(await page.innerText("#support-hint"),expected);
+      assert.equal(await page.isVisible(".card .btn"),topic !== "credit");
+      await page.goBack();
+    }
+    await page.goto(base+"for-sales.html?country=kz");
+    await page.waitForSelector(".demo-country");
+    await page.goto(base+"for-rent.html?demo=rent&country=ge");
+    for (let i=0;i<4;i++) await page.locator(".demo-screen button").first().click();
+    assert.match(await page.innerText("#demo .takeaway"), /Залог 100\s₾/);
+    assert.match(await page.innerText("#demo .pending"), /160\s₾/);
+    assert.doesNotMatch(await page.innerText("#demo .item-line"), /240/);
+    await closeDemo();
+    await page.goto(base);
+    assert.match(await page.innerText("#case-selection"), /Казахстан.*Продажи/);
     console.log("PASS", engine.name(), "return navigation, shared search, calculator and time zones");
     // Continue each country example without mixing its currency or deposit.
     for (const code of ["by","ru","kz","uz","kg","tj","am","az","md","ge"]) {
@@ -511,7 +567,7 @@ for (const engine of [chromium, webkit]) {
     await page.clock.install({time:new Date(2026,11,30,12)});
     await page.click(".preview");
     await page.locator(".demo-screen button").first().click();
-    assert.match(await page.textContent(".week b"), /1 января 2027/);
+    assert.match(await page.textContent(".demo-date"), /1 января 2027/);
     await closeDemo();
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 844 });

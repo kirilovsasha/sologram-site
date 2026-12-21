@@ -79,6 +79,10 @@ header .theme-toggle{margin-right:auto}
 .card label{display:block;width:100%;font-size:15px;font-weight:600}
 #topic,#city-time select,.calculator input{display:block;width:100%;min-height:46px;font:400 16px/1.4 var(--body);background:var(--ink);border:1px solid #829bb6;padding:10px 12px;border-radius:12px;color:var(--sky);margin:5px 0 12px}
 .calculator{width:100%}
+.card:has(.calculator[open]) > :is(p,dl,a){display:none}
+.meeting .moment{display:block;padding:10px 0}
+.meeting .moment+.moment{border-top:1px solid var(--line)}
+.meeting .moment small{display:block;color:var(--mist);font-weight:400;margin:4px 0 8px}
 .calculator output,.calculator small{display:block;margin-bottom:12px}
 .calculator output{font-weight:700}
 .calculator small{color:var(--mist)}

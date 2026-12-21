@@ -20,7 +20,7 @@
   function money(amount) {
     const units = (amount / 100n).toLocaleString("ru-RU");
     const cents = amount % 100n;
-    return units + (cents ? "," + String(cents).padStart(2, "0") : "") + " " + unit;
+    return units + (cents ? "," + String(cents).padStart(2, "0") : "") + "\u00a0" + unit;
   }
   function calculate() {
     const a = minor(total);
@@ -38,11 +38,19 @@
     }
   }
   box.readAmounts = calculate;
+  box.restoreAmounts = (amount, advance) => {
+    total.value = money(BigInt(amount));
+    paid.value = money(BigInt(advance));
+    box.open = true;
+    return calculate();
+  };
   box.addEventListener("input", calculate);
   box.querySelector(".reset-sum").onclick = () => {
     total.value = total.defaultValue;
     paid.value = paid.defaultValue;
     calculate();
+    box.open = false;
+    box.querySelector("summary").focus({preventScroll:true});
   };
   copy.onclick = async () => {
     const values = calculate();
@@ -93,7 +101,7 @@
     const wall = Date.parse(field.value + "Z");
     const year = new Date(wall).getUTCFullYear();
     const timeZone = effectiveZone(zone, year);
-    const atMeeting = format(timeZone);
+    const atMeeting = new Intl.DateTimeFormat("ru-RU", {timeZone, day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit", timeZoneName:"longOffset"});
     const onDevice = format(effectiveZone(deviceZone,year));
     clock = new Intl.DateTimeFormat("en-GB", {timeZone, year:"numeric",month:"numeric",day:"numeric",
       hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
@@ -104,8 +112,30 @@
       result.textContent = "При переводе часов это время пропускается. Выберите другое.";
       return;
     }
-    result.textContent = (times.length > 1 ? "Это время встречается дважды. Уточните смещение.\n" : "") +
-      times.map(ms => atMeeting.format(ms) + "\nНа вашем устройстве · " + onDevice.format(ms)).join("\n\n");
+    if (times.length > 1) result.textContent = "Это время встречается дважды. Выберите смещение.";
+    const name = document.getElementById("meeting-city").textContent;
+    for (const ms of times) {
+      const row = document.createElement("span");
+      row.className = "moment";
+      const when = name + " · " + atMeeting.format(ms);
+      const device = document.createElement("small");
+      device.textContent = "На вашем устройстве · " + onDevice.format(ms);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-command";
+      button.textContent = "Скопировать время";
+      button.setAttribute("aria-label", "Скопировать время · " + when);
+      button.onclick = async () => {
+        const message = "Встреча · " + when;
+        try {
+          await navigator.clipboard.writeText(message);
+          button.textContent = "Скопировано";
+          setTimeout(() => { button.textContent = "Скопировать время"; }, 1800);
+        } catch { window.prompt("Скопируйте время встречи", message); }
+      };
+      row.append(when, device, button);
+      result.append(row);
+    }
   }
   function selectCity() {
     zone = place?.value || panel.dataset.zone;
