@@ -2,6 +2,8 @@
 function findGuideTopics(text) {
     const query = text.toLowerCase().replaceAll("ё","е").replace(/[?!.]+$/, "").trim();
     const topics = [
+      [null, "guide-order-item", "Убрать товар или услугу из заказа"],
+      [null, "guide-booking-advance", "Предоплата при записи через бота"],
       [null, "guide-delete-customer", "Удалить данные одного клиента"],
       [null, "guide-delete-account", "Удалить весь аккаунт владельца"],
       [/объедин.*(?:клиент|карточк)|дубл.*клиент/, "guide-merge", "Объединить карточки одного клиента"],
@@ -57,13 +59,23 @@ function findGuideTopics(text) {
     const choose = (...ids) => ids.map(id => topics.find(topic => topic[1] === id));
     if (/отключ|выключ|убрать/.test(query) && /напом|уведомлен|оповещен/.test(query))
       return choose("guide-notifications");
-    if (/удал(?:и|я|ен)|стереть|стира|очист|закрыть аккаунт/.test(query)) {
-      if (/клиент|контакт|карточк/.test(query)) return choose("guide-delete-customer");
+    if (/абонемент/.test(query) && /продлен|продлит|отмен/.test(query)) return choose("start-lessons");
+    if (/предоплат/.test(query) && /запис|брон/.test(query) && /включ|отключ|настро/.test(query))
+      return choose("guide-booking-advance");
+    if (/перен(?:ос|ес)/.test(query) && /клиент/.test(query) && /врем|другой день|дату|завтра/.test(query))
+      return choose("guide-move");
+    if (/удал(?:и|я|ен)|стереть|стира|очист|закрыть аккаунт|убрать/.test(query)) {
+      if (/заказ/.test(query) && /товар|позици|услуг/.test(query)) return choose("guide-order-item");
+      if (/запис|визит|брон/.test(query)) return choose("guide-move");
+      if (/заказ|оплат|платеж/.test(query)) return choose("guide-refund");
+      if (/данн.*клиент|карточк.*клиент|клиент.*данн|(?:удалить|удаление|удалять|стереть) клиента$/.test(query))
+        return choose("guide-delete-customer");
       if (/бизнес/.test(query) && !/аккаунт/.test(query)) return choose("guide-change-business");
       if (/аккаунт|все данн/.test(query)) return choose("guide-delete-account");
       if (/данн|баз/.test(query)) return choose("guide-delete-customer","guide-delete-account");
     }
     if (/возврат|верну|верни|refund|paysupport/.test(query)) {
+      if (/сертификат/.test(query)) return choose("guide-certificates");
       if (/подпис|stars|старс|звезд|paysupport/.test(query)) return choose("guide-stars-refund");
       if (/залог/.test(query)) return choose("guide-deposits");
       if (/оборуд|комплект|техник/.test(query)) return choose("guide-return");
