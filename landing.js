@@ -1,5 +1,6 @@
 const find = (selector) => document.querySelector(selector);
 const menu = find("#menu");
+const navigation = find("#links");
 const preferences = find("#case-selection");
 function savedCase() {
   try { return localStorage.getItem("sg_case"); } catch { return null; }
@@ -11,7 +12,7 @@ function rememberCase(key) {
   } catch { /* The selection still works in memory. */ }
 }
 function toggleMenu(open) {
-  find("#links").classList.toggle("open", open);
+  navigation.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
   markSection();
 }
@@ -19,7 +20,24 @@ menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) toggleMenu(false);
 });
+document.addEventListener("focusin", event => {
+  if (navigation.classList.contains("open") && event.target !== menu && !navigation.contains(event.target))
+    toggleMenu(false);
+});
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" && navigation.classList.contains("open")) {
+    if (event.target === menu && !event.shiftKey) {
+      event.preventDefault();
+      navigation.querySelector("a").focus();
+    } else if (event.target === navigation.firstElementChild && event.shiftKey) {
+      event.preventDefault();
+      toggleMenu(false);
+      menu.focus();
+    } else if (event.target === navigation.lastElementChild && !event.shiftKey) {
+      toggleMenu(false);
+      menu.focus();
+    } else if (event.target === menu && event.shiftKey) toggleMenu(false);
+  }
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     toggleMenu(false);
     menu.focus();
@@ -359,10 +377,17 @@ function recommend() {
       const row = document.createElement("p");
       const link = document.createElement("a");
       const booking = values.has("start-appointment") && id === "guide-payment";
-      const anchor = booking ? "s7" : id === "guide-payment" ? "guide-advance" : id;
+      const both = booking && values.has("start-order");
+      const anchor = booking ? "guide-booking-advance" : id === "guide-payment" ? "guide-advance" : id;
       link.href = "guide.html#" + anchor;
-      link.textContent = (booking ? "Задайте условия предоплаты для записи" : label) + " →";
+      link.textContent = (both ? "Условия записи" : booking ? "Задайте условия предоплаты для записи" : label) + " →";
       row.append(++order + ". ", link);
+      if (both) {
+        const orderPayment = document.createElement("a");
+        orderPayment.href = "guide.html#guide-advance";
+        orderPayment.textContent = "Оплата заказа →";
+        row.append(" · ", orderPayment);
+      }
       suggestions.append(row);
     }
     return;

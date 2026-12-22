@@ -277,8 +277,11 @@ def build():
 <dt>Осталось получить</dt><dd>{money(total-paid)}</dd></dl>
 <details class="calculator ym-hide-content" hidden data-code="{code}" data-unit="{unit}" data-currency="{currency}">
 <summary>Рассчитать свой остаток</summary>
-<label>Сумма заказа, {currency}<input inputmode="decimal" maxlength="30" value="{total}" class="ym-disable-keys"></label>
-<label>Предоплата, {currency}<input inputmode="decimal" maxlength="30" value="{paid}" class="ym-disable-keys"></label>
+<label>Сумма заказа, {currency}<input inputmode="decimal" maxlength="30" value="{total}" aria-describedby="total-error" class="ym-disable-keys"></label>
+<small class="sum-error" id="total-error" aria-live="polite" hidden></small>
+<div class="paid-label"><label for="paid">Предоплата, {currency}</label><button type="button" class="no-advance">Без предоплаты</button></div>
+<input id="paid" inputmode="decimal" maxlength="30" value="{paid}" aria-describedby="paid-error" class="ym-disable-keys">
+<small class="sum-error" id="paid-error" aria-live="polite" hidden></small>
 <output aria-live="polite"></output>
 <div class="calc-actions">
 <button type="button" class="use-sum" hidden>Демо с моими суммами</button>
