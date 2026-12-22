@@ -376,7 +376,13 @@ for (const engine of [chromium, webkit]) {
     await page.waitForSelector("#query");
     await page.goBack();
     await page.waitForSelector("#import-start");
-    for (const [q,id] of [["команда бота","s15"],["оплата","guide-record"],["аренда","guide-rental"],
+    const itemQueries = [
+      ["как добавить товар","guide-catalog"],
+      ["как добавить товар в заказ","start-order"],
+      ["как создать заказ с товарами","start-order"],
+      ["изменить цену товара в заказе","start-order"],
+    ];
+    for (const [q,id] of [...itemQueries,["команда бота","s15"],["оплата","guide-record"],["аренда","guide-rental"],
       ["вернуть залог","guide-deposits"],["возврат денег клиенту","guide-refund"],["как перенести запись","guide-move"],
       ["как удалить данные клиента","guide-delete-customer"],["вернуть деньги за подписку","guide-stars-refund"],
       ["остаток по абонементу","guide-lessons-left"],["выгрузка в Excel","guide-export"],
@@ -401,6 +407,10 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await page.inputValue("#query"),"тайная фраза 715");
     assert.equal(page.url(),base+"guide.html#lookup");
     assert.equal(await page.evaluate(()=>sessionStorage.getItem("sg_lookup")),null);
+    for (const [q,id] of itemQueries) {
+      await page.fill("#query",q);
+      assert.equal(await page.locator("#matches a").first().evaluate(a=>a.hash),"#"+id,q);
+    }
     await page.fill("#query","оплата не прошла");
     assert.deepEqual(await page.locator("#matches a").evaluateAll(links=>links.slice(0,2).map(a=>a.hash)),["#guide-help","#guide-record"]);
     await page.goto(base+"guide.html#guide-delete-customer");

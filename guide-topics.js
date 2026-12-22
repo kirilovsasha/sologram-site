@@ -84,7 +84,12 @@ function findGuideTopics(text) {
       if (/подпис|stars|старс|звезд/.test(query)) return choose("guide-help");
       return choose("guide-help","guide-record");
     }
-    const hit = topics.find(([pattern]) => pattern?.test(query));
+    const order = /заказ/.test(query);
+    const hit = topics.find(([pattern, id]) => {
+      if (order && id === "guide-catalog") return false;
+      if (order && id === "s2" && !/подпис|stars|старс|звезд|тариф/.test(query)) return false;
+      return pattern?.test(query);
+    });
     if (query === "вернуть") return choose("guide-stars-refund","guide-refund","guide-deposits");
     if (hit && hit[1] === "guide-record" && /^оплат[ау]$/.test(query)) {
       return choose("guide-record","s2");
