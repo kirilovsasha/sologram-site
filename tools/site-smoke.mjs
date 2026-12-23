@@ -381,6 +381,10 @@ for (const engine of [chromium, webkit]) {
     await page.goBack();
     await page.waitForSelector("#import-start");
     const itemQueries = [
+      ["как отменить запись по абонементу", "guide-move"],
+      ["как отменить оплату абонемента", "guide-refund"],
+      ["как вернуть деньги за отмененное занятие по абонементу", "guide-refund"],
+      ["как продлить абонемент", "start-lessons"],
       ["как удалить контакт клиента", "guide-delete-customer"],
       ["как удалить клиента навсегда", "guide-delete-customer"],
       ["как удалить оплату за запись клиента", "guide-refund"],

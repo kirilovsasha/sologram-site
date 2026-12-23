@@ -59,7 +59,6 @@ function findGuideTopics(text) {
     const choose = (...ids) => ids.map(id => topics.find(topic => topic[1] === id));
     if (/отключ|выключ|убрать/.test(query) && /напом|уведомлен|оповещен/.test(query))
       return choose("guide-notifications");
-    if (/абонемент/.test(query) && /продлен|продлит|отмен/.test(query)) return choose("start-lessons");
     if (/предоплат/.test(query) && /запис|брон/.test(query) && /включ|отключ|настро/.test(query))
       return choose("guide-booking-advance");
     if (/перен(?:ос|ес)/.test(query) && /клиент/.test(query) && /врем|другой день|дату|завтра/.test(query))
@@ -81,6 +80,8 @@ function findGuideTopics(text) {
       if (/клиент|заказ|денег|деньг|оплат|аванс/.test(query)) return choose("guide-refund");
       if (/возврат|refund/.test(query)) return choose("guide-stars-refund","guide-refund","guide-deposits");
     }
+    if (/абонемент/.test(query) && /продлен|продлит/.test(query) && !/оплат|платеж|запис|визит/.test(query))
+      return choose("start-lessons");
     if (/ссылк|позвать клиента в бот/.test(query) && !/оплат|подпис|возврат/.test(query)) {
       if (/запис|брон/.test(query)) return choose("guide-booking-link");
       if (/чат|сообщ|перепис/.test(query)) return choose("guide-message-link");
