@@ -381,6 +381,9 @@ for (const engine of [chromium, webkit]) {
     await page.goBack();
     await page.waitForSelector("#import-start");
     const itemQueries = [
+      ["как удалить контакт клиента", "guide-delete-customer"],
+      ["как удалить клиента навсегда", "guide-delete-customer"],
+      ["как удалить оплату за запись клиента", "guide-refund"],
       ["как удалить заказ клиента","guide-refund"],
       ["как удалить товар из заказа клиента","guide-order-item"],
       ["удалить запись клиента","guide-move"],
