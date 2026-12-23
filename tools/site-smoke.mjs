@@ -381,6 +381,14 @@ for (const engine of [chromium, webkit]) {
     await page.goBack();
     await page.waitForSelector("#import-start");
     const itemQueries = [
+      ["как убрать клиента из группы", "guide-group"],
+      ["как убрать клиента из группового занятия", "guide-group"],
+      ["удалить участника из группы", "guide-group"],
+      ["как убрать клиента из записи", "guide-move"],
+      ["убрать клиента из заказа", "start-order"],
+      ["убрать клиента из абонемента", "start-lessons"],
+      ["как убрать ссылку на запись", "guide-booking-link"],
+      ["как убрать залог из заказа", "guide-deposits"],
       ["как удалить карточку заказа клиента", "guide-refund"],
       ["как удалить данные клиента если есть заказы", "guide-delete-customer"],
       ["как удалить аккаунт и все заказы", "guide-delete-account"],

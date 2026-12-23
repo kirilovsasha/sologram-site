@@ -63,7 +63,15 @@ function findGuideTopics(text) {
       return choose("guide-booking-advance");
     if (/перен(?:ос|ес)/.test(query) && /клиент/.test(query) && /врем|другой день|дату|завтра/.test(query))
       return choose("guide-move");
-    const deletion = /(?:удал(?:и|я|ен)|стереть|стира|очист|закрыть(?=\s+аккаунт)|убрать)[а-я]*/.exec(query);
+    if (/убрать.*(?:товар|позици|услуг)/.test(query) && /заказ/.test(query))
+      return choose("guide-order-item");
+    if (/(?:убрать|удалить|исключить)\s+(?:клиент|участник|ученик)[а-я]*\s+из\s+/.test(query)) {
+      if (/групп/.test(query)) return choose("guide-group");
+      if (/запис|визит|встреч/.test(query)) return choose("guide-move");
+      if (/абонемент/.test(query)) return choose("start-lessons");
+      if (/заказ/.test(query)) return choose("start-order");
+    }
+    const deletion = /(?:удал(?:и|я|ен)|стереть|стира|очист|закрыть(?=\s+аккаунт))[а-я]*/.exec(query);
     if (deletion) {
       // Prefer the first object after the verb. Later nouns often describe context.
       const after = query.slice(deletion.index + deletion[0].length);
