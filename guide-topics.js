@@ -2,6 +2,8 @@
 function findGuideTopics(text) {
     const query = text.toLowerCase().replaceAll("ё","е").replace(/[?!.]+$/, "").trim();
     const topics = [
+      [null, "guide-order-item", "Убрать товар или услугу из заказа"],
+      [null, "guide-booking-advance", "Предоплата при записи через бота"],
       [null, "guide-delete-customer", "Удалить данные одного клиента"],
       [null, "guide-delete-account", "Удалить весь аккаунт владельца"],
       [/объедин.*(?:клиент|карточк)|дубл.*клиент/, "guide-merge", "Объединить карточки одного клиента"],
@@ -57,19 +59,43 @@ function findGuideTopics(text) {
     const choose = (...ids) => ids.map(id => topics.find(topic => topic[1] === id));
     if (/отключ|выключ|убрать/.test(query) && /напом|уведомлен|оповещен/.test(query))
       return choose("guide-notifications");
-    if (/удал(?:и|я|ен)|стереть|стира|очист|закрыть аккаунт/.test(query)) {
+    if (/предоплат/.test(query) && /запис|брон/.test(query) && /включ|отключ|настро/.test(query))
+      return choose("guide-booking-advance");
+    if (/перен(?:ос|ес)/.test(query) && /клиент/.test(query) && /врем|другой день|дату|завтра/.test(query))
+      return choose("guide-move");
+    if (/убрать.*(?:товар|позици|услуг)/.test(query) && /заказ/.test(query))
+      return choose("guide-order-item");
+    if (/(?:убрать|удалить|исключить)\s+(?:клиент|участник|ученик)[а-я]*\s+из\s+/.test(query)) {
+      if (/групп/.test(query)) return choose("guide-group");
+      if (/запис|визит|встреч/.test(query)) return choose("guide-move");
+      if (/абонемент/.test(query)) return choose("start-lessons");
+      if (/заказ/.test(query)) return choose("start-order");
+    }
+    const deletion = /(?:удал(?:и|я|ен)|стереть|стира|очист|закрыть(?=\s+аккаунт))[а-я]*/.exec(query);
+    if (deletion) {
+      // Prefer the first object after the verb. Later nouns often describe context.
+      const after = query.slice(deletion.index + deletion[0].length);
+      const subject = /аккаунт|клиент|контакт|заказ|оплат|платеж|запис|визит|брон|товар|позици|услуг/;
+      const target = (subject.exec(after) || subject.exec(query))?.[0] ?? "";
+      if (target === "аккаунт") return choose("guide-delete-account");
+      if (/товар|позици|услуг/.test(target) && /заказ/.test(query)) return choose("guide-order-item");
+      if (/заказ|оплат|платеж/.test(target)) return choose("guide-refund");
+      if (/запис|визит|брон/.test(target)) return choose("guide-move");
       if (/клиент|контакт|карточк/.test(query)) return choose("guide-delete-customer");
       if (/бизнес/.test(query) && !/аккаунт/.test(query)) return choose("guide-change-business");
       if (/аккаунт|все данн/.test(query)) return choose("guide-delete-account");
       if (/данн|баз/.test(query)) return choose("guide-delete-customer","guide-delete-account");
     }
     if (/возврат|верну|верни|refund|paysupport/.test(query)) {
+      if (/сертификат/.test(query)) return choose("guide-certificates");
       if (/подпис|stars|старс|звезд|paysupport/.test(query)) return choose("guide-stars-refund");
       if (/залог/.test(query)) return choose("guide-deposits");
       if (/оборуд|комплект|техник/.test(query)) return choose("guide-return");
       if (/клиент|заказ|денег|деньг|оплат|аванс/.test(query)) return choose("guide-refund");
       if (/возврат|refund/.test(query)) return choose("guide-stars-refund","guide-refund","guide-deposits");
     }
+    if (/абонемент/.test(query) && /продлен|продлит/.test(query) && !/оплат|платеж|запис|визит/.test(query))
+      return choose("start-lessons");
     if (/ссылк|позвать клиента в бот/.test(query) && !/оплат|подпис|возврат/.test(query)) {
       if (/запис|брон/.test(query)) return choose("guide-booking-link");
       if (/чат|сообщ|перепис/.test(query)) return choose("guide-message-link");

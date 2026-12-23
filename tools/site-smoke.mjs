@@ -42,7 +42,9 @@ for (const [i,size] of sizes.entries()) {
   assert.equal(bytes.readUInt32BE(20), size);
 }
 for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch();
+  const browser = await engine.launch({
+    headless: !(engine === webkit && process.env.SITE_WEBKIT_HEADED === "1"),
+  });
   try {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     page.setDefaultTimeout(4000);
@@ -191,6 +193,8 @@ for (const engine of [chromium, webkit]) {
             const key = id.split("-")[1];
             assert.equal(await shot.getAttribute("href"), "img/app/" + (selector === "#who" ? shots[key] : key) + ".jpg");
             if (selector === "#who" && [320,1440].includes(width)) {
+              // Pace ten consecutive demos below WebKit's limit of 100 history writes per 10s.
+              if (engine === webkit) await page.waitForTimeout(1400);
               await page.click("#" + id + " [data-demo]");
               assert.equal(await page.inputValue("#demo select"),key);
               const actions = page.locator(".demo-screen button");
@@ -377,6 +381,35 @@ for (const engine of [chromium, webkit]) {
     await page.goBack();
     await page.waitForSelector("#import-start");
     const itemQueries = [
+      ["как убрать клиента из группы", "guide-group"],
+      ["как убрать клиента из группового занятия", "guide-group"],
+      ["удалить участника из группы", "guide-group"],
+      ["как убрать клиента из записи", "guide-move"],
+      ["убрать клиента из заказа", "start-order"],
+      ["убрать клиента из абонемента", "start-lessons"],
+      ["как убрать ссылку на запись", "guide-booking-link"],
+      ["как убрать залог из заказа", "guide-deposits"],
+      ["как удалить карточку заказа клиента", "guide-refund"],
+      ["как удалить данные клиента если есть заказы", "guide-delete-customer"],
+      ["как удалить аккаунт и все заказы", "guide-delete-account"],
+      ["как удалить заказ из карточки клиента", "guide-refund"],
+      ["удалить запись клиента с предоплатой", "guide-move"],
+      ["удалить заказ с товарами", "guide-refund"],
+      ["как удалить клиента с оплатами", "guide-delete-customer"],
+      ["как отменить запись по абонементу", "guide-move"],
+      ["как отменить оплату абонемента", "guide-refund"],
+      ["как вернуть деньги за отмененное занятие по абонементу", "guide-refund"],
+      ["как продлить абонемент", "start-lessons"],
+      ["как удалить контакт клиента", "guide-delete-customer"],
+      ["как удалить клиента навсегда", "guide-delete-customer"],
+      ["как удалить оплату за запись клиента", "guide-refund"],
+      ["как удалить заказ клиента","guide-refund"],
+      ["как удалить товар из заказа клиента","guide-order-item"],
+      ["удалить запись клиента","guide-move"],
+      ["удалить оплату клиента","guide-refund"],
+      ["как перенести клиента на другое время","guide-move"],
+      ["как отменить продление абонемента","start-lessons"],
+      ["как включить предоплату за запись","guide-booking-advance"],
       ["как добавить товар","guide-catalog"],
       ["как добавить товар в заказ","start-order"],
       ["как создать заказ с товарами","start-order"],
