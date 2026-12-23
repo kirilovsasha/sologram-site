@@ -63,10 +63,16 @@ function findGuideTopics(text) {
       return choose("guide-booking-advance");
     if (/перен(?:ос|ес)/.test(query) && /клиент/.test(query) && /врем|другой день|дату|завтра/.test(query))
       return choose("guide-move");
-    if (/удал(?:и|я|ен)|стереть|стира|очист|закрыть аккаунт|убрать/.test(query)) {
-      if (/заказ/.test(query) && /товар|позици|услуг/.test(query)) return choose("guide-order-item");
-      if (/заказ|оплат|платеж/.test(query)) return choose("guide-refund");
-      if (/запис|визит|брон/.test(query)) return choose("guide-move");
+    const deletion = /(?:удал(?:и|я|ен)|стереть|стира|очист|закрыть(?=\s+аккаунт)|убрать)[а-я]*/.exec(query);
+    if (deletion) {
+      // Prefer the first object after the verb. Later nouns often describe context.
+      const after = query.slice(deletion.index + deletion[0].length);
+      const subject = /аккаунт|клиент|контакт|заказ|оплат|платеж|запис|визит|брон|товар|позици|услуг/;
+      const target = (subject.exec(after) || subject.exec(query))?.[0] ?? "";
+      if (target === "аккаунт") return choose("guide-delete-account");
+      if (/товар|позици|услуг/.test(target) && /заказ/.test(query)) return choose("guide-order-item");
+      if (/заказ|оплат|платеж/.test(target)) return choose("guide-refund");
+      if (/запис|визит|брон/.test(target)) return choose("guide-move");
       if (/клиент|контакт|карточк/.test(query)) return choose("guide-delete-customer");
       if (/бизнес/.test(query) && !/аккаунт/.test(query)) return choose("guide-change-business");
       if (/аккаунт|все данн/.test(query)) return choose("guide-delete-account");
