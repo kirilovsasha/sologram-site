@@ -20,6 +20,7 @@ function findGuideTopics(text) {
       [/нет свободн|не видит.*(?:врем|окн|мест)|что увидит клиент/, "guide-online-settings", "Проверить условия онлайн-записи и свободное время"],
       [/ссылк.*оплат|оплат.*ссылк|реквизит|выставить счет/, "guide-requisites", "Как передать клиенту реквизиты для оплаты"],
       [null, "guide-message-link", "Поделиться ссылкой для сообщений"],
+      [null, "guide-free-order", "Как отметить заказ со скидкой 100%"],
       [/залог/, "guide-deposits", "Как вернуть залог"],
       [null, "guide-return", "Как вернуть оборудование"],
       [/отмен.*заказ|отмен.*оплат(?!.*подпис)|удал.*заказ/, "guide-refund", "Отмена заказа или возврат оплаты клиенту"],
@@ -86,6 +87,9 @@ function findGuideTopics(text) {
       if (/аккаунт|все данн/.test(query)) return choose("guide-delete-account");
       if (/данн|баз/.test(query)) return choose("guide-delete-customer","guide-delete-account");
     }
+    if (/бесплатн.*заказ|заказ.*бесплатн|скидк.*100|нулев.*(?:итог|заказ)|без поступления/.test(query))
+      return choose("guide-free-order");
+    if (/чаев/.test(query)) return choose("guide-refund");
     if (/возврат|верну|верни|refund|paysupport/.test(query)) {
       if (/сертификат/.test(query)) return choose("guide-certificates");
       if (/подпис|stars|старс|звезд|paysupport/.test(query)) return choose("guide-stars-refund");
